@@ -1,0 +1,57 @@
+export type DogSize = 'small' | 'medium' | 'large';
+export type DogAgeGroup = 'puppy' | 'adult' | 'senior';
+export type SurfaceType = 'asphalt' | 'concrete' | 'grass';
+
+export interface BreedTraits {
+  brachycephalic: boolean;
+  doubleCoat: boolean;
+  thinCoat: boolean;
+}
+
+export interface Breed {
+  id: string;
+  name: string;
+  traits: BreedTraits;
+}
+
+export interface DogProfile {
+  id: string;
+  name: string;
+  breedId: string;
+  customBreedName?: string;
+  size: DogSize;
+  ageGroup: DogAgeGroup;
+  /** Manual trait overrides for mixed/other breeds */
+  traitOverrides?: Partial<BreedTraits>;
+  /** Local file URI for the dog's photo (stored on device). */
+  photoUri?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DogTraits extends BreedTraits {
+  size: DogSize;
+  ageGroup: DogAgeGroup;
+}
+
+export type TemperatureUnit = 'celsius' | 'fahrenheit';
+
+export interface AppSettings {
+  temperatureUnit: TemperatureUnit;
+  defaultSurface: SurfaceType;
+  notificationsEnabled: boolean;
+  heatAlertsEnabled: boolean;
+  walkWindowAlertsEnabled: boolean;
+  conditionChangeAlertsEnabled: boolean;
+  morningSummaryEnabled: boolean;
+}
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  temperatureUnit: 'celsius',
+  defaultSurface: 'asphalt',
+  notificationsEnabled: true,
+  heatAlertsEnabled: true,
+  walkWindowAlertsEnabled: true,
+  conditionChangeAlertsEnabled: true,
+  morningSummaryEnabled: true,
+};

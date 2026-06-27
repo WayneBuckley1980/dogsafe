@@ -1,0 +1,82 @@
+Google Play — service account for EAS Submit
+============================================
+
+Google changed the Play Console menu. Use METHOD A or B below.
+
+METHOD A — Direct link (try this first)
+---------------------------------------
+1. Open Play Console: https://play.google.com/console
+2. Paste this in the address bar (replace nothing — it redirects to your account):
+   https://play.google.com/console/developers/api-access
+   Or look for a URL ending in /api-access after you open Play Console.
+
+METHOD B — Users & permissions (newer Play Console)
+-------------------------------------------------
+Google no longer always shows "Setup → API access". Instead:
+
+1. Open https://play.google.com/console
+2. Left sidebar → **Users and permissions** (person icon)
+   (May appear as **Users & permissions**)
+3. Click **Invite new users**
+4. You will invite the service account EMAIL from Google Cloud (see steps below)
+
+FULL SETUP STEPS
+----------------
+
+STEP 1 — Google Cloud: create service account
+1. Open https://console.cloud.google.com
+2. Top bar → select or create a project (e.g. "DogSafe Play")
+3. Enable the API:
+   https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com
+   Click **Enable**
+4. Go to **IAM & Admin → Service accounts**
+5. **Create service account**
+   - Name: eas-submit-dogsafe
+   - Click **Create and continue** → **Done**
+6. Click the new service account → **Keys** tab
+7. **Add key → Create new key → JSON → Create**
+8. A .json file downloads — keep it safe
+
+STEP 2 — Copy the service account email
+It looks like:
+  eas-submit-dogsafe@YOUR-PROJECT-ID.iam.gserviceaccount.com
+(Found on the Service accounts page in Google Cloud)
+
+STEP 3 — Play Console: grant access
+
+Option B (Users & permissions):
+1. Play Console → **Users and permissions**
+2. **Invite new users**
+3. Paste the service account email
+4. **App permissions** tab → **Add app** → select **DogSafe**
+5. Enable permissions (minimum for EAS submit):
+   - Release to production, exclude devices, and use Play App Signing
+   - (Or choose **Release manager** preset if shown)
+6. **Invite user** / **Save**
+
+Option A (API access page, if you have it):
+1. Setup → API access
+2. Link Google Cloud project if asked
+3. Find your service account → **Grant access**
+4. Release manager for DogSafe app
+
+STEP 4 — Save the JSON key
+1. Rename downloaded file to: google-service-account.json
+2. Move to project root:
+   /Users/waynebuckley/Projects/DogSafe/google-service-account.json
+3. Never commit this file (already in .gitignore)
+
+STEP 5 — Submit
+  cd ~/Projects/DogSafe
+  npm run submit:android
+
+First release may go to internal testing track (configured in eas.json).
+
+TROUBLESHOOTING
+---------------
+- Can't find API access → use Users and permissions instead (Method B)
+- Can't find Users and permissions → expand left sidebar; look under "Settings"
+- Need account owner/admin → only the Play Console owner can invite users
+- 403 on submit → wait 5 min after inviting; check app permissions include releases
+
+Contact: wayne.buckley@hotmail.co.uk

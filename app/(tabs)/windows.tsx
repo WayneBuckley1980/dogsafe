@@ -1,0 +1,75 @@
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useApp } from '@/src/context/AppContext';
+import { WalkWindowTimeline } from '@/src/components/WalkWindowTimeline';
+import { formatTime } from '@/src/services/weather';
+import { findPeakHeatHour } from '@/src/services/walkWindows';
+
+export default function WalkWindowsScreen() {
+  const { walkWindows, weather, dogs } = useApp();
+  const peakHeat = weather ? findPeakHeatHour(weather.hourly) : null;
+
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.title}>Best Walk Windows</Text>
+      <Text style={styles.subtitle}>Recommended times for the next 12–24 hours</Text>
+
+      {dogs.length === 0 && (
+        <View style={styles.notice}>
+          <Text style={styles.noticeText}>Add dog profiles to get personalized walk windows.</Text>
+        </View>
+      )}
+
+      {peakHeat && (
+        <View style={styles.peakHeat}>
+          <Text style={styles.peakHeatTitle}>Expected peak heat</Text>
+          <Text style={styles.peakHeatTime}>{formatTime(peakHeat, weather?.location.timezone)}</Text>
+        </View>
+      )}
+
+      <WalkWindowTimeline windows={walkWindows} />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F7F9FC',
+    padding: 16,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#1a1a1a',
+    marginTop: 8,
+  },
+  subtitle: {
+    color: '#666',
+    marginBottom: 16,
+  },
+  notice: {
+    backgroundColor: '#FFF3E0',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 12,
+  },
+  noticeText: {
+    color: '#E65100',
+  },
+  peakHeat: {
+    backgroundColor: '#FFEBEE',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 12,
+  },
+  peakHeatTitle: {
+    fontWeight: '700',
+    color: '#C62828',
+  },
+  peakHeatTime: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#B71C1C',
+    marginTop: 4,
+  },
+});

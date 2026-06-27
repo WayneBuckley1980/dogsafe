@@ -1,0 +1,78 @@
+Google Play Console — copy/paste fields
+=========================================
+Package name:  com.dogsafe.app
+Price:         £2.99 (Paid app)
+
+MAIN STORE LISTING
+------------------
+App name:           DogSafe
+Short description (80 chars max):
+  Is it safe to walk your dog? Check heat, pavement, and breed-specific risks.
+
+Full description:
+  DogSafe helps you decide if it's safe to walk your dog right now.
+
+  • Live weather and estimated pavement temperature for your location
+  • Personalized safety verdicts based on breed, size, and age
+  • High-temperature and heatstroke warnings
+  • Winter hazard alerts (ice, salt, frostbite risk)
+  • Best walk-time windows for the next 24 hours
+  • Save multiple dog profiles for your household
+
+  DogSafe uses location to fetch weather from Open-Meteo. Dog profiles stay on your device.
+
+  Safety estimates are screening tools — not veterinary advice. Always use the 7-second hand test on pavement before walking on hard surfaces.
+
+Category:           Weather
+Tags:               dog, walk, weather, pet, safety
+
+CONTACT & LEGAL
+---------------
+Email:              wayne.buckley@hotmail.co.uk
+Privacy policy:     https://waynebuckley1980.github.io/dogsafe/
+Website:            (optional — privacy URL is fine)
+
+GRAPHICS REQUIRED
+-----------------
+App icon:           512 x 512 PNG (use assets/images/icon.png exported at 512)
+Feature graphic:    1024 x 500 PNG (banner with DogSafe name/logo)
+Phone screenshots:  At least 2 (1080 x 1920 or similar)
+  Suggested: Home, Walk Times, Dogs, Settings
+
+DATA SAFETY FORM
+----------------
+Does your app collect or share user data?  Yes (location only)
+
+Location:
+  Collected: Yes
+  Shared: No
+  Purpose: App functionality
+  Optional: Yes (user can search city instead)
+  Encrypted in transit: Yes (HTTPS to Open-Meteo)
+
+Personal info, Financial info, etc.:  No
+
+Data deletion: Not applicable (no server-side user data)
+
+APP CONTENT
+-----------
+Ads:                No
+In-app purchases:   No
+Target audience:    Not designed for children under 13
+Content rating:     Complete IARC questionnaire (likely Everyone / PEGI 3)
+
+PRICING
+-------
+Paid app:           Yes
+Price:              £2.99 (United Kingdom)
+
+CURRENT RELEASE (after EAS submit)
+----------------------------------
+Track:              Internal testing (first) → then Production
+Package:            com.dogsafe.app
+
+Steps:
+1. Testing → Internal testing → Review release → Start rollout
+2. Test on your phone
+3. Promote release → Production
+4. Review release → Start rollout to Production

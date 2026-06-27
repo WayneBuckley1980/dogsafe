@@ -1,0 +1,339 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { AppState, type AppStateStatus } from 'react-native';
+import type { AppSettings, DogProfile, SurfaceType } from '@/src/types/dog';
+import { DEFAULT_SETTINGS } from '@/src/types/dog';
+import type { GeoLocation, WeatherSnapshot } from '@/src/types/weather';
+import type { HouseholdSafetyResult, WalkWindow } from '@/src/types/safety';
+import { getDogProfiles } from '@/src/storage/dogProfiles';
+import {
+  getLastVerdict,
+  getSavedLocation,
+  getSettings,
+  getWeatherCache,
+  isWeatherCacheStale,
+  saveLastVerdict,
+  saveLocation,
+  saveSettings,
+  saveWeatherCache,
+} from '@/src/storage/settings';
+import { registerBackgroundWeatherFetch } from '@/src/services/backgroundTasks';
+import { fetchWeatherForLocation, searchLocations } from '@/src/services/weather';
+import { evaluateHouseholdSafety } from '@/src/services/safetyEngine';
+import { findWalkWindows } from '@/src/services/walkWindows';
+import { scheduleSafetyNotifications } from '@/src/services/notifications';
+import * as Location from 'expo-location';
+
+const WEATHER_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
+
+interface RefreshWeatherOptions {
+  silent?: boolean;
+}
+
+interface AppContextValue {
+  dogs: DogProfile[];
+  settings: AppSettings;
+  location: GeoLocation | null;
+  weather: WeatherSnapshot | null;
+  weatherUpdatedAt: string | null;
+  weatherIsStale: boolean;
+  safety: HouseholdSafetyResult | null;
+  walkWindows: WalkWindow[];
+  loading: boolean;
+  refreshingWeather: boolean;
+  error: string | null;
+  refreshDogs: () => Promise<void>;
+  refreshWeather: (options?: RefreshWeatherOptions) => Promise<void>;
+  updateSettings: (partial: Partial<AppSettings>) => Promise<void>;
+  setLocation: (location: GeoLocation) => Promise<void>;
+  detectLocation: () => Promise<void>;
+  searchCities: (query: string) => Promise<GeoLocation[]>;
+}
+
+const AppContext = createContext<AppContextValue | null>(null);
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [dogs, setDogs] = useState<DogProfile[]>([]);
+  const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
+  const [location, setLocationState] = useState<GeoLocation | null>(null);
+  const [weather, setWeather] = useState<WeatherSnapshot | null>(null);
+  const [weatherUpdatedAt, setWeatherUpdatedAt] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshingWeather, setRefreshingWeather] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [liveHourTick, setLiveHourTick] = useState(0);
+  const weatherRef = useRef<WeatherSnapshot | null>(null);
+  const weatherUpdatedAtRef = useRef<string | null>(null);
+  const locationRef = useRef<GeoLocation | null>(null);
+
+  useEffect(() => {
+    weatherRef.current = weather;
+  }, [weather]);
+
+  useEffect(() => {
+    weatherUpdatedAtRef.current = weatherUpdatedAt;
+  }, [weatherUpdatedAt]);
+
+  useEffect(() => {
+    locationRef.current = location;
+  }, [location]);
+
+  const refreshDogs = useCallback(async () => {
+    const profiles = await getDogProfiles();
+    setDogs(profiles);
+  }, []);
+
+  const syncWeatherFromCache = useCallback(async () => {
+    const cacheEntry = await getWeatherCache();
+    if (!cacheEntry) return;
+
+    const cachedAtMs = new Date(cacheEntry.cachedAt).getTime();
+    const currentUpdatedAtMs = weatherUpdatedAtRef.current
+      ? new Date(weatherUpdatedAtRef.current).getTime()
+      : 0;
+
+    if (cachedAtMs > currentUpdatedAtMs) {
+      setWeather(cacheEntry.snapshot);
+      setWeatherUpdatedAt(cacheEntry.cachedAt);
+    }
+  }, []);
+
+  const refreshWeather = useCallback(async (options?: RefreshWeatherOptions) => {
+    const activeLocation = locationRef.current;
+    if (!activeLocation) return;
+
+    const silent = options?.silent ?? false;
+    const isInitialLoad = weatherRef.current === null;
+
+    if (!silent || isInitialLoad) {
+      setRefreshingWeather(true);
+    }
+    if (isInitialLoad && !silent) {
+      setLoading(true);
+    }
+    if (!silent) {
+      setError(null);
+    }
+
+    try {
+      const snapshot = await fetchWeatherForLocation(activeLocation);
+      const fetchedAt = new Date().toISOString();
+      setWeather(snapshot);
+      setWeatherUpdatedAt(fetchedAt);
+      await saveWeatherCache(snapshot);
+      if (snapshot.location.timezone && snapshot.location.timezone !== activeLocation.timezone) {
+        setLocationState(snapshot.location);
+        await saveLocation(snapshot.location);
+      }
+    } catch (err) {
+      if (!silent || isInitialLoad) {
+        setError(err instanceof Error ? err.message : 'Failed to load weather');
+      }
+    } finally {
+      if (isInitialLoad) {
+        setLoading(false);
+      }
+      setRefreshingWeather(false);
+    }
+  }, []);
+
+  const setLocation = useCallback(async (next: GeoLocation) => {
+    setLocationState(next);
+    await saveLocation(next);
+  }, []);
+
+  const detectLocation = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') {
+        throw new Error('Location permission denied. Search for your city instead.');
+      }
+
+      const position = await Location.getCurrentPositionAsync({});
+      const [place] = await Location.reverseGeocodeAsync({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      });
+
+      const name = [place?.city, place?.region].filter(Boolean).join(', ') || 'Current location';
+      const nextLocation: GeoLocation = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        name,
+        country: place?.country ?? undefined,
+        timezone: place?.timezone ?? '',
+      };
+      await setLocation(nextLocation);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not detect location');
+      setLoading(false);
+    }
+  }, [setLocation]);
+
+  const searchCities = useCallback(async (query: string) => {
+    const results = await searchLocations(query);
+    return results.map((result) => ({
+      latitude: result.latitude,
+      longitude: result.longitude,
+      name: `${result.name}, ${result.country}`,
+      country: result.country,
+      timezone: result.timezone,
+    }));
+  }, []);
+
+  const updateSettings = useCallback(async (partial: Partial<AppSettings>) => {
+    const next = { ...settings, ...partial };
+    setSettings(next);
+    await saveSettings(next);
+  }, [settings]);
+
+  useEffect(() => {
+    async function bootstrap() {
+      const [storedSettings, storedLocation, cacheEntry] = await Promise.all([
+        getSettings(),
+        getSavedLocation(),
+        getWeatherCache(),
+      ]);
+      setSettings(storedSettings);
+      if (storedLocation) {
+        setLocationState(storedLocation);
+      }
+      if (cacheEntry) {
+        setWeather(cacheEntry.snapshot);
+        setWeatherUpdatedAt(cacheEntry.cachedAt);
+      }
+      await refreshDogs();
+      await registerBackgroundWeatherFetch();
+      if (!storedLocation) {
+        await detectLocation();
+      }
+    }
+    bootstrap();
+  }, [detectLocation, refreshDogs]);
+
+  useEffect(() => {
+    if (location) {
+      refreshWeather();
+    }
+  }, [location, refreshWeather]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextState: AppStateStatus) => {
+      if (nextState !== 'active' || !locationRef.current) return;
+
+      void (async () => {
+        await syncWeatherFromCache();
+        await refreshWeather({ silent: true });
+      })();
+    });
+
+    return () => subscription.remove();
+  }, [refreshWeather, syncWeatherFromCache]);
+
+  useEffect(() => {
+    if (!location) return;
+
+    const interval = setInterval(() => {
+      if (AppState.currentState === 'active') {
+        void refreshWeather({ silent: true });
+      }
+    }, WEATHER_REFRESH_INTERVAL_MS);
+
+    return () => clearInterval(interval);
+  }, [location, refreshWeather]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (AppState.currentState === 'active') {
+        setLiveHourTick((tick) => tick + 1);
+      }
+    }, 60 * 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const weatherIsStale = useMemo(
+    () => (weatherUpdatedAt ? isWeatherCacheStale(weatherUpdatedAt) : false),
+    [weatherUpdatedAt],
+  );
+
+  const safety = useMemo(() => {
+    if (!weather) return null;
+    return evaluateHouseholdSafety(
+      dogs,
+      weather.current,
+      settings.defaultSurface,
+      weather.location.timezone,
+      { useLiveHour: true },
+    );
+  }, [dogs, weather, settings.defaultSurface, liveHourTick]);
+
+  const walkWindows = useMemo(() => {
+    if (!weather) return [];
+    return findWalkWindows(
+      dogs,
+      weather.hourly,
+      settings.defaultSurface,
+      weather.location.timezone,
+    );
+  }, [dogs, weather, settings.defaultSurface]);
+
+  useEffect(() => {
+    async function syncNotifications() {
+      if (!weather || !safety) return;
+      const previousVerdict = await getLastVerdict();
+      await scheduleSafetyNotifications({
+        settings,
+        safety,
+        walkWindows,
+        hourly: weather.hourly,
+        dogs,
+        surfaceType: settings.defaultSurface as SurfaceType,
+        timezone: weather.location.timezone,
+        previousVerdict,
+      });
+      await saveLastVerdict(safety.verdict);
+    }
+    syncNotifications();
+  }, [weather, safety, walkWindows, settings, dogs]);
+
+  const value: AppContextValue = {
+    dogs,
+    settings,
+    location,
+    weather,
+    weatherUpdatedAt,
+    weatherIsStale,
+    safety,
+    walkWindows,
+    loading,
+    refreshingWeather,
+    error,
+    refreshDogs,
+    refreshWeather,
+    updateSettings,
+    setLocation,
+    detectLocation,
+    searchCities,
+  };
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+}
+
+export function useApp(): AppContextValue {
+  const context = useContext(AppContext);
+  if (!context) {
+    throw new Error('useApp must be used within AppProvider');
+  }
+  return context;
+}

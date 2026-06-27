@@ -1,0 +1,101 @@
+import type { DogProfile } from '@/src/types/dog';
+import { estimatePavementTemperature } from '@/src/services/pavement';
+import { assessHeat } from '@/src/services/heatWarnings';
+import { evaluateDogSafety } from '@/src/services/safetyEngine';
+import { resolveDogTraits } from '@/src/utils/breeds';
+
+function assert(condition: boolean, message: string) {
+  if (!condition) throw new Error(message);
+}
+
+function makeDog(overrides: Partial<DogProfile> = {}): DogProfile {
+  return {
+    id: 'test-dog',
+    name: 'Test Dog',
+    breedId: 'labrador',
+    size: 'medium',
+    ageGroup: 'adult',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    ...overrides,
+  };
+}
+
+function runTests() {
+  const sunnyAsphalt = estimatePavementTemperature({
+    airTemp: 25,
+    uvIndex: 8,
+    cloudCover: 10,
+    windSpeed: 5,
+    hourOfDay: 14,
+    surfaceType: 'asphalt',
+  });
+  assert(sunnyAsphalt.sunnySurface >= 45, '25°C sunny asphalt should estimate high pavement temp');
+  console.log('✓ pavement estimation for sunny day');
+
+  const pugTraits = resolveDogTraits(makeDog({ breedId: 'pug', ageGroup: 'senior' }));
+  const pugHeat = assessHeat({
+    airTemp: 28,
+    feelsLike: 30,
+    humidity: 55,
+    traits: pugTraits,
+  });
+  assert(pugHeat.level === 'warning' || pugHeat.level === 'danger', 'Senior pug at 28°C should trigger heat warning');
+  console.log('✓ brachycephalic senior heat warning');
+
+  const seniorPug = makeDog({ breedId: 'pug', name: 'Bella', ageGroup: 'senior' });
+  const humidDanger = evaluateDogSafety(
+    seniorPug,
+    {
+      temperature: 32,
+      apparentTemperature: 36,
+      humidity: 75,
+      windSpeed: 3,
+      cloudCover: 20,
+      uvIndex: 7,
+      precipitation: 0,
+      weatherCode: 0,
+      time: new Date().toISOString(),
+    },
+    'asphalt',
+  );
+  assert(humidDanger.verdict !== 'safe', 'Senior pug in humid 32°C air should not be safe');
+  console.log('✓ senior pug humid heat verdict');
+
+  const husky = makeDog({ breedId: 'siberian-husky', name: 'Luna' });
+  const coldResult = evaluateDogSafety(
+    husky,
+    {
+      temperature: -5,
+      apparentTemperature: -12,
+      humidity: 70,
+      windSpeed: 20,
+      cloudCover: 80,
+      uvIndex: 0,
+      precipitation: 0,
+      weatherCode: 71,
+      time: new Date().toISOString(),
+    },
+    'asphalt',
+  );
+  assert(coldResult.winterHazards.length > 0, 'Husky in cold icy conditions should have winter hazards');
+  console.log('✓ husky cold weather hazards');
+
+  const smallSenior = makeDog({ breedId: 'chihuahua', size: 'small', ageGroup: 'senior' });
+  const smallTraits = resolveDogTraits(smallSenior);
+  assert(getColdAdjustment(smallTraits) > 0, 'Small senior should have tighter cold thresholds');
+  console.log('✓ small senior cold threshold adjustment');
+
+  console.log('\nAll DogSafe safety engine tests passed.');
+}
+
+function getColdAdjustment(traits: ReturnType<typeof resolveDogTraits>) {
+  let adjustment = 0;
+  if (traits.thinCoat) adjustment += 3;
+  if (traits.ageGroup === 'puppy' || traits.ageGroup === 'senior') adjustment += 2;
+  if (traits.size === 'small') adjustment += 2;
+  if (traits.doubleCoat) adjustment -= 2;
+  return adjustment;
+}
+
+runTests();

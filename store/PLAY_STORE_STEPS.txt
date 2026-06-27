@@ -1,0 +1,56 @@
+Google Play Console — DogSafe (£2.99)
+=======================================
+
+1. Open https://play.google.com/console
+2. Create app
+   - App name: DogSafe
+   - Default language: English (United Kingdom)
+   - App or game: App
+   - Free or paid: **Paid**
+   - Price: **£2.99**
+   - Declarations: accept policies
+
+3. Dashboard — complete all required sections:
+
+   SETUP
+   - App access: All functionality available without special access
+   - Ads: No, app does not contain ads
+   - Content rating: complete IARC questionnaire
+   - Target audience: 18+ or general (not designed for children)
+   - News app: No
+   - COVID-19 apps: No
+   - Data safety:
+     - Location: collected, not shared, used for app functionality, optional, not required
+     - No personal info sent to developer servers
+     - Data encrypted in transit: Yes (HTTPS to Open-Meteo)
+     - Users can request deletion: N/A (no server data)
+   - Government apps: No
+   - Financial features: No
+
+4. Main store listing
+   - Short description: from store/listing-metadata.json
+   - Full description: from store/listing-metadata.json
+   - App icon: 512×512 PNG (use assets/images/icon.png exported at 512)
+   - Feature graphic: 1024×500 (create simple banner with DogSafe logo)
+   - Phone screenshots: at least 2
+
+5. Privacy policy
+   - URL: your hosted privacy policy (see PUBLISH_CHECKLIST.md)
+
+6. Service account for EAS (automated upload)
+   - Follow store/GOOGLE_PLAY_SETUP.txt
+   - Save google-service-account.json in project root
+
+7. Create a release
+   - Internal testing → Create new release
+   - Or use: npm run submit:android (uploads to internal track)
+
+8. After internal testing passes
+   - Edit eas.json: "track": "production"
+   - npm run submit:android
+   - Complete Production release in Play Console → Submit for review
+
+9. Pricing
+   - Monetize → Products → confirm base price **£2.99** for United Kingdom
+
+Contact: wayne.buckley@hotmail.co.uk

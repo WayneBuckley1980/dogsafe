@@ -1,0 +1,39 @@
+{
+  "appName": "DogSafe",
+  "priceGBP": 2.99,
+  "apple": {
+    "ascAppId": "6783847517",
+    "bundleId": "com.dogsafe.app",
+    "appleIdEmail": "wayne.buckley@hotmail.co.uk",
+    "sku": "dogsafe-ios-001",
+    "appStoreConnectUrl": "https://appstoreconnect.apple.com/apps/6783847517"
+  },
+  "google": {
+    "packageName": "com.dogsafe.app",
+    "playConsoleUrl": "https://play.google.com/console",
+    "submitTrack": "internal"
+  },
+  "expo": {
+    "owner": "wizzard23",
+    "slug": "dogsafe",
+    "projectId": "f54c2825-c563-4f36-a7c6-cc042dd89c02"
+  },
+  "legal": {
+    "privacyPolicyUrl": "https://waynebuckley1980.github.io/dogsafe/",
+    "supportEmail": "wayne.buckley@hotmail.co.uk",
+    "supportUrl": "mailto:wayne.buckley@hotmail.co.uk",
+    "copyright": "2026 Wayne Buckley"
+  },
+  "listing": {
+    "subtitle": "Dog walk safety checker",
+    "promotionalText": "Check pavement heat, weather, and breed risks before every walk.",
+    "shortDescription": "Is it safe to walk your dog? Check heat, pavement, and breed-specific risks.",
+    "fullDescription": "DogSafe helps you decide if it's safe to walk your dog right now.\n\n• Live weather and estimated pavement temperature for your location\n• Personalized safety verdicts based on breed, size, and age\n• High-temperature and heatstroke warnings\n• Winter hazard alerts (ice, salt, frostbite risk)\n• Best walk-time windows for the next 24 hours\n• Save multiple dog profiles for your household\n\nDogSafe uses location to fetch weather from Open-Meteo. Dog profiles stay on your device.\n\nSafety estimates are screening tools — not veterinary advice. Always use the 7-second hand test on pavement before walking on hard surfaces.",
+    "keywords": "dog,walk,weather,heat,pavement,pet,safety,paw",
+    "category": {
+      "ios": "Weather",
+      "android": "Weather"
+    },
+    "reviewNotes": "DogSafe uses location only to fetch weather from Open-Meteo for walk safety estimates. No account required. Dog profiles stored on device. Not veterinary advice."
+  }
+}

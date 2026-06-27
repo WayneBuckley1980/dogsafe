@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DogSafe — Connect with Expo Go</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 480px; margin: 40px auto; padding: 24px; text-align: center; background: #f7f9fc; }
+    h1 { color: #1565C0; }
+    img { border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); margin: 20px 0; }
+    code { background: #e3f2fd; padding: 8px 12px; border-radius: 8px; display: block; margin: 16px 0; word-break: break-all; }
+    ol { text-align: left; line-height: 1.8; }
+    .note { color: #666; font-size: 14px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>DogSafe on your phone</h1>
+  <p>Scan this QR code with <strong>Expo Go</strong> (iPhone Camera or Android Expo Go app)</p>
+  <img src="expo-go-qr.png" width="400" height="400" alt="Expo Go QR code" />
+  <p>Or enter this URL manually in Expo Go:</p>
+  <code>exp://192.168.0.105:8081</code>
+  <ol>
+    <li>Install <strong>Expo Go</strong> from the App Store or Google Play</li>
+    <li>Connect your phone to the <strong>same Wi‑Fi</strong> as this Mac</li>
+    <li>Scan the QR code above, or tap “Enter URL manually” in Expo Go</li>
+    <li>Make sure <code>npm start</code> is running in the DogSafe project</li>
+  </ol>
+  <p class="note">If scanning fails, run <code>npm start -- --tunnel</code> in Terminal and scan the new QR code shown there.</p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+appId: com.dogsafe.app
+productName: DogSafe
+copyright: Copyright © 2026 DogSafe
+directories:
+  output: release
+  buildResources: assets/images
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+extraMetadata:
+  main: electron/main.js
+mac:
+  category: public.app-category.weather
+  target:
+    - dmg
+    - zip
+  icon: assets/images/icon.png
+win:
+  target:
+    - nsis
+  icon: assets/images/icon.png
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Utility
+  icon: assets/images/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

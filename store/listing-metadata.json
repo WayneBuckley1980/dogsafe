@@ -1,0 +1,32 @@
+{
+  "appName": "DogSafe",
+  "priceGBP": 2.99,
+  "apple": {
+    "ascAppId": "6783847517",
+    "bundleId": "com.dogsafe.app",
+    "appStoreConnectUrl": "https://appstoreconnect.apple.com/apps/6783847517"
+  },
+  "google": {
+    "packageName": "com.dogsafe.app"
+  },
+  "subtitle": "Dog walk safety checker",
+  "shortDescription": "Is it safe to walk your dog? Check heat, pavement, and breed-specific risks.",
+  "fullDescription": "DogSafe helps you decide if it's safe to walk your dog right now.\n\n• Live weather and estimated pavement temperature for your location\n• Personalized safety verdicts based on breed, size, and age\n• High-temperature and heatstroke warnings\n• Winter hazard alerts (ice, salt, frostbite risk)\n• Best walk-time windows for the next 24 hours\n• Save multiple dog profiles for your household\n\nDogSafe uses location to fetch weather from Open-Meteo. Dog profiles stay on your device.\n\nSafety estimates are screening tools — not veterinary advice. Always use the 7-second hand test on pavement before walking on hard surfaces.",
+  "keywords": ["dog", "walk", "weather", "heat", "pavement", "pet", "safety", "paw"],
+  "category": {
+    "ios": "WEATHER",
+    "android": "WEATHER"
+  },
+  "privacyPolicyUrl": "https://waynebuckley1980.github.io/dogsafe/",
+  "supportEmail": "wayne.buckley@hotmail.co.uk",
+  "supportUrl": "mailto:wayne.buckley@hotmail.co.uk",
+  "bundleId": "com.dogsafe.app",
+  "androidPackage": "com.dogsafe.app",
+  "reviewNotes": "DogSafe uses location only to fetch weather from Open-Meteo. No account required. Dog profiles on device. Not veterinary advice.",
+  "screenshotCaptions": [
+    "Home screen — safety verdict and heat warnings",
+    "Walk Times — best windows for the next 24 hours",
+    "Dog profiles — breed, size, and age",
+    "Settings — units and notifications"
+  ]
+}

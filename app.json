@@ -1,0 +1,106 @@
+{
+  "expo": {
+    "name": "DogSafe",
+    "slug": "dogsafe",
+    "version": "1.0.1",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "dogsafe",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dogsafe.app",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "DogSafe uses your location to check local weather and pavement safety for dog walks.",
+        "UIBackgroundModes": [
+          "fetch"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.dogsafe.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#1565C0",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WAKE_LOCK",
+        "com.android.vending.BILLING"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png",
+      "name": "DogSafe",
+      "shortName": "DogSafe",
+      "description": "Check if it is safe to walk your dog based on weather, pavement heat, and your dog's breed.",
+      "themeColor": "#1565C0",
+      "backgroundColor": "#F7F9FC",
+      "display": "standalone",
+      "startUrl": "/",
+      "scope": "/"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#1565C0"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "DogSafe uses your location to check local weather and walk safety."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon-monochrome.png",
+          "color": "#1565C0"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DogSafe uses your photo library so you can add a picture of your dog."
+        }
+      ],
+      "expo-background-fetch",
+      "expo-iap"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "privacyPolicyUrl": "https://waynebuckley1980.github.io/dogsafe/",
+      "supportEmail": "wayne.buckley@hotmail.co.uk",
+      "router": {},
+      "eas": {
+        "projectId": "f54c2825-c563-4f36-a7c6-cc042dd89c02"
+      }
+    },
+    "owner": "wizzard23"
+  }
+}

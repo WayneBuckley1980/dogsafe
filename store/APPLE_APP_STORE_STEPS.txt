@@ -1,0 +1,51 @@
+Apple App Store Connect — DogSafe (£2.99)
+==========================================
+
+1. Open https://appstoreconnect.apple.com
+2. My Apps → + → New App
+   - Platform: iOS
+   - Name: DogSafe
+   - Primary language: English (U.K.)
+   - Bundle ID: com.dogsafe.app  (register at developer.apple.com first if missing)
+   - SKU: dogsafe-ios-001 (any unique string)
+   - User Access: Full Access
+
+3. App Information
+   - Subtitle: Dog walk safety checker
+   - Category: Primary Weather (or Lifestyle)
+   - Content Rights: does not contain third-party content
+   - Age Rating: complete questionnaire (likely 4+)
+
+4. Pricing and Availability
+   - Price: select **£2.99** (or Price Schedule → United Kingdom → £2.99)
+   - Availability: United Kingdom (+ other countries as desired)
+
+5. App Privacy (Privacy Nutrition Labels)
+   - Data Linked to You: None
+   - Data Used to Track You: None
+   - Data Collected:
+     - Location → Precise Location → Used for App Functionality → NOT linked to identity
+     - (Dog profiles stored on device only — not collected by developer)
+
+6. Version 1.0 — prepare for submission
+   - Screenshots: iPhone 6.7", 6.5", and iPad 13" (required sizes in Media Manager; see store/assets/screenshots/README.md)
+   - Description: copy from store/listing-metadata.json → fullDescription
+   - Keywords: dog,walk,weather,heat,pavement,pet,safety
+   - Support URL: mailto:wayne.buckley@hotmail.co.uk or a simple support page
+   - Privacy Policy URL: your hosted docs URL (see PUBLISH_CHECKLIST.md)
+   - Version: 1.0.0
+   - Copyright: 2026 Wayne Buckley
+
+7. App Review Information
+   - Contact: wayne.buckley@hotmail.co.uk
+   - Notes for reviewer:
+     "DogSafe uses location only to fetch weather from Open-Meteo for walk safety
+     estimates. No account required. Dog profiles stored on device. Not veterinary advice."
+
+8. Copy the App Apple ID (numeric) from App Information
+   → Paste into eas.json as "ascAppId"
+
+9. After EAS build completes:
+   npm run submit:ios
+
+10. In App Store Connect → submit version for review when EAS upload finishes.

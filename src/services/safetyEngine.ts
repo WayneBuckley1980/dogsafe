@@ -1,0 +1,195 @@
+import type { DogProfile, SurfaceType } from '@/src/types/dog';
+import type {
+  DogSafetyResult,
+  HeatLevel,
+  HouseholdSafetyResult,
+  Verdict,
+} from '@/src/types/safety';
+import { getDogDisplayBreed, getPavementThresholdAdjustment, resolveDogTraits } from '@/src/utils/breeds';
+import { assessHeat, compareHeatLevels } from '@/src/services/heatWarnings';
+import {
+  buildPavementInput,
+  estimatePavementTemperature,
+  getSurfaceTempForType,
+  pavementRiskLevel,
+  type ConditionSnapshot,
+} from '@/src/services/pavement';
+import { assessWinterHazards } from '@/src/services/winterHazards';
+
+const VERDICT_ORDER: Verdict[] = ['safe', 'caution', 'unsafe'];
+
+function worstVerdict(a: Verdict, b: Verdict): Verdict {
+  return VERDICT_ORDER.indexOf(a) >= VERDICT_ORDER.indexOf(b) ? a : b;
+}
+
+export function evaluateDogSafety(
+  dog: DogProfile,
+  conditions: ConditionSnapshot,
+  surfaceType: SurfaceType,
+  timezone?: string,
+  options?: { useLiveHour?: boolean },
+): DogSafetyResult {
+  const traits = resolveDogTraits(dog);
+  const pavementInput = buildPavementInput(conditions, surfaceType, timezone, {
+    useLiveHour: options?.useLiveHour,
+  });
+  const pavement = estimatePavementTemperature(pavementInput);
+  const surfaceTemp = getSurfaceTempForType(pavement, surfaceType);
+  const pavementAdjustment = getPavementThresholdAdjustment(traits);
+  const pavementRisk = pavementRiskLevel(surfaceTemp, pavementAdjustment);
+
+  const heat = assessHeat({
+    airTemp: conditions.temperature,
+    feelsLike: conditions.apparentTemperature,
+    humidity: conditions.humidity,
+    traits,
+  });
+
+  const winterHazards = assessWinterHazards({
+    airTemp: conditions.temperature,
+    feelsLike: conditions.apparentTemperature,
+    precipitation: conditions.precipitation,
+    weatherCode: conditions.weatherCode,
+    humidity: conditions.humidity,
+    traits,
+  });
+
+  const reasons: string[] = [];
+  let verdict: Verdict = 'safe';
+
+  if (pavementRisk === 'unsafe') {
+    verdict = 'unsafe';
+    reasons.push(
+      `Estimated ${surfaceType}: ${Math.round(surfaceTemp)}°C — too hot for ${dog.name} (${getDogDisplayBreed(dog)})`,
+    );
+  }
+
+  if (heat.level === 'danger') {
+    verdict = 'unsafe';
+    reasons.push(
+      `Feels like ${Math.round(conditions.apparentTemperature)}°C — heatstroke risk; keep walks under 10 minutes`,
+    );
+  }
+
+  if (pavementRisk === 'caution' && verdict !== 'unsafe') {
+    verdict = 'caution';
+    reasons.push(
+      `Estimated ${surfaceType}: ${Math.round(surfaceTemp)}°C — use grass/shade and keep walks short`,
+    );
+  }
+
+  if (heat.level === 'warning' && verdict !== 'unsafe') {
+    verdict = 'caution';
+    reasons.push(heat.message);
+  }
+
+  if (heat.level === 'watch' && verdict === 'safe') {
+    verdict = 'caution';
+    reasons.push(heat.message);
+  }
+
+  for (const hazard of winterHazards) {
+    if (hazard.severity === 'unsafe') {
+      verdict = 'unsafe';
+      reasons.push(hazard.message);
+    } else if (hazard.severity === 'caution' && verdict === 'safe') {
+      verdict = 'caution';
+      reasons.push(hazard.message);
+    }
+  }
+
+  if (reasons.length === 0) {
+    reasons.push(`Conditions look good for ${dog.name} right now.`);
+  }
+
+  return {
+    dog,
+    verdict,
+    reasons,
+    pavement,
+    heat,
+    winterHazards,
+  };
+}
+
+export function evaluateHouseholdSafety(
+  dogs: DogProfile[],
+  conditions: ConditionSnapshot,
+  surfaceType: SurfaceType,
+  timezone?: string,
+  options?: { useLiveHour?: boolean },
+): HouseholdSafetyResult {
+  if (dogs.length === 0) {
+    return {
+      verdict: 'caution',
+      results: [],
+      worstHeatLevel: 'none',
+      allWinterHazards: [],
+    };
+  }
+
+  const results = dogs.map((dog) =>
+    evaluateDogSafety(dog, conditions, surfaceType, timezone, options),
+  );
+  const verdict = results.reduce((worst, result) => worstVerdict(worst, result.verdict), 'safe' as Verdict);
+  const worstHeatLevel = results.reduce(
+    (worst, result) => compareHeatLevels(worst, result.heat.level),
+    'none' as HeatLevel,
+  );
+  const allWinterHazards = results.flatMap((result) => result.winterHazards);
+
+  return {
+    verdict,
+    results,
+    worstHeatLevel,
+    allWinterHazards,
+  };
+}
+
+export function verdictLabel(verdict: Verdict): string {
+  switch (verdict) {
+    case 'safe':
+      return 'Safe to Walk';
+    case 'caution':
+      return 'Use Caution';
+    default:
+      return 'Not Safe';
+  }
+}
+
+export function verdictColor(verdict: Verdict): string {
+  switch (verdict) {
+    case 'safe':
+      return '#2E7D32';
+    case 'caution':
+      return '#F9A825';
+    default:
+      return '#C62828';
+  }
+}
+
+export function heatLevelColor(level: HeatLevel): string {
+  switch (level) {
+    case 'watch':
+      return '#FFB300';
+    case 'warning':
+      return '#FB8C00';
+    case 'danger':
+      return '#C62828';
+    default:
+      return '#2E7D32';
+  }
+}
+
+export function heatLevelLabel(level: HeatLevel): string {
+  switch (level) {
+    case 'watch':
+      return 'Heat Watch';
+    case 'warning':
+      return 'Heat Warning';
+    case 'danger':
+      return 'Heat Danger';
+    default:
+      return 'No Heat Alert';
+  }
+}

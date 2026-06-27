@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=390, initial-scale=1" />
+  <title>DogSafe Store Screenshots</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #111; }
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: #F7F9FC;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .status {
+      height: 47px;
+      background: #F7F9FC;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+    }
+    .content { flex: 1; overflow: hidden; padding: 16px; }
+    .tabs {
+      height: 83px;
+      background: #fff;
+      border-top: 1px solid #E0E0E0;
+      display: flex;
+      padding-bottom: 20px;
+    }
+    .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #888; }
+    .tab.active { color: #1565C0; font-weight: 600; }
+    .tab-icon { font-size: 22px; margin-bottom: 4px; }
+    h1 { font-size: 26px; font-weight: 800; color: #1a1a1a; }
+    .sub { color: #666; margin: 4px 0 16px; font-size: 14px; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .banner { border-radius: 12px; padding: 20px; color: #fff; margin-bottom: 12px; text-align: center; }
+    .banner.safe { background: #2E7D32; }
+    .banner.caution { background: #F9A825; }
+    .banner h2 { font-size: 28px; font-weight: 800; }
+    .banner p { font-size: 13px; opacity: .95; margin-top: 4px; }
+    .label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: .5px; }
+    .value { font-size: 16px; font-weight: 600; margin-top: 4px; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .badge { background: #2E7D32; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .badge.warn { background: #F9A825; }
+    .metric { display: inline-block; width: 48%; vertical-align: top; }
+    .metric-val { font-size: 22px; font-weight: 800; color: #1565C0; }
+    .warn-box { background: #FFF3E0; border-radius: 10px; padding: 12px; margin-bottom: 12px; border-left: 4px solid #F57C00; }
+    .warn-box.red { background: #FFEBEE; border-color: #C62828; }
+    .warn-title { font-weight: 700; color: #E65100; font-size: 14px; }
+    .warn-box.red .warn-title { color: #C62828; }
+    .window { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEE; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .dot.good { background: #2E7D32; }
+    .dot.ok { background: #F9A825; }
+    .dot.bad { background: #C62828; }
+    .time { font-weight: 700; width: 90px; }
+    .dog-card { border-left: 4px solid #1565C0; }
+    .dog-name { font-size: 18px; font-weight: 700; }
+    .dog-meta { color: #666; font-size: 14px; margin-top: 4px; }
+    .section { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .section-title { font-weight: 700; margin-bottom: 10px; color: #333; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0F0F0; font-size: 15px; }
+    .switch { width: 48px; height: 28px; background: #1565C0; border-radius: 14px; position: relative; }
+    .switch::after { content: ''; width: 24px; height: 24px; background: #fff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
+    .switch.off { background: #CCC; }
+    .switch.off::after { right: auto; left: 2px; }
+    .screen-wrap { display: inline-block; margin: 0; }
+    #screens { display: flex; flex-wrap: wrap; gap: 0; }
+  </style>
+</head>
+<body>
+  <div id="screens">
+    <!-- HOME -->
+    <div class="screen-wrap" id="screen-home">
+      <div class="phone">
+        <div class="status">9:41</div>
+        <div class="content">
+          <h1>DogSafe</h1>
+          <p class="sub">Is it safe to walk your dog right now?</p>
+          <div class="card">
+            <div class="label">Location</div>
+            <div class="value">Manchester, United Kingdom</div>
+          </div>
+          <div class="banner safe">
+            <h2>Safe to walk</h2>
+            <p>Household summary for all saved dogs</p>
+          </div>
+          <div class="card">
+            <div class="row"><span class="dog-name">Max</span><span class="badge">Safe</span></div>
+            <div class="dog-meta">Labrador · Large · Adult</div>
+            <p style="color:#666;font-size:13px;margin-top:8px;">• Comfortable temperature for walking</p>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div class="metric"><div class="label">Air temp</div><div class="metric-val">18°C</div></div>
+              <div class="metric"><div class="label">Pavement est.</div><div class="metric-val">24°C</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs">
+          <div class="tab active"><span class="tab-icon">🏠</span>Home</div>
+          <div class="tab"><span class="tab-icon">🕐</span>Walk Times</div>
+          <div class="tab"><span class="tab-icon">🐕</span>Dogs</div>
+          <div class="tab"><span class="tab-icon">⚙️</span>Settings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WALK TIMES -->
+    <div class="screen-wrap" id="screen-walktimes">
+      <div class="phone">
+        <div class="status">9:41</div>
+        <div class="content">
+          <h1>Best Walk Windows</h1>
+          <p class="sub">Recommended times for the next 12–24 hours</p>
+          <div class="warn-box red">
+            <div class="warn-title">Expected peak heat</div>
+            <div style="font-size:20px;font-weight:800;color:#B71C1C;margin-top:4px;">14:00</div>
+          </div>
+          <div class="card">
+            <div class="window"><span class="dot good"></span><span class="time">07:00</span><span>Excellent — cool pavement</span></div>
+            <div class="window"><span class="dot good"></span><span class="time">08:30</span><span>Good conditions</span></div>
+            <div class="window"><span class="dot ok"></span><span class="time">12:00</span><span>Use caution — warming up</span></div>
+            <div class="window"><span class="dot bad"></span><span class="time">14:00</span><span>Avoid — peak heat</span></div>
+            <div class="window"><span class="dot good"></span><span class="time">19:30</span><span>Good evening walk</span></div>
+          </div>
+        </div>
+        <div class="tabs">
+          <div class="tab"><span class="tab-icon">🏠</span>Home</div>
+          <div class="tab active"><span class="tab-icon">🕐</span>Walk Times</div>
+          <div class="tab"><span class="tab-icon">🐕</span>Dogs</div>
+          <div class="tab"><span class="tab-icon">⚙️</span>Settings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOGS -->
+    <div class="screen-wrap" id="screen-dogs">
+      <div class="phone">
+        <div class="status">9:41</div>
+        <div class="content">
+          <div class="row" style="margin-bottom:16px;">
+            <h1>Your Dogs</h1>
+            <span style="background:#1565C0;color:#fff;padding:8px 14px;border-radius:8px;font-weight:700;font-size:14px;">+ Add</span>
+          </div>
+          <div class="card dog-card">
+            <div class="dog-name">Max</div>
+            <div class="dog-meta">Labrador Retriever · Large · Adult</div>
+          </div>
+          <div class="card dog-card">
+            <div class="dog-name">Bella</div>
+            <div class="dog-meta">Cocker Spaniel · Medium · Adult</div>
+          </div>
+          <div class="card dog-card" style="border-color:#2E7D32;">
+            <div class="dog-name">Poppy</div>
+            <div class="dog-meta">French Bulldog · Small · Senior</div>
+            <p style="color:#666;font-size:13px;margin-top:8px;">Heat-sensitive breed — extra caution in summer</p>
+          </div>
+        </div>
+        <div class="tabs">
+          <div class="tab"><span class="tab-icon">🏠</span>Home</div>
+          <div class="tab"><span class="tab-icon">🕐</span>Walk Times</div>
+          <div class="tab active"><span class="tab-icon">🐕</span>Dogs</div>
+          <div class="tab"><span class="tab-icon">⚙️</span>Settings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="screen-wrap" id="screen-settings">
+      <div class="phone">
+        <div class="status">9:41</div>
+        <div class="content">
+          <h1>Settings</h1>
+          <p class="sub">&nbsp;</p>
+          <div class="section">
+            <div class="section-title">Units</div>
+            <div class="switch-row"><span>Celsius (°C)</span><div class="switch"></div><span>Fahrenheit (°F)</span></div>
+          </div>
+          <div class="section">
+            <div class="section-title">Default walking surface</div>
+            <div class="switch-row"><span>Asphalt</span><div class="switch"></div></div>
+            <div class="switch-row"><span>Concrete</span><div class="switch off"></div></div>
+            <div class="switch-row"><span>Grass</span><div class="switch off"></div></div>
+          </div>
+          <div class="section">
+            <div class="section-title">Notifications</div>
+            <div class="switch-row"><span>Enable notifications</span><div class="switch"></div></div>
+            <div class="switch-row"><span>High-temperature alerts</span><div class="switch"></div></div>
+            <div class="switch-row"><span>Walk window reminders</span><div class="switch"></div></div>
+          </div>
+        </div>
+        <div class="tabs">
+          <div class="tab"><span class="tab-icon">🏠</span>Home</div>
+          <div class="tab"><span class="tab-icon">🕐</span>Walk Times</div>
+          <div class="tab"><span class="tab-icon">🐕</span>Dogs</div>
+          <div class="tab active"><span class="tab-icon">⚙️</span>Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
