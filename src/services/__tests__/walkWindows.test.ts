@@ -74,7 +74,7 @@ function windowDurationHours(window: { startTime: string; endTime: string }): nu
 function runTests() {
   const dog = makeDog();
   const hourly = makeHotDayForecast();
-  const windows = findWalkWindows([dog], hourly, 'grass', 'UTC');
+  const windows = findWalkWindows([dog], hourly, ['grass'], 'UTC');
 
   assert(windows.length > 0, 'Should find at least one walk window');
   assert(windows.length <= 3, 'Should return at most three windows');
@@ -99,7 +99,7 @@ function runTests() {
 
   const husky = makeDog({ breedId: 'siberian-husky', name: 'Luna', size: 'large' });
   const coldHourly = makeColdAllDaySafeForecast();
-  const coldWindows = findWalkWindows([husky], coldHourly, 'grass', 'UTC');
+  const coldWindows = findWalkWindows([husky], coldHourly, ['grass'], 'UTC');
 
   assert(coldWindows.length >= 2, 'Cold all-day safe forecast should show multiple windows');
   assert(

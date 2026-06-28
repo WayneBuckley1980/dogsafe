@@ -48,7 +48,7 @@ function runTests() {
     createdAt: '',
     updatedAt: '',
   };
-  const windows = findWalkWindows([dog], hourly, 'grass', '');
+  const windows = findWalkWindows([dog], hourly, ['grass'], '');
   assert(windows.length > 0, 'Walk windows with empty timezone should not throw');
   assert(windows[0].label.includes('–'), `Walk window label should be formatted, got ${windows[0].label}`);
 

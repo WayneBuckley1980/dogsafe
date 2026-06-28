@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Image,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -11,7 +13,7 @@ import {
 } from 'react-native';
 import type { DogAgeGroup, DogProfile, DogSize } from '@/src/types/dog';
 import { pickDogPhoto, type DogPhotoChange } from '@/src/services/dogPhoto';
-import { BREEDS, searchBreeds } from '@/src/utils/breeds';
+import { BREEDS, getBreedById, searchBreeds } from '@/src/utils/breeds';
 
 export type DogFormData = Omit<DogProfile, 'id' | 'createdAt' | 'updatedAt' | 'photoUri'>;
 
@@ -43,6 +45,13 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
   const filteredBreeds = useMemo(() => searchBreeds(breedQuery), [breedQuery]);
   const selectedBreed = BREEDS.find((breed) => breed.id === breedId);
   const isMixed = breedId === 'mixed';
+
+  useEffect(() => {
+    if (initial?.breedId) {
+      const breed = getBreedById(initial.breedId);
+      if (breed) setBreedQuery(breed.name);
+    }
+  }, [initial?.breedId]);
 
   useEffect(() => {
     if (selectedBreed && !isMixed) {
@@ -102,153 +111,167 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.label}>Photo</Text>
-      <View style={styles.photoSection}>
-        {previewUri ? (
-          <Image source={{ uri: previewUri }} style={styles.photo} accessibilityLabel="Dog photo" />
-        ) : (
-          <View style={styles.photoPlaceholder}>
-            <Text style={styles.photoPlaceholderText}>🐕</Text>
-          </View>
-        )}
-        <View style={styles.photoActions}>
-          <Pressable
-            style={styles.photoButton}
-            onPress={handlePickPhoto}
-            disabled={pickingPhoto || submitting || deleting}
-          >
-            <Text style={styles.photoButtonText}>
-              {previewUri ? 'Change photo' : 'Add photo'}
-            </Text>
-          </Pressable>
-          {previewUri && (
-            <Pressable onPress={handleRemovePhoto} disabled={submitting || deleting}>
-              <Text style={styles.removePhotoText}>Remove photo</Text>
-            </Pressable>
-          )}
-        </View>
-      </View>
-
-      <Text style={styles.label}>Name</Text>
-      <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Dog name" />
-
-      <Text style={styles.label}>Breed</Text>
-      <TextInput
-        style={styles.input}
-        value={breedQuery}
-        onChangeText={setBreedQuery}
-        placeholder="Search breeds"
-      />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow}>
-        {filteredBreeds.slice(0, 12).map((breed) => (
-          <Pressable
-            key={breed.id}
-            style={[styles.chip, breedId === breed.id && styles.chipSelected]}
-            onPress={() => {
-              setBreedId(breed.id);
-              setBreedQuery(breed.name);
-            }}
-          >
-            <Text style={[styles.chipText, breedId === breed.id && styles.chipTextSelected]}>
-              {breed.name}
-            </Text>
-          </Pressable>
-        ))}
-      </ScrollView>
-
-      {selectedBreed && (
-        <View style={styles.traitPreview}>
-          <Text style={styles.traitTitle}>Breed traits</Text>
-          <Text style={styles.traitItem}>
-            Flat face: {selectedBreed.traits.brachycephalic ? 'Yes' : 'No'}
-          </Text>
-          <Text style={styles.traitItem}>
-            Double coat: {selectedBreed.traits.doubleCoat ? 'Yes' : 'No'}
-          </Text>
-          <Text style={styles.traitItem}>
-            Thin coat: {selectedBreed.traits.thinCoat ? 'Yes' : 'No'}
-          </Text>
-        </View>
-      )}
-
-      {isMixed && (
-        <View style={styles.traitPreview}>
-          <Text style={styles.traitTitle}>Custom traits</Text>
-          <View style={styles.switchRow}>
-            <Text>Flat-faced (brachycephalic)</Text>
-            <Switch value={brachycephalic} onValueChange={setBrachycephalic} />
-          </View>
-          <View style={styles.switchRow}>
-            <Text>Double coat</Text>
-            <Switch value={doubleCoat} onValueChange={setDoubleCoat} />
-          </View>
-          <View style={styles.switchRow}>
-            <Text>Thin coat</Text>
-            <Switch value={thinCoat} onValueChange={setThinCoat} />
-          </View>
-        </View>
-      )}
-
-      <Text style={styles.label}>Size</Text>
-      <View style={styles.row}>
-        {SIZES.map((option) => (
-          <Pressable
-            key={option}
-            style={[styles.option, size === option && styles.optionSelected]}
-            onPress={() => setSize(option)}
-          >
-            <Text style={[styles.optionText, size === option && styles.optionTextSelected]}>
-              {option}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-
-      <Text style={styles.label}>Age</Text>
-      <View style={styles.row}>
-        {AGES.map((option) => (
-          <Pressable
-            key={option}
-            style={[styles.option, ageGroup === option && styles.optionSelected]}
-            onPress={() => setAgeGroup(option)}
-          >
-            <Text style={[styles.optionText, ageGroup === option && styles.optionTextSelected]}>
-              {option}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-
-      <Pressable
-        style={[styles.submit, submitting && styles.submitDisabled]}
-        onPress={handleSubmit}
-        disabled={submitting || deleting || !name.trim()}
+    <KeyboardAvoidingView
+      style={styles.flex}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <ScrollView
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
       >
-        <Text style={styles.submitText}>{initial ? 'Save Changes' : 'Add Dog'}</Text>
-      </Pressable>
+        <Text style={styles.label}>Photo</Text>
+        <View style={styles.photoSection}>
+          {previewUri ? (
+            <Image source={{ uri: previewUri }} style={styles.photo} accessibilityLabel="Dog photo" />
+          ) : (
+            <View style={styles.photoPlaceholder}>
+              <Text style={styles.photoPlaceholderText}>🐕</Text>
+            </View>
+          )}
+          <View style={styles.photoActions}>
+            <Pressable
+              style={styles.photoButton}
+              onPress={handlePickPhoto}
+              disabled={pickingPhoto || submitting || deleting}
+            >
+              <Text style={styles.photoButtonText}>
+                {previewUri ? 'Change photo' : 'Add photo'}
+              </Text>
+            </Pressable>
+            {previewUri && (
+              <Pressable onPress={handleRemovePhoto} disabled={submitting || deleting}>
+                <Text style={styles.removePhotoText}>Remove photo</Text>
+              </Pressable>
+            )}
+          </View>
+        </View>
 
-      {initial && onDelete && (
+        <Text style={styles.label}>Name</Text>
+        <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Dog name" />
+
+        <Text style={styles.label}>Breed</Text>
+        <TextInput
+          style={styles.input}
+          value={breedQuery}
+          onChangeText={setBreedQuery}
+          placeholder="Search breeds"
+          autoCorrect={false}
+          autoCapitalize="words"
+        />
+        <View style={styles.chipWrap}>
+          {filteredBreeds.slice(0, 12).map((breed) => (
+            <Pressable
+              key={breed.id}
+              style={[styles.chip, breedId === breed.id && styles.chipSelected]}
+              onPress={() => {
+                setBreedId(breed.id);
+                setBreedQuery(breed.name);
+              }}
+            >
+              <Text style={[styles.chipText, breedId === breed.id && styles.chipTextSelected]}>
+                {breed.name}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {selectedBreed && !isMixed ? (
+          <View style={styles.traitPreview}>
+            <Text style={styles.traitTitle}>Breed traits</Text>
+            <Text style={styles.traitItem}>
+              Flat face: {selectedBreed.traits.brachycephalic ? 'Yes' : 'No'}
+            </Text>
+            <Text style={styles.traitItem}>
+              Double coat: {selectedBreed.traits.doubleCoat ? 'Yes' : 'No'}
+            </Text>
+            <Text style={styles.traitItem}>
+              Thin coat: {selectedBreed.traits.thinCoat ? 'Yes' : 'No'}
+            </Text>
+          </View>
+        ) : null}
+
+        {isMixed ? (
+          <View style={styles.traitPreview}>
+            <Text style={styles.traitTitle}>Custom traits</Text>
+            <View style={styles.switchRow}>
+              <Text>Flat-faced (brachycephalic)</Text>
+              <Switch value={brachycephalic} onValueChange={setBrachycephalic} />
+            </View>
+            <View style={styles.switchRow}>
+              <Text>Double coat</Text>
+              <Switch value={doubleCoat} onValueChange={setDoubleCoat} />
+            </View>
+            <View style={styles.switchRow}>
+              <Text>Thin coat</Text>
+              <Switch value={thinCoat} onValueChange={setThinCoat} />
+            </View>
+          </View>
+        ) : null}
+
+        <Text style={styles.label}>Size</Text>
+        <View style={styles.row}>
+          {SIZES.map((option) => (
+            <Pressable
+              key={option}
+              style={[styles.option, size === option && styles.optionSelected]}
+              onPress={() => setSize(option)}
+            >
+              <Text style={[styles.optionText, size === option && styles.optionTextSelected]}>
+                {option}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.label}>Age</Text>
+        <View style={styles.row}>
+          {AGES.map((option) => (
+            <Pressable
+              key={option}
+              style={[styles.option, ageGroup === option && styles.optionSelected]}
+              onPress={() => setAgeGroup(option)}
+            >
+              <Text style={[styles.optionText, ageGroup === option && styles.optionTextSelected]}>
+                {option}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
         <Pressable
-          style={[styles.deleteButton, deleting && styles.submitDisabled]}
-          onPress={async () => {
-            setDeleting(true);
-            try {
-              await onDelete();
-            } finally {
-              setDeleting(false);
-            }
-          }}
-          disabled={submitting || deleting}
+          style={[styles.submit, submitting && styles.submitDisabled]}
+          onPress={handleSubmit}
+          disabled={submitting || deleting || !name.trim()}
         >
-          <Text style={styles.deleteButtonText}>Remove Dog</Text>
+          <Text style={styles.submitText}>{initial ? 'Save Changes' : 'Add Dog'}</Text>
         </Pressable>
-      )}
-    </ScrollView>
+
+        {initial && onDelete ? (
+          <Pressable
+            style={[styles.deleteButton, deleting && styles.submitDisabled]}
+            onPress={async () => {
+              setDeleting(true);
+              try {
+                await onDelete();
+              } finally {
+                setDeleting(false);
+              }
+            }}
+            disabled={submitting || deleting}
+          >
+            <Text style={styles.deleteButtonText}>Remove Dog</Text>
+          </Pressable>
+        ) : null}
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
   container: {
     padding: 16,
     paddingBottom: 40,
@@ -307,16 +330,19 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: '#fff',
   },
-  chipRow: {
+  chipWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     marginTop: 8,
     marginBottom: 8,
+    minHeight: 72,
   },
   chip: {
     backgroundColor: '#eee',
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    marginRight: 8,
   },
   chipSelected: {
     backgroundColor: '#1565C0',

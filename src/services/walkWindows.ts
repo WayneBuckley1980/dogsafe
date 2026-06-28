@@ -1,7 +1,7 @@
 import type { DogProfile, SurfaceType } from '@/src/types/dog';
 import type { HourlyForecast } from '@/src/types/weather';
 import type { Verdict, WalkWindow } from '@/src/types/safety';
-import { evaluateHouseholdSafety } from '@/src/services/safetyEngine';
+import { evaluateHouseholdSafetyForSurfaces } from '@/src/services/safetyEngine';
 import { formatTime, parseWeatherTime, resolveTimezone } from '@/src/services/weather';
 
 const VERDICT_SCORE: Record<Verdict, number> = {
@@ -21,13 +21,15 @@ const DAYTIME_PERIODS = [
   { name: 'Evening', startHour: 17, endHour: 22 },
 ] as const;
 
-interface HourSlot {
+export interface HourlyVerdictSlot {
   index: number;
   time: string;
   verdict: Verdict;
   score: number;
   apparentTemp: number;
 }
+
+interface HourSlot extends HourlyVerdictSlot {}
 
 function scoreFromVerdict(verdict: Verdict): number {
   return VERDICT_SCORE[verdict];
@@ -95,7 +97,7 @@ function groupSlotsByDay(slots: HourSlot[], timezone?: string): HourSlot[][] {
 function buildHourSlots(
   dogs: DogProfile[],
   hourly: HourlyForecast,
-  surfaceType: SurfaceType,
+  surfaceTypes: SurfaceType[],
   maxHours: number,
   timezone?: string,
 ): HourSlot[] {
@@ -115,7 +117,7 @@ function buildHourSlots(
       time: hourly.time[i],
     };
 
-    const household = evaluateHouseholdSafety(dogs, conditions, surfaceType, timezone);
+    const household = evaluateHouseholdSafetyForSurfaces(dogs, conditions, surfaceTypes, timezone);
     slots.push({
       index: i,
       time: hourly.time[i],
@@ -386,13 +388,13 @@ function dedupeWindows(windows: WalkWindow[], timezone?: string): WalkWindow[] {
 export function findWalkWindows(
   dogs: DogProfile[],
   hourly: HourlyForecast,
-  surfaceType: SurfaceType,
+  surfaceTypes: SurfaceType[],
   timezone?: string,
   maxHours = 24,
 ): WalkWindow[] {
   if (dogs.length === 0 || hourly.time.length === 0) return [];
 
-  const slots = buildHourSlots(dogs, hourly, surfaceType, maxHours, timezone);
+  const slots = buildHourSlots(dogs, hourly, surfaceTypes, maxHours, timezone);
   const candidates: WalkWindow[] = [];
 
   for (const daySlots of groupSlotsByDay(slots, timezone)) {
@@ -439,10 +441,10 @@ export function findWalkWindows(
 export function findNextSafeWindow(
   dogs: DogProfile[],
   hourly: HourlyForecast,
-  surfaceType: SurfaceType,
+  surfaceTypes: SurfaceType[],
   timezone?: string,
 ): WalkWindow | null {
-  const windows = findWalkWindows(dogs, hourly, surfaceType, timezone);
+  const windows = findWalkWindows(dogs, hourly, surfaceTypes, timezone);
   return windows.find((window) => window.verdict === 'safe') ?? windows[0] ?? null;
 }
 
@@ -452,17 +454,29 @@ export function findPeakHeatHour(hourly: HourlyForecast, maxHours = 24): string 
 
   let peakIndex = 0;
   for (let i = 1; i < hours; i++) {
-    if (hourly.temperature[i] > hourly.temperature[peakIndex]) {
+    const heatA = hourly.apparentTemperature[i];
+    const heatB = hourly.apparentTemperature[peakIndex];
+    if (heatA > heatB) {
       peakIndex = i;
     }
   }
   return hourly.time[peakIndex];
 }
 
+export function getHourlyVerdictSlots(
+  dogs: DogProfile[],
+  hourly: HourlyForecast,
+  surfaceTypes: SurfaceType[],
+  timezone?: string,
+  maxHours = 24,
+): HourlyVerdictSlot[] {
+  return buildHourSlots(dogs, hourly, surfaceTypes, maxHours, timezone);
+}
+
 export function findUpcomingHeatWarningHour(
   dogs: DogProfile[],
   hourly: HourlyForecast,
-  surfaceType: SurfaceType,
+  surfaceTypes: SurfaceType[],
   timezone?: string,
 ): { time: string; hoursUntil: number } | null {
   const hours = Math.min(24, hourly.time.length);
@@ -478,7 +492,7 @@ export function findUpcomingHeatWarningHour(
       weatherCode: hourly.weatherCode[i],
       time: hourly.time[i],
     };
-    const result = evaluateHouseholdSafety(dogs, conditions, surfaceType, timezone);
+    const result = evaluateHouseholdSafetyForSurfaces(dogs, conditions, surfaceTypes, timezone);
     if (result.worstHeatLevel === 'warning' || result.worstHeatLevel === 'danger') {
       return { time: hourly.time[i], hoursUntil: i };
     }

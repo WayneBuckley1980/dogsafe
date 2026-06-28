@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import { fetchWeatherForLocation } from '@/src/services/weather';
+import { refreshBackgroundSafetyAlerts } from '@/src/services/backgroundNotifications';
 import { getSavedLocation, saveWeatherCache } from '@/src/storage/settings';
 import { supportsBackgroundFetch } from '@/src/utils/runtime';
 
@@ -27,6 +28,7 @@ export function initializeBackgroundTasks(): void {
 
           const snapshot = await fetchWeatherForLocation(location);
           await saveWeatherCache(snapshot);
+          await refreshBackgroundSafetyAlerts();
           return BackgroundFetch.BackgroundFetchResult.NewData;
         } catch {
           return BackgroundFetch.BackgroundFetchResult.Failed;

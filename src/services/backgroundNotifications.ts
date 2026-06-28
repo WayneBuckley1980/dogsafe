@@ -1,0 +1,70 @@
+import { getDogProfiles } from '@/src/storage/dogProfiles';
+import {
+  getLastVerdict,
+  getSavedLocation,
+  getSettings,
+  getWeatherCache,
+  saveLastVerdict,
+} from '@/src/storage/settings';
+import { evaluateHouseholdSafetyForSurfaces } from '@/src/services/safetyEngine';
+import { findWalkWindows } from '@/src/services/walkWindows';
+import { fetchWeatherForLocation } from '@/src/services/weather';
+import { scheduleSafetyNotifications } from '@/src/services/notifications';
+import { syncSafetyWidget } from '@/src/services/widgetSync';
+
+/** Evaluate safety from cached/fetched weather and send background alerts. */
+export async function refreshBackgroundSafetyAlerts(): Promise<void> {
+  const [settings, location, cacheEntry, dogs] = await Promise.all([
+    getSettings(),
+    getSavedLocation(),
+    getWeatherCache(),
+    getDogProfiles(),
+  ]);
+
+  if (!settings.notificationsEnabled || !location) return;
+
+  let weather = cacheEntry?.snapshot ?? null;
+  if (!weather) {
+    try {
+      weather = await fetchWeatherForLocation(location);
+    } catch {
+      return;
+    }
+  }
+
+  const safety = evaluateHouseholdSafetyForSurfaces(
+    dogs,
+    weather.current,
+    settings.enabledSurfaces,
+    weather.location.timezone,
+    { useLiveHour: true },
+  );
+  const walkWindows = findWalkWindows(
+    dogs,
+    weather.hourly,
+    settings.enabledSurfaces,
+    weather.location.timezone,
+  );
+  const previousVerdict = await getLastVerdict();
+
+  await scheduleSafetyNotifications({
+    settings,
+    safety,
+    walkWindows,
+    hourly: weather.hourly,
+    dogs,
+    surfaceTypes: settings.enabledSurfaces,
+    timezone: weather.location.timezone,
+    previousVerdict,
+    allowImmediate: true,
+  });
+  await saveLastVerdict(safety.verdict);
+
+  await syncSafetyWidget({
+    verdict: safety.verdict,
+    temperature: weather.current.temperature,
+    temperatureUnit: settings.temperatureUnit,
+    locationName: location.name,
+    timezone: weather.location.timezone,
+  });
+}

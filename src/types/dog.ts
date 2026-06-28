@@ -38,7 +38,10 @@ export type TemperatureUnit = 'celsius' | 'fahrenheit';
 
 export interface AppSettings {
   temperatureUnit: TemperatureUnit;
-  defaultSurface: SurfaceType;
+  /** Surfaces to include in safety checks (one or more). */
+  enabledSurfaces: SurfaceType[];
+  /** @deprecated Migrated to enabledSurfaces on load. */
+  defaultSurface?: SurfaceType;
   notificationsEnabled: boolean;
   heatAlertsEnabled: boolean;
   walkWindowAlertsEnabled: boolean;
@@ -48,7 +51,7 @@ export interface AppSettings {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   temperatureUnit: 'celsius',
-  defaultSurface: 'asphalt',
+  enabledSurfaces: ['asphalt'],
   notificationsEnabled: true,
   heatAlertsEnabled: true,
   walkWindowAlertsEnabled: true,

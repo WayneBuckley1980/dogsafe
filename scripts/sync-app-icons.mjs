@@ -56,11 +56,12 @@ function solidBackgroundSvg(size, color) {
 </svg>`;
 }
 
-function monochromeSvg(size, fontSize) {
+function notificationIconSvg(size) {
   return `<svg width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
-  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle"
-    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
-    font-weight="700" font-size="${fontSize}" fill="#000000">DogSafe</text>
+  <circle cx="${Math.round(size * 0.36)}" cy="${Math.round(size * 0.38)}" r="${Math.round(size * 0.05)}" fill="#FFFFFF"/>
+  <circle cx="${Math.round(size * 0.5)}" cy="${Math.round(size * 0.33)}" r="${Math.round(size * 0.055)}" fill="#FFFFFF"/>
+  <circle cx="${Math.round(size * 0.64)}" cy="${Math.round(size * 0.38)}" r="${Math.round(size * 0.05)}" fill="#FFFFFF"/>
+  <ellipse cx="${Math.round(size * 0.5)}" cy="${Math.round(size * 0.58)}" rx="${Math.round(size * 0.12)}" ry="${Math.round(size * 0.09)}" fill="#FFFFFF"/>
 </svg>`;
 }
 
@@ -75,7 +76,8 @@ async function main() {
   await render(fullBleedIconSvg(1024, 164), path.join(IMG, 'icon.png'), 1024);
   await render(androidForegroundSvg(1024, 120), path.join(IMG, 'android-icon-foreground.png'), 1024);
   await render(solidBackgroundSvg(1024, BLUE_SOLID), path.join(IMG, 'android-icon-background.png'), 1024);
-  await render(monochromeSvg(432, 56), path.join(IMG, 'android-icon-monochrome.png'), 432);
+  await render(notificationIconSvg(96), path.join(IMG, 'notification-icon.png'), 96);
+  await render(notificationIconSvg(96), path.join(IMG, 'android-icon-monochrome.png'), 96);
   await render(fullBleedIconSvg(512, 82), path.join(IMG, 'splash-icon.png'), 512);
   await render(fullBleedIconSvg(48, 8), path.join(IMG, 'favicon.png'), 48);
 

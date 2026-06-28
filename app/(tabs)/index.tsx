@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -20,6 +20,7 @@ import { formatTemperature, formatTemperaturePrecise } from '@/src/utils/tempera
 import { estimatePavementTemperature, buildPavementInput } from '@/src/services/pavement';
 import { formatTime } from '@/src/services/weather';
 import { getPavementAdvice } from '@/src/services/safetyAdvice';
+import { SunPavementWarningBanner } from '@/src/components/SunPavementWarningBanner';
 import { ExpoCompatibilityBanner } from '@/src/components/ExpoCompatibilityBanner';
 import { router } from 'expo-router';
 
@@ -32,6 +33,7 @@ export default function HomeScreen() {
     weatherUpdatedAt,
     weatherIsStale,
     safety,
+    sunPavementWarning,
     loading,
     refreshingWeather,
     error,
@@ -56,13 +58,19 @@ export default function HomeScreen() {
     setCityResults(results);
   }
 
-  const pavement = weather
-    ? estimatePavementTemperature(
-        buildPavementInput(weather.current, settings.defaultSurface, weather.location.timezone, {
+  const pavementBySurface = useMemo(() => {
+    if (!weather) return [];
+    return settings.enabledSurfaces.map((surface) => ({
+      surface,
+      estimate: estimatePavementTemperature(
+        buildPavementInput(weather.current, surface, weather.location.timezone, {
           useLiveHour: true,
         }),
-      )
-    : null;
+      ),
+    }));
+  }, [weather, settings.enabledSurfaces]);
+
+  const primarySurface = settings.enabledSurfaces[0] ?? 'asphalt';
 
   const updatedAtLabel =
     weatherUpdatedAt && weather
@@ -138,7 +146,7 @@ export default function HomeScreen() {
             airTemp={weather.current.temperature}
             feelsLike={weather.current.apparentTemperature}
             winterHazards={safety.allWinterHazards}
-            surfaceType={settings.defaultSurface}
+            surfaceType={primarySurface}
             reasons={uniqueHouseholdReasons}
           />
 
@@ -153,6 +161,8 @@ export default function HomeScreen() {
               temperatureUnit={settings.temperatureUnit}
             />
           )}
+
+          {sunPavementWarning ? <SunPavementWarningBanner warning={sunPavementWarning} /> : null}
 
           <View style={styles.weatherCard}>
             <View style={styles.weatherCardHeader}>
@@ -178,21 +188,30 @@ export default function HomeScreen() {
             <Text style={styles.weatherLine}>
               Wind: {Math.round(weather.current.windSpeed)} km/h · UV {weather.current.uvIndex.toFixed(1)}
             </Text>
-            {pavement && (
+            {pavementBySurface.length > 0 && (
               <>
                 <Pressable
                   onPress={() => setPavementAdviceOpen(true)}
                   accessibilityRole="button"
                   accessibilityLabel="Estimated surface temperatures. Tap to learn how we calculate this."
                 >
-                  <Text style={styles.weatherLine}>
-                    Est. sunny {settings.defaultSurface}:{' '}
-                    {formatTemperaturePrecise(pavement.sunnySurface, settings.temperatureUnit)}
-                  </Text>
+                  {pavementBySurface.map(({ surface, estimate }) => (
+                    <Text key={surface} style={styles.weatherLine}>
+                      Est. sunny {surface}:{' '}
+                      {formatTemperaturePrecise(estimate.sunnySurface, settings.temperatureUnit)}
+                    </Text>
+                  ))}
                   <Text style={styles.weatherLine}>
                     Est. shade/grass:{' '}
-                    {formatTemperaturePrecise(pavement.shadeSurface, settings.temperatureUnit)} /{' '}
-                    {formatTemperaturePrecise(pavement.grassSurface, settings.temperatureUnit)}
+                    {formatTemperaturePrecise(
+                      pavementBySurface[0].estimate.shadeSurface,
+                      settings.temperatureUnit,
+                    )}{' '}
+                    /{' '}
+                    {formatTemperaturePrecise(
+                      pavementBySurface[0].estimate.grassSurface,
+                      settings.temperatureUnit,
+                    )}
                   </Text>
                   <Text style={styles.estimateHint}>
                     Tap to see how surface temperatures are estimated
@@ -203,7 +222,7 @@ export default function HomeScreen() {
                   onClose={() => setPavementAdviceOpen(false)}
                   title="Surface temperature estimates"
                   subtitle="Screening tool — not a direct measurement"
-                  sections={getPavementAdvice(settings.defaultSurface)}
+                  sections={getPavementAdvice(primarySurface)}
                 />
               </>
             )}
@@ -248,7 +267,7 @@ export default function HomeScreen() {
                 key={result.dog.id}
                 result={result}
                 temperatureUnit={settings.temperatureUnit}
-                surfaceType={settings.defaultSurface}
+                surfaceType={primarySurface}
                 airTemp={weather.current.temperature}
                 feelsLike={weather.current.apparentTemperature}
               />

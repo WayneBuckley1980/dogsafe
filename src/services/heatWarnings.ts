@@ -10,45 +10,37 @@ interface HeatInput {
 }
 
 const BASE_THRESHOLDS = {
-  watchAir: 28,
   watchFeelsLike: 30,
-  warningAir: 32,
   warningFeelsLike: 35,
-  dangerAir: 35,
   dangerFeelsLike: 38,
 };
 
 const CAR_WARNING_AIR_TEMP = 24;
 
+/** Open-Meteo apparent_temperature reflects heat index in warm, humid conditions. */
+export function effectiveHeatTemp(airTemp: number, feelsLike: number): number {
+  return Math.max(airTemp, feelsLike);
+}
+
 export function assessHeat(input: HeatInput): HeatAssessment {
   const adjustment = getHeatThresholdAdjustment(input.traits, input.humidity);
-  const humidHeatBonus = input.humidity >= 70 && input.airTemp >= 28;
+  const heatTemp = effectiveHeatTemp(input.airTemp, input.feelsLike);
+  const humidHeatBonus = input.humidity >= 70 && heatTemp >= 28;
 
-  const watchAir = BASE_THRESHOLDS.watchAir - adjustment;
-  const watchFeelsLike = BASE_THRESHOLDS.watchFeelsLike - adjustment;
-  const warningAir = BASE_THRESHOLDS.warningAir - adjustment;
-  const warningFeelsLike = BASE_THRESHOLDS.warningFeelsLike - adjustment;
-  const dangerAir = BASE_THRESHOLDS.dangerAir - adjustment;
-  const dangerFeelsLike = BASE_THRESHOLDS.dangerFeelsLike - adjustment;
+  const watchThreshold = BASE_THRESHOLDS.watchFeelsLike - adjustment;
+  const warningThreshold = BASE_THRESHOLDS.warningFeelsLike - adjustment;
+  const dangerThreshold = BASE_THRESHOLDS.dangerFeelsLike - adjustment;
 
   let level: HeatLevel = 'none';
   let message = 'Temperatures are comfortable for walking.';
 
-  if (
-    input.airTemp >= dangerAir ||
-    input.feelsLike >= dangerFeelsLike ||
-    (humidHeatBonus && input.airTemp >= warningAir)
-  ) {
+  if (heatTemp >= dangerThreshold || (humidHeatBonus && heatTemp >= warningThreshold)) {
     level = 'danger';
     message = 'Avoid outdoor exercise; heatstroke risk is high. Walk only if essential, in shade, with water.';
-  } else if (
-    input.airTemp >= warningAir ||
-    input.feelsLike >= warningFeelsLike ||
-    humidHeatBonus
-  ) {
+  } else if (heatTemp >= warningThreshold || humidHeatBonus) {
     level = 'warning';
     message = 'Limit exercise and keep walks short. Brachycephalic, senior, and puppy dogs are at elevated risk.';
-  } else if (input.airTemp >= watchAir || input.feelsLike >= watchFeelsLike) {
+  } else if (heatTemp >= watchThreshold) {
     level = 'watch';
     message = 'Short walks only; bring water and avoid midday sun.';
   }
@@ -56,7 +48,7 @@ export function assessHeat(input: HeatInput): HeatAssessment {
   return {
     level,
     message,
-    showCarWarning: input.airTemp >= CAR_WARNING_AIR_TEMP,
+    showCarWarning: heatTemp >= CAR_WARNING_AIR_TEMP,
     showHeatstrokePanel: level === 'warning' || level === 'danger',
   };
 }

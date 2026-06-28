@@ -13,6 +13,7 @@ import type { AppSettings, DogProfile, SurfaceType } from '@/src/types/dog';
 import { DEFAULT_SETTINGS } from '@/src/types/dog';
 import type { GeoLocation, WeatherSnapshot } from '@/src/types/weather';
 import type { HouseholdSafetyResult, WalkWindow } from '@/src/types/safety';
+import type { SunPavementWarning } from '@/src/services/pavement';
 import { getDogProfiles } from '@/src/storage/dogProfiles';
 import {
   getLastVerdict,
@@ -27,9 +28,10 @@ import {
 } from '@/src/storage/settings';
 import { registerBackgroundWeatherFetch } from '@/src/services/backgroundTasks';
 import { fetchWeatherForLocation, searchLocations } from '@/src/services/weather';
-import { evaluateHouseholdSafety } from '@/src/services/safetyEngine';
+import { evaluateHouseholdSafetyForSurfaces, getHouseholdSunPavementWarning } from '@/src/services/safetyEngine';
 import { findWalkWindows } from '@/src/services/walkWindows';
 import { scheduleSafetyNotifications } from '@/src/services/notifications';
+import { syncSafetyWidget } from '@/src/services/widgetSync';
 import * as Location from 'expo-location';
 
 const WEATHER_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
@@ -46,6 +48,7 @@ interface AppContextValue {
   weatherUpdatedAt: string | null;
   weatherIsStale: boolean;
   safety: HouseholdSafetyResult | null;
+  sunPavementWarning: SunPavementWarning | null;
   walkWindows: WalkWindow[];
   loading: boolean;
   refreshingWeather: boolean;
@@ -73,6 +76,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const weatherRef = useRef<WeatherSnapshot | null>(null);
   const weatherUpdatedAtRef = useRef<string | null>(null);
   const locationRef = useRef<GeoLocation | null>(null);
+  const appStateRef = useRef<AppStateStatus>(AppState.currentState);
+  const notificationSyncRef = useRef<{ signature: string; at: number } | null>(null);
+  const [backgroundNotificationTick, setBackgroundNotificationTick] = useState(0);
 
   useEffect(() => {
     weatherRef.current = weather;
@@ -229,6 +235,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextState: AppStateStatus) => {
+      appStateRef.current = nextState;
+
+      if (nextState === 'background' || nextState === 'inactive') {
+        setBackgroundNotificationTick((tick) => tick + 1);
+      }
+
       if (nextState !== 'active' || !locationRef.current) return;
 
       void (async () => {
@@ -269,28 +281,63 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const safety = useMemo(() => {
     if (!weather) return null;
-    return evaluateHouseholdSafety(
+    return evaluateHouseholdSafetyForSurfaces(
       dogs,
       weather.current,
-      settings.defaultSurface,
+      settings.enabledSurfaces,
       weather.location.timezone,
       { useLiveHour: true },
     );
-  }, [dogs, weather, settings.defaultSurface, liveHourTick]);
+  }, [dogs, weather, settings.enabledSurfaces, liveHourTick]);
+
+  const sunPavementWarning = useMemo(() => {
+    if (!weather || dogs.length === 0) return null;
+    return getHouseholdSunPavementWarning(
+      dogs,
+      weather.current,
+      settings.enabledSurfaces,
+      weather.location.timezone,
+      { useLiveHour: true },
+    );
+  }, [dogs, weather, settings.enabledSurfaces, liveHourTick]);
 
   const walkWindows = useMemo(() => {
     if (!weather) return [];
     return findWalkWindows(
       dogs,
       weather.hourly,
-      settings.defaultSurface,
+      settings.enabledSurfaces,
       weather.location.timezone,
     );
-  }, [dogs, weather, settings.defaultSurface]);
+  }, [dogs, weather, settings.enabledSurfaces]);
 
   useEffect(() => {
     async function syncNotifications() {
       if (!weather || !safety) return;
+
+      const signature = [
+        safety.verdict,
+        safety.worstHeatLevel,
+        walkWindows[0]?.startTime ?? '',
+        settings.notificationsEnabled,
+        settings.heatAlertsEnabled,
+        settings.walkWindowAlertsEnabled,
+        settings.conditionChangeAlertsEnabled,
+        settings.morningSummaryEnabled,
+      ].join('|');
+      const now = Date.now();
+      const allowImmediate = appStateRef.current !== 'active';
+      const lastSync = notificationSyncRef.current;
+      if (
+        !allowImmediate &&
+        lastSync &&
+        lastSync.signature === signature &&
+        now - lastSync.at < 60_000
+      ) {
+        return;
+      }
+      notificationSyncRef.current = { signature, at: now };
+
       const previousVerdict = await getLastVerdict();
       await scheduleSafetyNotifications({
         settings,
@@ -298,14 +345,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
         walkWindows,
         hourly: weather.hourly,
         dogs,
-        surfaceType: settings.defaultSurface as SurfaceType,
+        surfaceTypes: settings.enabledSurfaces,
         timezone: weather.location.timezone,
         previousVerdict,
+        allowImmediate,
       });
-      await saveLastVerdict(safety.verdict);
+      if (allowImmediate) {
+        await saveLastVerdict(safety.verdict);
+      }
+
+      await syncSafetyWidget({
+        verdict: safety.verdict,
+        temperature: weather.current.temperature,
+        temperatureUnit: settings.temperatureUnit,
+        locationName: location?.name ?? weather.location.name,
+        timezone: weather.location.timezone,
+      });
     }
     syncNotifications();
-  }, [weather, safety, walkWindows, settings, dogs]);
+  }, [weather, safety, walkWindows, settings, dogs, location, backgroundNotificationTick]);
 
   const value: AppContextValue = {
     dogs,
@@ -315,6 +373,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     weatherUpdatedAt,
     weatherIsStale,
     safety,
+    sunPavementWarning,
     walkWindows,
     loading,
     refreshingWeather,

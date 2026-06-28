@@ -1,10 +1,19 @@
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import type { AppSettings } from '@/src/types/dog';
 import type { HouseholdSafetyResult, WalkWindow } from '@/src/types/safety';
-import { formatTime } from '@/src/services/weather';
-import { findPeakHeatHour, findUpcomingHeatWarningHour } from '@/src/services/walkWindows';
-import { parseWeatherTime } from '@/src/services/weather';
-import { markHeatAlertSent, shouldSendHeatAlert } from '@/src/storage/settings';
+import {
+  buildScheduledNotifications,
+  NOTIFICATION_IDS,
+  pickImmediateAlert,
+  type NotificationPlanInput,
+  type ScheduledNotificationSpec,
+} from '@/src/services/notificationLogic';
+import {
+  markConditionAlertSent,
+  markHeatAlertSent,
+  shouldSendConditionAlert,
+  shouldSendHeatAlert,
+} from '@/src/storage/settings';
 import type { HourlyForecast } from '@/src/types/weather';
 import type { DogProfile, SurfaceType } from '@/src/types/dog';
 import { supportsLocalNotifications } from '@/src/utils/runtime';
@@ -78,15 +87,103 @@ export async function cancelAllNotifications(): Promise<void> {
   }
 }
 
-interface ScheduleInput {
+interface ScheduleInput extends NotificationPlanInput {
   settings: AppSettings;
   safety: HouseholdSafetyResult;
   walkWindows: WalkWindow[];
   hourly: HourlyForecast;
   dogs: DogProfile[];
-  surfaceType: SurfaceType;
+  surfaceTypes: SurfaceType[];
   timezone?: string;
   previousVerdict?: string | null;
+  /** When false, skip immediate alerts (e.g. user has the app open). */
+  allowImmediate?: boolean;
+}
+
+function toExpoTrigger(
+  Notifications: typeof import('expo-notifications'),
+  spec: ScheduledNotificationSpec,
+): import('expo-notifications').NotificationTriggerInput {
+  if (spec.trigger.kind === 'daily') {
+    return {
+      type: Notifications.SchedulableTriggerInputTypes.DAILY,
+      hour: spec.trigger.hour,
+      minute: spec.trigger.minute,
+    };
+  }
+
+  return {
+    type: Notifications.SchedulableTriggerInputTypes.DATE,
+    date: spec.trigger.date,
+  };
+}
+
+async function scheduleFutureNotifications(
+  Notifications: typeof import('expo-notifications'),
+  specs: ScheduledNotificationSpec[],
+): Promise<void> {
+  const knownIds = Object.values(NOTIFICATION_IDS);
+  await Promise.all(
+    knownIds.map(async (identifier) => {
+      try {
+        await Notifications.cancelScheduledNotificationAsync(identifier);
+      } catch {
+        // Ignore missing scheduled notifications.
+      }
+    }),
+  );
+
+  for (const spec of specs) {
+    try {
+      await Notifications.scheduleNotificationAsync({
+        identifier: spec.identifier,
+        content: {
+          title: spec.title,
+          body: spec.body,
+        },
+        trigger: toExpoTrigger(Notifications, spec),
+      });
+    } catch {
+      break;
+    }
+  }
+}
+
+async function maybeSendImmediateAlert(
+  Notifications: typeof import('expo-notifications'),
+  input: ScheduleInput,
+): Promise<void> {
+  if (input.allowImmediate === false) return;
+  if (AppState.currentState === 'active') return;
+
+  const alert = pickImmediateAlert(input);
+  if (!alert) return;
+
+  if (alert.kind === 'condition-change') {
+    const canAlert = await shouldSendConditionAlert(input.safety.verdict);
+    if (!canAlert) return;
+  } else {
+    const canAlert = await shouldSendHeatAlert(input.safety.worstHeatLevel);
+    if (!canAlert) return;
+  }
+
+  try {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: alert.title,
+        body: alert.body,
+      },
+      trigger: null,
+    });
+  } catch {
+    return;
+  }
+
+  if (alert.kind === 'condition-change') {
+    await markConditionAlertSent(input.safety.verdict);
+  } else {
+    await markHeatAlertSent(input.safety.worstHeatLevel);
+  }
 }
 
 export async function scheduleSafetyNotifications(input: ScheduleInput): Promise<void> {
@@ -103,110 +200,7 @@ export async function scheduleSafetyNotifications(input: ScheduleInput): Promise
   const granted = await requestNotificationPermissions();
   if (!granted) return;
 
-  await cancelAllNotifications();
-  const notifications: import('expo-notifications').NotificationRequestInput[] = [];
-  const now = Date.now();
-  const minLeadMs = 5 * 60 * 1000;
-
-  if (input.settings.walkWindowAlertsEnabled) {
-    const nextSafe = input.walkWindows.find((window) => window.verdict === 'safe');
-    if (nextSafe && input.safety.verdict !== 'safe') {
-      const startMs = new Date(nextSafe.startTime).getTime();
-      if (startMs > now + minLeadMs) {
-        notifications.push({
-          content: {
-            title: 'Safer walk window coming up',
-            body: `Good conditions expected ${nextSafe.label}.`,
-          },
-          trigger: {
-            type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: new Date(nextSafe.startTime),
-          },
-        });
-      }
-    }
-  }
-
-  if (input.settings.heatAlertsEnabled) {
-    const heatSpike = findUpcomingHeatWarningHour(
-      input.dogs,
-      input.hourly,
-      input.surfaceType,
-      input.timezone,
-    );
-    if (heatSpike && heatSpike.hoursUntil > 1) {
-      const alertTime = parseWeatherTime(heatSpike.time, input.timezone);
-      const alertMs = alertTime.getTime() - 30 * 60 * 1000;
-      if (alertMs > now + minLeadMs) {
-        notifications.push({
-          content: {
-            title: 'Heat rising soon',
-            body: `High heat expected around ${formatTime(heatSpike.time, input.timezone)}. Walk earlier if you can.`,
-          },
-          trigger: {
-            type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: new Date(alertMs),
-          },
-        });
-      }
-    }
-
-    if (input.safety.worstHeatLevel === 'warning' || input.safety.worstHeatLevel === 'danger') {
-      const canAlert = await shouldSendHeatAlert(input.safety.worstHeatLevel);
-      if (canAlert) {
-        notifications.push({
-          content: {
-            title: 'High temperature alert',
-            body: 'Current conditions may be unsafe for your dogs. Limit outdoor activity.',
-          },
-          trigger: {
-            type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-            seconds: 60,
-          },
-        });
-        await markHeatAlertSent(input.safety.worstHeatLevel);
-      }
-    }
-  }
-
-  if (
-    input.settings.conditionChangeAlertsEnabled &&
-    input.previousVerdict === 'safe' &&
-    input.safety.verdict !== 'safe'
-  ) {
-    notifications.push({
-      content: {
-        title: 'Walk conditions changed',
-        body: `Verdict is now ${input.safety.verdict}. Check DogSafe before heading out.`,
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-        seconds: 30,
-      },
-    });
-  }
-
-  if (input.settings.morningSummaryEnabled && input.walkWindows.length > 0) {
-    const peakHeat = findPeakHeatHour(input.hourly);
-    const best = input.walkWindows[0];
-    notifications.push({
-      content: {
-        title: 'DogSafe daily summary',
-        body: `Best window: ${best.label}.${peakHeat ? ` Peak heat around ${formatTime(peakHeat, input.timezone)}.` : ''}`,
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.DAILY,
-        hour: 7,
-        minute: 0,
-      },
-    });
-  }
-
-  for (const notification of notifications) {
-    try {
-      await Notifications.scheduleNotificationAsync(notification);
-    } catch {
-      break;
-    }
-  }
+  const scheduled = buildScheduledNotifications(input);
+  await scheduleFutureNotifications(Notifications, scheduled);
+  await maybeSendImmediateAlert(Notifications, input);
 }

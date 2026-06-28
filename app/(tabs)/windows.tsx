@@ -1,12 +1,22 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useApp } from '@/src/context/AppContext';
 import { WalkWindowTimeline } from '@/src/components/WalkWindowTimeline';
+import { HourlyVerdictTimeline } from '@/src/components/HourlyVerdictTimeline';
 import { formatTime } from '@/src/services/weather';
-import { findPeakHeatHour } from '@/src/services/walkWindows';
+import { findPeakHeatHour, getHourlyVerdictSlots } from '@/src/services/walkWindows';
 
 export default function WalkWindowsScreen() {
-  const { walkWindows, weather, dogs } = useApp();
+  const { walkWindows, weather, dogs, settings } = useApp();
   const peakHeat = weather ? findPeakHeatHour(weather.hourly) : null;
+  const hourlySlots =
+    weather && dogs.length > 0
+      ? getHourlyVerdictSlots(
+          dogs,
+          weather.hourly,
+          settings.enabledSurfaces,
+          weather.location.timezone,
+        )
+      : [];
 
   return (
     <ScrollView style={styles.container}>
@@ -24,6 +34,10 @@ export default function WalkWindowsScreen() {
           <Text style={styles.peakHeatTitle}>Expected peak heat</Text>
           <Text style={styles.peakHeatTime}>{formatTime(peakHeat, weather?.location.timezone)}</Text>
         </View>
+      )}
+
+      {hourlySlots.length > 0 && (
+        <HourlyVerdictTimeline slots={hourlySlots} timezone={weather?.location.timezone} />
       )}
 
       <WalkWindowTimeline windows={walkWindows} />

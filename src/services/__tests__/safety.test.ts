@@ -1,6 +1,6 @@
 import type { DogProfile } from '@/src/types/dog';
-import { estimatePavementTemperature } from '@/src/services/pavement';
-import { assessHeat } from '@/src/services/heatWarnings';
+import { estimatePavementTemperature, assessSunPavementWarning } from '@/src/services/pavement';
+import { assessHeat, effectiveHeatTemp } from '@/src/services/heatWarnings';
 import { evaluateDogSafety } from '@/src/services/safetyEngine';
 import { resolveDogTraits } from '@/src/utils/breeds';
 
@@ -32,6 +32,36 @@ function runTests() {
   });
   assert(sunnyAsphalt.sunnySurface >= 45, '25°C sunny asphalt should estimate high pavement temp');
   console.log('✓ pavement estimation for sunny day');
+
+  const sunWarning = assessSunPavementWarning(
+    {
+      temperature: 21,
+      apparentTemperature: 22,
+      humidity: 50,
+      windSpeed: 5,
+      cloudCover: 10,
+      uvIndex: 8,
+      precipitation: 0,
+      weatherCode: 0,
+      time: '2026-06-24T14:00:00',
+    },
+    'asphalt',
+    0,
+    'UTC',
+  );
+  assert(sunWarning !== null, '21°C air with high UV should trigger sun pavement warning');
+  assert(sunWarning!.message.includes('21°C'), 'Sun warning should mention air temperature');
+  console.log('✓ sun pavement warning for moderate air + high UV');
+
+  const humidHeat = assessHeat({
+    airTemp: 27,
+    feelsLike: 33,
+    humidity: 75,
+    traits: resolveDogTraits(makeDog()),
+  });
+  assert(humidHeat.level !== 'none', 'High humidity with elevated feels-like should trigger heat alert');
+  assert(effectiveHeatTemp(27, 33) === 33, 'Effective heat temp should use feels-like when higher');
+  console.log('✓ heat index via effective feels-like temperature');
 
   const pugTraits = resolveDogTraits(makeDog({ breedId: 'pug', ageGroup: 'senior' }));
   const pugHeat = assessHeat({

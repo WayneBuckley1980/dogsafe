@@ -113,3 +113,40 @@ export function buildPavementInput(
     surfaceType,
   };
 }
+
+export interface SunPavementWarning {
+  message: string;
+  surfaceType: SurfaceType;
+  airTemp: number;
+  surfaceTemp: number;
+  severity: 'caution' | 'unsafe';
+}
+
+export function assessSunPavementWarning(
+  conditions: ConditionSnapshot,
+  surfaceType: SurfaceType,
+  pavementAdjustment: number,
+  timezone?: string,
+  options?: BuildPavementInputOptions,
+): SunPavementWarning | null {
+  const input = buildPavementInput(conditions, surfaceType, timezone, options);
+  const isDaylight = input.hourOfDay >= 6 && input.hourOfDay <= 20;
+  if (!isDaylight || conditions.uvIndex < 3) return null;
+
+  const pavement = estimatePavementTemperature(input);
+  const surfaceTemp = getSurfaceTempForType(pavement, surfaceType);
+  const risk = pavementRiskLevel(surfaceTemp, pavementAdjustment);
+  if (risk === 'safe') return null;
+
+  const heatTemp = Math.max(conditions.temperature, conditions.apparentTemperature);
+  if (heatTemp >= 30) return null;
+
+  const severityLabel = risk === 'unsafe' ? 'dangerously hot' : 'too hot';
+  return {
+    message: `Air temperature is ${Math.round(conditions.temperature)}°C, but direct sun means ${surfaceType} may be ${severityLabel} for paws (~${Math.round(surfaceTemp)}°C).`,
+    surfaceType,
+    airTemp: conditions.temperature,
+    surfaceTemp,
+    severity: risk,
+  };
+}

@@ -3,12 +3,20 @@ import { useApp } from '@/src/context/AppContext';
 import type { SurfaceType } from '@/src/types/dog';
 import { isNotificationsSupported } from '@/src/services/notifications';
 import { STORE_CONFIG } from '@/src/constants/store';
-
-const SURFACES: SurfaceType[] = ['asphalt', 'concrete', 'grass'];
+import { ALL_SURFACE_TYPES, toggleEnabledSurface } from '@/src/utils/surfaces';
 
 export default function SettingsScreen() {
   const { settings, updateSettings } = useApp();
   const notificationsAvailable = isNotificationsSupported();
+
+  function handleSurfaceToggle(surface: SurfaceType, enabled: boolean) {
+    if (enabled) {
+      if (settings.enabledSurfaces.includes(surface)) return;
+      updateSettings({ enabledSurfaces: [...settings.enabledSurfaces, surface] });
+      return;
+    }
+    updateSettings({ enabledSurfaces: toggleEnabledSurface(settings.enabledSurfaces, surface) });
+  }
 
   return (
     <ScrollView style={styles.container}>
@@ -29,13 +37,17 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Default walking surface</Text>
-        {SURFACES.map((surface) => (
+        <Text style={styles.sectionTitle}>Walking surfaces</Text>
+        <Text style={styles.sectionHint}>
+          Turn on every surface you walk on. Safety checks use the strictest result across enabled
+          surfaces.
+        </Text>
+        {ALL_SURFACE_TYPES.map((surface) => (
           <View key={surface} style={styles.switchRow}>
             <Text style={styles.capitalize}>{surface}</Text>
             <Switch
-              value={settings.defaultSurface === surface}
-              onValueChange={() => updateSettings({ defaultSurface: surface })}
+              value={settings.enabledSurfaces.includes(surface)}
+              onValueChange={(enabled) => handleSurfaceToggle(surface, enabled)}
             />
           </View>
         ))}
@@ -148,6 +160,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '700',
+    marginBottom: 10,
+  },
+  sectionHint: {
+    color: '#666',
+    fontSize: 13,
+    lineHeight: 18,
     marginBottom: 10,
   },
   row: {

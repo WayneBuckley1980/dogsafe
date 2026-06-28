@@ -8,11 +8,13 @@ import type {
 import { getDogDisplayBreed, getPavementThresholdAdjustment, resolveDogTraits } from '@/src/utils/breeds';
 import { assessHeat, compareHeatLevels } from '@/src/services/heatWarnings';
 import {
+  assessSunPavementWarning,
   buildPavementInput,
   estimatePavementTemperature,
   getSurfaceTempForType,
   pavementRiskLevel,
   type ConditionSnapshot,
+  type SunPavementWarning,
 } from '@/src/services/pavement';
 import { assessWinterHazards } from '@/src/services/winterHazards';
 
@@ -146,6 +148,52 @@ export function evaluateHouseholdSafety(
   };
 }
 
+/** Uses the strictest verdict across each enabled surface type. */
+export function evaluateHouseholdSafetyForSurfaces(
+  dogs: DogProfile[],
+  conditions: ConditionSnapshot,
+  surfaceTypes: SurfaceType[],
+  timezone?: string,
+  options?: { useLiveHour?: boolean },
+): HouseholdSafetyResult {
+  const surfaces = surfaceTypes.length > 0 ? surfaceTypes : (['asphalt'] as SurfaceType[]);
+  if (surfaces.length === 1) {
+    return evaluateHouseholdSafety(dogs, conditions, surfaces[0], timezone, options);
+  }
+
+  if (dogs.length === 0) {
+    return {
+      verdict: 'caution',
+      results: [],
+      worstHeatLevel: 'none',
+      allWinterHazards: [],
+    };
+  }
+
+  const results = dogs.map((dog) => {
+    const perSurface = surfaces.map((surfaceType) =>
+      evaluateDogSafety(dog, conditions, surfaceType, timezone, options),
+    );
+    return perSurface.reduce((worst, result) =>
+      VERDICT_ORDER.indexOf(result.verdict) >= VERDICT_ORDER.indexOf(worst.verdict) ? result : worst,
+    );
+  });
+
+  const verdict = results.reduce((worst, result) => worstVerdict(worst, result.verdict), 'safe' as Verdict);
+  const worstHeatLevel = results.reduce(
+    (worst, result) => compareHeatLevels(worst, result.heat.level),
+    'none' as HeatLevel,
+  );
+  const allWinterHazards = results.flatMap((result) => result.winterHazards);
+
+  return {
+    verdict,
+    results,
+    worstHeatLevel,
+    allWinterHazards,
+  };
+}
+
 export function verdictLabel(verdict: Verdict): string {
   switch (verdict) {
     case 'safe':
@@ -192,4 +240,43 @@ export function heatLevelLabel(level: HeatLevel): string {
     default:
       return 'No Heat Alert';
   }
+}
+
+/** Worst sun-on-pavement warning across dogs and enabled surfaces. */
+export function getHouseholdSunPavementWarning(
+  dogs: DogProfile[],
+  conditions: ConditionSnapshot,
+  surfaceTypes: SurfaceType[],
+  timezone?: string,
+  options?: { useLiveHour?: boolean },
+): SunPavementWarning | null {
+  if (dogs.length === 0) return null;
+
+  const surfaces = surfaceTypes.length > 0 ? surfaceTypes : (['asphalt'] as SurfaceType[]);
+  let worst: SunPavementWarning | null = null;
+
+  for (const dog of dogs) {
+    const traits = resolveDogTraits(dog);
+    const pavementAdjustment = getPavementThresholdAdjustment(traits);
+
+    for (const surfaceType of surfaces) {
+      const warning = assessSunPavementWarning(
+        conditions,
+        surfaceType,
+        pavementAdjustment,
+        timezone,
+        options,
+      );
+      if (!warning) continue;
+      if (
+        !worst ||
+        (warning.severity === 'unsafe' && worst.severity !== 'unsafe') ||
+        warning.surfaceTemp > worst.surfaceTemp
+      ) {
+        worst = warning;
+      }
+    }
+  }
+
+  return worst;
 }
