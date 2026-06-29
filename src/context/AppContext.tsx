@@ -31,7 +31,7 @@ import { fetchWeatherForLocation, searchLocations } from '@/src/services/weather
 import { evaluateHouseholdSafetyForSurfaces, getHouseholdSunPavementWarning } from '@/src/services/safetyEngine';
 import { findWalkWindows } from '@/src/services/walkWindows';
 import { scheduleSafetyNotifications } from '@/src/services/notifications';
-import { syncSafetyWidget } from '@/src/services/widgetSync';
+import { syncSafetyWidget, syncSafetyWidgetPlaceholder } from '@/src/services/widgetSync';
 import * as Location from 'expo-location';
 
 const WEATHER_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
@@ -220,6 +220,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       await refreshDogs();
       await registerBackgroundWeatherFetch();
+      syncSafetyWidgetPlaceholder('Loading weather…');
       if (!storedLocation) {
         await detectLocation();
       }
@@ -353,17 +354,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (allowImmediate) {
         await saveLastVerdict(safety.verdict);
       }
-
-      await syncSafetyWidget({
-        verdict: safety.verdict,
-        temperature: weather.current.temperature,
-        temperatureUnit: settings.temperatureUnit,
-        locationName: location?.name ?? weather.location.name,
-        timezone: weather.location.timezone,
-      });
     }
     syncNotifications();
   }, [weather, safety, walkWindows, settings, dogs, location, backgroundNotificationTick]);
+
+  useEffect(() => {
+    if (!weather || !safety) return;
+
+    void syncSafetyWidget({
+      verdict: safety.verdict,
+      temperature: weather.current.temperature,
+      temperatureUnit: settings.temperatureUnit,
+      locationName: location?.name ?? weather.location.name,
+      timezone: weather.location.timezone,
+    });
+  }, [
+    weather,
+    safety,
+    settings.temperatureUnit,
+    location?.name,
+    liveHourTick,
+  ]);
 
   const value: AppContextValue = {
     dogs,

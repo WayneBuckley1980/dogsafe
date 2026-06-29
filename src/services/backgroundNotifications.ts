@@ -21,7 +21,7 @@ export async function refreshBackgroundSafetyAlerts(): Promise<void> {
     getDogProfiles(),
   ]);
 
-  if (!settings.notificationsEnabled || !location) return;
+  if (!location) return;
 
   let weather = cacheEntry?.snapshot ?? null;
   if (!weather) {
@@ -30,6 +30,24 @@ export async function refreshBackgroundSafetyAlerts(): Promise<void> {
     } catch {
       return;
     }
+  }
+
+  if (!settings.notificationsEnabled) {
+    const safetyOnly = evaluateHouseholdSafetyForSurfaces(
+      dogs,
+      weather.current,
+      settings.enabledSurfaces,
+      weather.location.timezone,
+      { useLiveHour: true },
+    );
+    await syncSafetyWidget({
+      verdict: safetyOnly.verdict,
+      temperature: weather.current.temperature,
+      temperatureUnit: settings.temperatureUnit,
+      locationName: location.name,
+      timezone: weather.location.timezone,
+    });
+    return;
   }
 
   const safety = evaluateHouseholdSafetyForSurfaces(
