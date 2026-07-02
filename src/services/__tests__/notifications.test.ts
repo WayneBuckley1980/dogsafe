@@ -66,11 +66,24 @@ const scheduled = buildScheduledNotifications({
   dogs: [],
   surfaceTypes: ['asphalt'],
   nowMs: Date.parse('2026-06-28T06:00:00.000Z'),
+  weather: {
+    temperature: 22,
+    apparentTemperature: 24,
+    temperatureUnit: 'celsius',
+  },
 });
 
 assert(
   scheduled.some((item) => item.identifier === NOTIFICATION_IDS.morningSummary),
   'morning summary should be scheduled',
+);
+assert(
+  scheduled.some((item) => item.content.title.includes('morning')),
+  'morning summary should have a descriptive title',
+);
+assert(
+  scheduled.some((item) => item.content.channelId === 'dogsafe-caution'),
+  'caution verdict should use amber channel',
 );
 assert(
   scheduled.some((item) => item.identifier === NOTIFICATION_IDS.afternoonSummary),
@@ -92,6 +105,8 @@ const immediate = pickImmediateAlert({
 });
 
 assert(immediate?.kind === 'condition-change', 'condition change takes priority over heat');
+assert(immediate?.content.title === 'Walk conditions changed', 'condition alert has explicit title');
+assert(immediate?.content.data.url === '/(tabs)/windows', 'notifications deep link to walk times');
 
 const heatOnly = pickImmediateAlert({
   settings: baseSettings,

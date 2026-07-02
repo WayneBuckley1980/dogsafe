@@ -350,6 +350,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         timezone: weather.location.timezone,
         previousVerdict,
         allowImmediate,
+        weather: {
+          temperature: weather.current.temperature,
+          apparentTemperature: weather.current.apparentTemperature,
+          temperatureUnit: settings.temperatureUnit,
+        },
       });
       if (allowImmediate) {
         await saveLastVerdict(safety.verdict);

@@ -9,6 +9,10 @@ import {
   type ScheduledNotificationSpec,
 } from '@/src/services/notificationLogic';
 import {
+  ANDROID_CHANNEL,
+  type RichNotificationContent,
+} from '@/src/services/notificationContent';
+import {
   markConditionAlertSent,
   markHeatAlertSent,
   shouldSendConditionAlert,
@@ -24,6 +28,7 @@ export function isNotificationsSupported(): boolean {
 }
 
 let notificationHandlerConfigured = false;
+let androidChannelsConfigured = false;
 
 function ensureNotificationHandler(): void {
   if (!isNotificationsSupported() || notificationHandlerConfigured) return;
@@ -56,18 +61,73 @@ function getNotificationsModule(): typeof import('expo-notifications') | null {
   }
 }
 
+async function configureAndroidChannels(
+  Notifications: typeof import('expo-notifications'),
+): Promise<void> {
+  if (Platform.OS !== 'android' || androidChannelsConfigured) return;
+
+  const channelDefaults = {
+    sound: 'default',
+    enableVibrate: true,
+    vibrationPattern: [0, 250, 120, 250],
+    enableLights: true,
+    showBadge: true,
+    lockscreenVisibility: Notifications.AndroidNotificationVisibility?.PUBLIC ?? 1,
+  };
+
+  await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL.safe, {
+    name: 'Safe to walk',
+    description: 'Green alerts when conditions look good for a walk',
+    importance: Notifications.AndroidImportance.MAX,
+    lightColor: '#2E7D32',
+    ...channelDefaults,
+  });
+
+  await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL.caution, {
+    name: 'Use caution',
+    description: 'Amber alerts when you should shorten or time walks carefully',
+    importance: Notifications.AndroidImportance.MAX,
+    lightColor: '#F9A825',
+    ...channelDefaults,
+  });
+
+  await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL.unsafe, {
+    name: 'Do not walk',
+    description: 'Red heat warnings when walks are not recommended',
+    importance: Notifications.AndroidImportance.MAX,
+    lightColor: '#C62828',
+    ...channelDefaults,
+  });
+
+  androidChannelsConfigured = true;
+}
+
+function buildExpoContent(
+  Notifications: typeof import('expo-notifications'),
+  content: RichNotificationContent,
+): import('expo-notifications').NotificationContentInput {
+  return {
+    title: content.title,
+    subtitle: content.subtitle,
+    body: content.body,
+    data: content.data,
+    sound: true,
+    color: content.color,
+    priority: Notifications.AndroidNotificationPriority?.MAX ?? 'max',
+    ...(Platform.OS === 'android'
+      ? {
+          vibrate: [0, 250, 120, 250],
+        }
+      : {}),
+  };
+}
+
 export async function requestNotificationPermissions(): Promise<boolean> {
   const Notifications = getNotificationsModule();
   if (!Notifications) return false;
 
   ensureNotificationHandler();
-
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('default', {
-      name: 'DogSafe Alerts',
-      importance: Notifications.AndroidImportance.HIGH,
-    });
-  }
+  await configureAndroidChannels(Notifications);
 
   const { status: existing } = await Notifications.getPermissionsAsync();
   if (existing === 'granted') return true;
@@ -96,7 +156,6 @@ interface ScheduleInput extends NotificationPlanInput {
   surfaceTypes: SurfaceType[];
   timezone?: string;
   previousVerdict?: string | null;
-  /** When false, skip immediate alerts (e.g. user has the app open). */
   allowImmediate?: boolean;
 }
 
@@ -104,17 +163,21 @@ function toExpoTrigger(
   Notifications: typeof import('expo-notifications'),
   spec: ScheduledNotificationSpec,
 ): import('expo-notifications').NotificationTriggerInput {
+  const channelId = Platform.OS === 'android' ? spec.content.channelId : undefined;
+
   if (spec.trigger.kind === 'daily') {
     return {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
       hour: spec.trigger.hour,
       minute: spec.trigger.minute,
+      ...(channelId ? { channelId } : {}),
     };
   }
 
   return {
     type: Notifications.SchedulableTriggerInputTypes.DATE,
     date: spec.trigger.date,
+    ...(channelId ? { channelId } : {}),
   };
 }
 
@@ -137,10 +200,7 @@ async function scheduleFutureNotifications(
     try {
       await Notifications.scheduleNotificationAsync({
         identifier: spec.identifier,
-        content: {
-          title: spec.title,
-          body: spec.body,
-        },
+        content: buildExpoContent(Notifications, spec.content),
         trigger: toExpoTrigger(Notifications, spec),
       });
     } catch {
@@ -169,11 +229,11 @@ async function maybeSendImmediateAlert(
 
   try {
     await Notifications.scheduleNotificationAsync({
-      content: {
-        title: alert.title,
-        body: alert.body,
-      },
-      trigger: null,
+      content: buildExpoContent(Notifications, alert.content),
+      trigger:
+        Platform.OS === 'android'
+          ? { channelId: alert.content.channelId }
+          : null,
     });
   } catch {
     return;

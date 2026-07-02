@@ -4,6 +4,14 @@ import type { HourlyForecast } from '@/src/types/weather';
 import { findPeakHeatHour, findUpcomingHeatWarningHour } from '@/src/services/walkWindows';
 import { formatTime, parseWeatherTime } from '@/src/services/weather';
 import type { DogProfile, SurfaceType } from '@/src/types/dog';
+import {
+  buildRichNotificationContent,
+  buildVerdictNotificationContent,
+  pickAlertLevel,
+  type NotificationWeatherContext,
+  type RichNotificationContent,
+} from '@/src/services/notificationContent';
+import { verdictLabel } from '@/src/services/safetyEngine';
 
 export const NOTIFICATION_IDS = {
   morningSummary: 'dogsafe-morning-summary',
@@ -24,8 +32,7 @@ const VERDICT_RANK: Record<string, number> = {
 
 export interface ScheduledNotificationSpec {
   identifier: string;
-  title: string;
-  body: string;
+  content: RichNotificationContent;
   trigger:
     | { kind: 'daily'; hour: number; minute: number }
     | { kind: 'date'; date: Date };
@@ -35,8 +42,7 @@ export type ImmediateAlertKind = 'condition-change' | 'heat';
 
 export interface ImmediateAlertSpec {
   kind: ImmediateAlertKind;
-  title: string;
-  body: string;
+  content: RichNotificationContent;
 }
 
 export interface NotificationPlanInput {
@@ -48,6 +54,7 @@ export interface NotificationPlanInput {
   surfaceTypes: SurfaceType[];
   timezone?: string;
   previousVerdict?: string | null;
+  weather?: NotificationWeatherContext;
   nowMs?: number;
 }
 
@@ -65,14 +72,23 @@ export function isMaterialVerdictChange(
 export function buildScheduledNotifications(input: NotificationPlanInput): ScheduledNotificationSpec[] {
   const notifications: ScheduledNotificationSpec[] = [];
   const now = input.nowMs ?? Date.now();
+  const level = pickAlertLevel(input.safety.verdict, input.safety.worstHeatLevel);
 
   if (input.settings.morningSummaryEnabled && input.walkWindows.length > 0) {
     const peakHeat = findPeakHeatHour(input.hourly);
     const best = input.walkWindows[0];
     notifications.push({
       identifier: NOTIFICATION_IDS.morningSummary,
-      title: 'DogSafe daily summary',
-      body: `Best window: ${best.label}.${peakHeat ? ` Peak heat around ${formatTime(peakHeat, input.timezone)}.` : ''}`,
+      content: buildRichNotificationContent({
+        level,
+        title: 'DogSafe morning summary',
+        weather: input.weather,
+        detailLines: [
+          `${verdictLabel(input.safety.verdict)} right now`,
+          `Best walk window: ${best.label}`,
+          peakHeat ? `Peak heat around ${formatTime(peakHeat, input.timezone)}` : '',
+        ],
+      }),
       trigger: { kind: 'daily', hour: MORNING_HOUR, minute: 0 },
     });
   }
@@ -81,8 +97,15 @@ export function buildScheduledNotifications(input: NotificationPlanInput): Sched
     const best = input.walkWindows.find((window) => window.verdict === 'safe') ?? input.walkWindows[0];
     notifications.push({
       identifier: NOTIFICATION_IDS.afternoonSummary,
-      title: 'DogSafe afternoon check',
-      body: `Best walk window today: ${best.label}. Open DogSafe for the latest verdict.`,
+      content: buildRichNotificationContent({
+        level: pickAlertLevel(best.verdict, input.safety.worstHeatLevel),
+        title: 'DogSafe afternoon check',
+        weather: input.weather,
+        detailLines: [
+          `Best walk window today: ${best.label}`,
+          'Tap for hourly walk times',
+        ],
+      }),
       trigger: { kind: 'daily', hour: AFTERNOON_HOUR, minute: 0 },
     });
   }
@@ -94,8 +117,12 @@ export function buildScheduledNotifications(input: NotificationPlanInput): Sched
       if (startMs > now + MIN_LEAD_MS) {
         notifications.push({
           identifier: NOTIFICATION_IDS.walkWindow,
-          title: 'Safer walk window coming up',
-          body: `Good conditions expected ${nextSafe.label}.`,
+          content: buildRichNotificationContent({
+            level: 'safe',
+            title: 'Safer walk window coming up',
+            weather: input.weather,
+            detailLines: [`Good conditions expected ${nextSafe.label}`, 'Tap to view walk times'],
+          }),
           trigger: { kind: 'date', date: new Date(nextSafe.startTime) },
         });
       }
@@ -115,8 +142,15 @@ export function buildScheduledNotifications(input: NotificationPlanInput): Sched
       if (alertMs > now + MIN_LEAD_MS) {
         notifications.push({
           identifier: NOTIFICATION_IDS.heatSpike,
-          title: 'Heat rising soon',
-          body: `High heat expected around ${formatTime(heatSpike.time, input.timezone)}. Walk earlier if you can.`,
+          content: buildRichNotificationContent({
+            level: 'unsafe',
+            title: 'Heat rising soon',
+            weather: input.weather,
+            detailLines: [
+              `High heat expected around ${formatTime(heatSpike.time, input.timezone)}`,
+              'Plan an earlier walk if you can',
+            ],
+          }),
           trigger: { kind: 'date', date: new Date(alertMs) },
         });
       }
@@ -133,8 +167,13 @@ export function pickImmediateAlert(input: NotificationPlanInput): ImmediateAlert
   ) {
     return {
       kind: 'condition-change',
-      title: 'Walk conditions changed',
-      body: `Verdict is now ${input.safety.verdict}. Check DogSafe before heading out.`,
+      content: buildVerdictNotificationContent({
+        verdict: input.safety.verdict,
+        heatLevel: input.safety.worstHeatLevel,
+        weather: input.weather,
+        title: 'Walk conditions changed',
+        detailLines: [`Now ${verdictLabel(input.safety.verdict)}`, 'Tap for walk times today'],
+      }),
     };
   }
 
@@ -144,8 +183,13 @@ export function pickImmediateAlert(input: NotificationPlanInput): ImmediateAlert
   ) {
     return {
       kind: 'heat',
-      title: 'High temperature alert',
-      body: 'Current conditions may be unsafe for your dogs. Limit outdoor activity.',
+      content: buildVerdictNotificationContent({
+        verdict: input.safety.verdict,
+        heatLevel: input.safety.worstHeatLevel,
+        weather: input.weather,
+        title: 'Do not walk — heat warning',
+        detailLines: ['Current conditions may be unsafe for your dogs', 'Tap for safer walk windows'],
+      }),
     };
   }
 

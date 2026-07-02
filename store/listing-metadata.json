@@ -9,10 +9,11 @@
   "google": {
     "packageName": "com.dogsafe.app"
   },
-  "subtitle": "Dog walk safety checker",
-  "shortDescription": "Is it safe to walk your dog? Check heat, pavement, and breed-specific risks.",
-  "fullDescription": "DogSafe helps you decide if it's safe to walk your dog right now.\n\n• Live weather and estimated pavement temperature for your location\n• Personalized safety verdicts based on breed, size, and age\n• High-temperature and heatstroke warnings\n• Winter hazard alerts (ice, salt, frostbite risk)\n• Best walk-time windows for the next 24 hours\n• Save multiple dog profiles for your household\n\nDogSafe uses location to fetch weather from Open-Meteo. Dog profiles stay on your device.\n\nSafety estimates are screening tools — not veterinary advice. Always use the 7-second hand test on pavement before walking on hard surfaces.",
-  "keywords": ["dog", "walk", "weather", "heat", "pavement", "pet", "safety", "paw"],
+  "subtitle": "Plan safer walks for your dogs",
+  "promotionalText": "Pay once, no subscription. Breed-aware walk safety, pavement heat, UV warnings, 24-hour walk windows, and alerts for every dog in your home.",
+  "shortDescription": "Breed-aware walk safety. Pavement heat, walk windows, no subscription.",
+  "fullDescription": "DogSafe is a walk planner for dog owners who want more than a quick weather check — breed-specific safety, pavement heat, and the best times to walk today. Pay once. No subscription.\n\nWHY DOGSAFE?\n\n• One purchase — no monthly fees (unlike many pet weather apps)\n• Built for households with multiple dogs — one clear verdict for everyone\n• Tells you when to walk, not just whether it is safe right now — best windows for the next 24 hours\n• Goes beyond air temperature — heat index (humidity), UV/sun pavement warnings, and winter hazards\n\nSAFETY THAT FITS YOUR DOGS\n\n• Personalised verdicts from breed, size, age, and coat traits (including flat-faced breeds)\n• Mixed-breed? Set custom traits manually\n• Save a profile and photo for each dog\n\nPAVEMENT & WEATHER\n\n• Estimated pavement heat for asphalt, concrete, and grass — enable every surface you walk on\n• Sun warning when the air feels mild but direct sun could still burn paws\n• Live weather for your location (Open-Meteo)\n• Winter alerts for ice, salt, and cold exposure\n\nPLANNING & ALERTS\n\n• Hourly safety outlook and recommended walk windows\n• Morning and afternoon check-ins — alerts when conditions change, not notification spam\n• Home screen widget (iOS) — glance at today's status\n\nPRIVACY\n\n• Dog profiles stay on your device\n• Location is used only to fetch local weather — no account required\n• No ads\n\nIMPORTANT\n\nDogSafe provides safety estimates, not veterinary advice. Always use the 7-second hand test on pavement before walking on hard surfaces.",
+  "keywords": ["dog", "walk", "weather", "heat", "pavement", "paw", "breed", "safety", "widget", "planner", "pet", "humidity"],
   "category": {
     "ios": "WEATHER",
     "android": "WEATHER"
@@ -24,9 +25,9 @@
   "androidPackage": "com.dogsafe.app",
   "reviewNotes": "DogSafe uses location only to fetch weather from Open-Meteo. No account required. Dog profiles on device. Not veterinary advice.",
   "screenshotCaptions": [
-    "Home screen — safety verdict and heat warnings",
-    "Walk Times — best windows for the next 24 hours",
-    "Dog profiles — breed, size, and age",
-    "Settings — units and notifications"
+    "Household safety verdict — all your dogs at a glance",
+    "Best walk windows for the next 24 hours",
+    "Breed, size, and age profiles for each dog",
+    "All walking surfaces, units, and smart alerts"
   ]
 }

@@ -5,66 +5,84 @@ App URL: https://appstoreconnect.apple.com/apps/6783847517
 APP INFORMATION
 -----------------
 Name:              DogSafe
-Subtitle:          Dog walk safety checker
+Subtitle:          Plan safer walks for your dogs
 Bundle ID:         com.dogsafe.app
 Apple ID:          6783847517
-SKU:               dogsafe-ios-001
 Primary category:  Weather
-Secondary category: (optional) Lifestyle
+Secondary category: Lifestyle (optional)
 
 PRICING
 -------
-United Kingdom:    £2.99
+United Kingdom:    £2.99 (one-time purchase — no subscription)
 Availability:      United Kingdom (+ other countries as desired)
 
 PRIVACY & LEGAL
 ---------------
 Privacy Policy URL:  https://waynebuckley1980.github.io/dogsafe/
 Support URL:         mailto:wayne.buckley@hotmail.co.uk
-Marketing URL:       (leave blank or use privacy URL)
 
-VERSION 1.0 — WHAT'S NEW
-------------------------
-Initial release of DogSafe — check weather, pavement heat, and breed-specific risks before every walk.
+PROMOTIONAL TEXT (170 chars max — updates live without a new build)
+-------------------------------------------------------------------
+Pay once, no subscription. Breed-aware walk safety, pavement heat, UV warnings, 24-hour walk windows, and alerts for every dog in your home.
+
+SUBTITLE (30 chars max — may need a new app version to change)
+----------------------------------------------------------------
+Plan safer walks for your dogs
 
 DESCRIPTION (paste into Description field)
-----------------------------------------
-DogSafe helps you decide if it's safe to walk your dog right now.
+------------------------------------------
+DogSafe is a walk planner for dog owners who want more than a quick weather check — breed-specific safety, pavement heat, and the best times to walk today. Pay once. No subscription.
 
-• Live weather and estimated pavement temperature for your location
-• Personalized safety verdicts based on breed, size, and age
-• High-temperature and heatstroke warnings
-• Winter hazard alerts (ice, salt, frostbite risk)
-• Best walk-time windows for the next 24 hours
-• Save multiple dog profiles for your household
+WHY DOGSAFE?
 
-DogSafe uses location to fetch weather from Open-Meteo. Dog profiles stay on your device.
+• One purchase — no monthly fees (unlike many pet weather apps)
+• Built for households with multiple dogs — one clear verdict for everyone
+• Tells you when to walk, not just whether it is safe right now — best windows for the next 24 hours
+• Goes beyond air temperature — heat index (humidity), UV/sun pavement warnings, and winter hazards
 
-Safety estimates are screening tools — not veterinary advice. Always use the 7-second hand test on pavement before walking on hard surfaces.
+SAFETY THAT FITS YOUR DOGS
 
-KEYWORDS (100 chars max)
-------------------------
-dog,walk,weather,heat,pavement,pet,safety,paw
+• Personalised verdicts from breed, size, age, and coat traits (including flat-faced breeds)
+• Mixed-breed? Set custom traits manually
+• Save a profile and photo for each dog
 
-PROMOTIONAL TEXT (optional, 170 chars)
---------------------------------------
-Check pavement heat, weather, and breed risks before every walk. Know when it's safe — and when to wait.
+PAVEMENT & WEATHER
 
-APP PRIVACY (Nutrition labels)
-------------------------------
-Data Used to Track You:     None
-Data Linked to You:         None
-Data Collected:
-  Location → Precise Location
-    Purpose: App Functionality
-    Linked to identity: No
-    Used for tracking: No
+• Estimated pavement heat for asphalt, concrete, and grass — enable every surface you walk on
+• Sun warning when the air feels mild but direct sun could still burn paws
+• Live weather for your location (Open-Meteo)
+• Winter alerts for ice, salt, and cold exposure
+
+PLANNING & ALERTS
+
+• Hourly safety outlook and recommended walk windows
+• Morning and afternoon check-ins — alerts when conditions change, not notification spam
+• Home screen widget (iOS) — glance at today’s status
+
+PRIVACY
+
+• Dog profiles stay on your device
+• Location is used only to fetch local weather — no account required
+• No ads
+
+IMPORTANT
+
+DogSafe provides safety estimates, not veterinary advice. Always use the 7-second hand test on pavement before walking on hard surfaces.
+
+KEYWORDS (100 chars max, comma-separated, no spaces after commas)
+-------------------------------------------------------------------
+dog,walk,weather,heat,pavement,paw,breed,safety,widget,planner,pet,humidity
+
+WHAT'S NEW (example for next update — 4000 chars max)
+-----------------------------------------------------
+• Improved home screen widget reliability
+• Turn on all walking surfaces (asphalt, concrete, grass) in Settings
+• Smarter notifications — morning and afternoon summaries, fewer alerts when you open the app
+• Heat index and sun/UV pavement warnings
+• Android breed search keyboard fix
 
 APP REVIEW INFORMATION
 ----------------------
-First name:        Wayne
-Last name:         Buckley
-Phone:             (your phone)
 Email:             wayne.buckley@hotmail.co.uk
 Notes for reviewer:
   DogSafe uses location only to fetch weather from Open-Meteo for walk safety
@@ -73,15 +91,3 @@ Notes for reviewer:
 COPYRIGHT
 ---------
 2026 Wayne Buckley
-
-SCREENSHOTS REQUIRED
---------------------
-• iPhone 6.7" display (1290 x 2796 or 1320 x 2868)
-• iPhone 6.5" display (1242 x 2688 or 1284 x 2778)
-Capture: Home, Walk Times, Dogs, Settings screens
-
-AFTER BUILD UPLOADS
--------------------
-1. Open version 1.0 → select the EAS build
-2. Complete all required fields above
-3. Add for Review → Submit to App Review

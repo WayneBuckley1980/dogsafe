@@ -9,6 +9,7 @@ import { AppProvider } from '@/src/context/AppContext';
 import { ResponsiveContainer } from '@/src/components/ResponsiveContainer';
 import { initializeBackgroundTasks } from '@/src/services/backgroundTasks';
 import { initializeGooglePlayBilling } from '@/src/services/googlePlayBilling';
+import { initializeNotificationNavigation } from '@/src/services/notificationNavigation';
 
 export {
   ErrorBoundary,
@@ -32,6 +33,7 @@ export default function RootLayout() {
   useEffect(() => {
     initializeBackgroundTasks();
     initializeGooglePlayBilling();
+    initializeNotificationNavigation();
   }, []);
 
   useEffect(() => {

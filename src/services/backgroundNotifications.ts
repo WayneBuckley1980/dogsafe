@@ -75,6 +75,11 @@ export async function refreshBackgroundSafetyAlerts(): Promise<void> {
     timezone: weather.location.timezone,
     previousVerdict,
     allowImmediate: true,
+    weather: {
+      temperature: weather.current.temperature,
+      apparentTemperature: weather.current.apparentTemperature,
+      temperatureUnit: settings.temperatureUnit,
+    },
   });
   await saveLastVerdict(safety.verdict);
 
