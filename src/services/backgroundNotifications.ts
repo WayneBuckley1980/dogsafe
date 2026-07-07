@@ -46,6 +46,7 @@ export async function refreshBackgroundSafetyAlerts(): Promise<void> {
       temperatureUnit: settings.temperatureUnit,
       locationName: location.name,
       timezone: weather.location.timezone,
+      primaryDog: dogs[0] ?? null,
     });
     return;
   }
@@ -62,6 +63,9 @@ export async function refreshBackgroundSafetyAlerts(): Promise<void> {
     weather.hourly,
     settings.enabledSurfaces,
     weather.location.timezone,
+    24,
+    settings.timeFormat === '12h',
+    settings.temperatureUnit,
   );
   const previousVerdict = await getLastVerdict();
 
@@ -89,5 +93,8 @@ export async function refreshBackgroundSafetyAlerts(): Promise<void> {
     temperatureUnit: settings.temperatureUnit,
     locationName: location.name,
     timezone: weather.location.timezone,
+    walkWindow: walkWindows[0] ?? null,
+    primaryDog: dogs[0] ?? null,
+    hour12: settings.timeFormat === '12h',
   });
 }

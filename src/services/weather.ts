@@ -265,31 +265,50 @@ function getHourOfDayFromDate(date: Date, timezone?: string): number {
 const TIME_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
   hour: '2-digit',
   minute: '2-digit',
-  hour12: false,
 };
+
+export interface FormatTimeOptions {
+  hour12?: boolean;
+}
 
 function formatWithTimezone(
   date: Date,
   formatter: (options: Intl.DateTimeFormatOptions) => string,
   timezone?: string,
+  formatOptions?: FormatTimeOptions,
 ): string {
   if (!isValidDate(date)) return '';
   const tz = resolveTimezone(timezone);
-  return formatter(tz ? { timeZone: tz } : {});
+  const hour12 = formatOptions?.hour12 ?? false;
+  return formatter(tz ? { timeZone: tz, hour12 } : { hour12 });
 }
 
-export function formatTime(isoTime: string, timezone?: string): string {
+export function formatTime(
+  isoTime: string,
+  timezone?: string,
+  formatOptions?: FormatTimeOptions,
+): string {
   const date = parseWeatherTime(isoTime, timezone);
-  return formatWithTimezone(date, (tzOptions) =>
-    date.toLocaleTimeString('en-GB', { ...TIME_FORMAT_OPTIONS, ...tzOptions }),
-  timezone);
+  return formatWithTimezone(
+    date,
+    (tzOptions) => date.toLocaleTimeString('en-GB', { ...TIME_FORMAT_OPTIONS, ...tzOptions }),
+    timezone,
+    formatOptions,
+  );
 }
 
-export function formatDateTime(isoTime: string, timezone?: string): string {
+export function formatDateTime(
+  isoTime: string,
+  timezone?: string,
+  formatOptions?: FormatTimeOptions,
+): string {
   const date = parseWeatherTime(isoTime, timezone);
-  return formatWithTimezone(date, (tzOptions) =>
-    date.toLocaleString('en-GB', { weekday: 'short', ...TIME_FORMAT_OPTIONS, ...tzOptions }),
-  timezone);
+  return formatWithTimezone(
+    date,
+    (tzOptions) => date.toLocaleString('en-GB', { weekday: 'short', ...TIME_FORMAT_OPTIONS, ...tzOptions }),
+    timezone,
+    formatOptions,
+  );
 }
 
 function getLocalDateKey(date: Date, timezone?: string): string {

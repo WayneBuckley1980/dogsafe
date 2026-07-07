@@ -1,6 +1,7 @@
-import type { DogTraits } from '@/src/types/dog';
+import type { DogTraits, TemperatureUnit } from '@/src/types/dog';
 import type { WinterHazard } from '@/src/types/safety';
 import { getColdThresholdAdjustment } from '@/src/utils/breeds';
+import { formatTemperature } from '@/src/utils/temperature';
 
 interface WinterInput {
   airTemp: number;
@@ -9,6 +10,7 @@ interface WinterInput {
   weatherCode: number;
   humidity: number;
   traits: DogTraits;
+  temperatureUnit?: TemperatureUnit;
 }
 
 function isIcyWeatherCode(code: number): boolean {
@@ -57,10 +59,11 @@ export function assessWinterHazards(input: WinterInput): WinterHazard[] {
   }
 
   if (input.feelsLike <= frostbiteThreshold) {
+    const unit = input.temperatureUnit ?? 'celsius';
     hazards.push({
       type: 'frostbite',
       severity: input.feelsLike <= frostbiteThreshold - 5 ? 'unsafe' : 'caution',
-      message: `Wind chill feels like ${Math.round(input.feelsLike)}°C — frostbite risk for exposed paws and ears.`,
+      message: `Wind chill feels like ${formatTemperature(input.feelsLike, unit)} — frostbite risk for exposed paws and ears.`,
       tip: 'Limit time outside; use booties and a coat for thin-coated or small dogs.',
     });
   }

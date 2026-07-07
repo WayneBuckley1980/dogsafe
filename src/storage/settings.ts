@@ -24,7 +24,8 @@ function normalizeSettings(parsed: Partial<AppSettings>): AppSettings {
   const merged = { ...DEFAULT_SETTINGS, ...parsed };
   const enabledSurfaces = normalizeEnabledSurfaces(parsed);
   const { defaultSurface: _legacy, ...rest } = merged;
-  return { ...rest, enabledSurfaces };
+  const timeFormat = merged.timeFormat === '12h' ? '12h' : '24h';
+  return { ...rest, enabledSurfaces, timeFormat };
 }
 
 export async function getSettings(): Promise<AppSettings> {

@@ -23,6 +23,20 @@ export default function SettingsScreen() {
       <Text style={styles.title}>Settings</Text>
 
       <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Display</Text>
+        <View style={styles.row}>
+          <Text>24-hour clock</Text>
+          <Switch
+            value={settings.timeFormat === '12h'}
+            onValueChange={(value) =>
+              updateSettings({ timeFormat: value ? '12h' : '24h' })
+            }
+          />
+          <Text>12-hour clock</Text>
+        </View>
+      </View>
+
+      <View style={styles.section}>
         <Text style={styles.sectionTitle}>Units</Text>
         <View style={styles.row}>
           <Text>Celsius (°C)</Text>

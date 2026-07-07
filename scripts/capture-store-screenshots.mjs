@@ -14,8 +14,9 @@ const OUT = path.join(ROOT, 'store/assets/screenshots');
 const SCREENS = [
   { id: 'screen-home', name: '01-home' },
   { id: 'screen-walktimes', name: '02-walk-times' },
-  { id: 'screen-dogs', name: '03-dogs' },
-  { id: 'screen-settings', name: '04-settings' },
+  { id: 'screen-log', name: '03-walk-log' },
+  { id: 'screen-dogs', name: '04-dogs' },
+  { id: 'screen-settings', name: '05-settings' },
 ];
 
 const SIZES = [

@@ -14,6 +14,7 @@ function assert(condition: boolean, message: string) {
 
 const baseSettings: AppSettings = {
   temperatureUnit: 'celsius',
+  timeFormat: '24h',
   enabledSurfaces: ['asphalt'],
   notificationsEnabled: true,
   heatAlertsEnabled: true,

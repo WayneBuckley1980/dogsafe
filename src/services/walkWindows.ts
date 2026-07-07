@@ -2,7 +2,13 @@ import type { DogProfile, SurfaceType } from '@/src/types/dog';
 import type { HourlyForecast } from '@/src/types/weather';
 import type { Verdict, WalkWindow } from '@/src/types/safety';
 import { evaluateHouseholdSafetyForSurfaces } from '@/src/services/safetyEngine';
+import {
+  escalateVerdictForWeatherAlerts,
+  getHourlyWalkWeatherAlerts,
+} from '@/src/services/walkWeatherAlerts';
 import { formatTime, parseWeatherTime, resolveTimezone } from '@/src/services/weather';
+import { formatTemperature } from '@/src/utils/temperature';
+import type { TemperatureUnit } from '@/src/types/dog';
 
 const VERDICT_SCORE: Record<Verdict, number> = {
   safe: 0,
@@ -14,6 +20,9 @@ const MAX_WINDOW_HOURS = 3;
 const MIN_WINDOW_HOURS = 2;
 const ALL_DAY_SAFE_MIN_HOURS = 6;
 const COLD_CLIMATE_MAX_TEMP_C = 15;
+
+let walkWindowHour12 = false;
+let walkWindowTempUnit: TemperatureUnit = 'celsius';
 
 const DAYTIME_PERIODS = [
   { name: 'Morning', startHour: 5, endHour: 12 },
@@ -100,6 +109,7 @@ function buildHourSlots(
   surfaceTypes: SurfaceType[],
   maxHours: number,
   timezone?: string,
+  temperatureUnit: TemperatureUnit = 'celsius',
 ): HourSlot[] {
   const hours = Math.min(maxHours, hourly.time.length);
   const slots: HourSlot[] = [];
@@ -117,12 +127,16 @@ function buildHourSlots(
       time: hourly.time[i],
     };
 
-    const household = evaluateHouseholdSafetyForSurfaces(dogs, conditions, surfaceTypes, timezone);
+    const household = evaluateHouseholdSafetyForSurfaces(dogs, conditions, surfaceTypes, timezone, {
+      temperatureUnit,
+    });
+    const weatherAlerts = getHourlyWalkWeatherAlerts(hourly, i);
+    const verdict = escalateVerdictForWeatherAlerts(household.verdict, weatherAlerts);
     slots.push({
       index: i,
       time: hourly.time[i],
-      verdict: household.verdict,
-      score: scoreFromVerdict(household.verdict),
+      verdict,
+      score: scoreFromVerdict(verdict),
       apparentTemp: hourly.apparentTemperature[i],
     });
   }
@@ -212,7 +226,7 @@ function addHours(isoTime: string, hours: number, timezone?: string): string {
 function buildWindowFromSlots(
   slots: HourSlot[],
   timezone?: string,
-  options?: { periodName?: string },
+  options?: { periodName?: string; hour12?: boolean },
 ): WalkWindow {
   const avgScore = slots.reduce((sum, slot) => sum + slot.score, 0) / slots.length;
   const avgTemp =
@@ -222,16 +236,17 @@ function buildWindowFromSlots(
   const endTime = addHours(slots[slots.length - 1].time, 1, timezone);
   const period = options?.periodName ?? periodLabel(startTime, timezone);
   const roundedTemp = Math.round(avgTemp);
+  const tempLabel = formatTemperature(roundedTemp, walkWindowTempUnit);
 
   let reason: string;
   if (verdict === 'safe' && isColdClimate(slots)) {
-    reason = `${period} — safe to walk (~${roundedTemp}°C)`;
+    reason = `${period} — safe to walk (~${tempLabel})`;
   } else if (verdict === 'safe') {
-    reason = `${period} cool spell (~${roundedTemp}°C) — best conditions for your dogs`;
+    reason = `${period} cool spell (~${tempLabel}) — best conditions for your dogs`;
   } else if (verdict === 'caution') {
-    reason = `${period} cooler period (~${roundedTemp}°C) — shorter walks, shade and water`;
+    reason = `${period} cooler period (~${tempLabel}) — shorter walks, shade and water`;
   } else {
-    reason = `${period} window (~${roundedTemp}°C) — some risk remains, use extra care`;
+    reason = `${period} window (~${tempLabel}) — some risk remains, use extra care`;
   }
 
   const periodOrder = DAYTIME_PERIODS.findIndex((p) => p.name === period);
@@ -242,7 +257,7 @@ function buildWindowFromSlots(
     endTime,
     score: avgScore + avgTemp / 100 + timePriority,
     verdict,
-    label: `${formatTime(startTime, timezone)} – ${formatTime(endTime, timezone)}`,
+    label: `${formatTime(startTime, timezone, { hour12: options?.hour12 ?? walkWindowHour12 })} – ${formatTime(endTime, timezone, { hour12: options?.hour12 ?? walkWindowHour12 })}`,
     reason,
   };
 }
@@ -306,8 +321,8 @@ function buildAllDaySafeBanner(slots: HourSlot[], timezone?: string): WalkWindow
     endTime,
     score: -1,
     verdict: 'safe',
-    label: `${formatTime(startTime, timezone)} – ${formatTime(endTime, timezone)}`,
-    reason: `Safe to walk anytime today (~${roundedTemp}°C)`,
+    label: `${formatTime(startTime, timezone, { hour12: walkWindowHour12 })} – ${formatTime(endTime, timezone, { hour12: walkWindowHour12 })}`,
+    reason: `Safe to walk anytime today (~${formatTemperature(roundedTemp, walkWindowTempUnit)})`,
   };
 }
 
@@ -391,10 +406,15 @@ export function findWalkWindows(
   surfaceTypes: SurfaceType[],
   timezone?: string,
   maxHours = 24,
+  hour12 = false,
+  temperatureUnit: TemperatureUnit = 'celsius',
 ): WalkWindow[] {
   if (dogs.length === 0 || hourly.time.length === 0) return [];
 
-  const slots = buildHourSlots(dogs, hourly, surfaceTypes, maxHours, timezone);
+  walkWindowHour12 = hour12;
+  walkWindowTempUnit = temperatureUnit;
+
+  const slots = buildHourSlots(dogs, hourly, surfaceTypes, maxHours, timezone, temperatureUnit);
   const candidates: WalkWindow[] = [];
 
   for (const daySlots of groupSlotsByDay(slots, timezone)) {
@@ -469,8 +489,9 @@ export function getHourlyVerdictSlots(
   surfaceTypes: SurfaceType[],
   timezone?: string,
   maxHours = 24,
+  temperatureUnit: TemperatureUnit = 'celsius',
 ): HourlyVerdictSlot[] {
-  return buildHourSlots(dogs, hourly, surfaceTypes, maxHours, timezone);
+  return buildHourSlots(dogs, hourly, surfaceTypes, maxHours, timezone, temperatureUnit);
 }
 
 export function findUpcomingHeatWarningHour(

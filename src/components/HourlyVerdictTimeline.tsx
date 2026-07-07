@@ -6,10 +6,12 @@ import { verdictColor } from '@/src/services/safetyEngine';
 interface HourlyVerdictTimelineProps {
   slots: HourlyVerdictSlot[];
   timezone?: string;
+  hour12?: boolean;
 }
 
-export function HourlyVerdictTimeline({ slots, timezone }: HourlyVerdictTimelineProps) {
+export function HourlyVerdictTimeline({ slots, timezone, hour12 = false }: HourlyVerdictTimelineProps) {
   if (slots.length === 0) return null;
+  const timeOptions = { hour12 };
 
   return (
     <View style={styles.container}>
@@ -20,9 +22,9 @@ export function HourlyVerdictTimeline({ slots, timezone }: HourlyVerdictTimeline
           <View
             key={slot.time}
             style={[styles.block, { backgroundColor: verdictColor(slot.verdict) }]}
-            accessibilityLabel={`${formatTime(slot.time, timezone)}: ${slot.verdict}`}
+            accessibilityLabel={`${formatTime(slot.time, timezone, timeOptions)}: ${slot.verdict}`}
           >
-            <Text style={styles.hour}>{formatTime(slot.time, timezone)}</Text>
+            <Text style={styles.hour}>{formatTime(slot.time, timezone, timeOptions)}</Text>
           </View>
         ))}
       </View>

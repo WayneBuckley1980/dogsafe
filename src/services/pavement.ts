@@ -1,6 +1,7 @@
-import type { SurfaceType } from '@/src/types/dog';
+import type { SurfaceType, TemperatureUnit } from '@/src/types/dog';
 import type { PavementEstimate } from '@/src/types/safety';
 import { getCurrentHourInTimezone, getHourOfDay } from '@/src/services/weather';
+import { formatTemperature } from '@/src/utils/temperature';
 
 export interface PavementInput {
   airTemp: number;
@@ -127,7 +128,7 @@ export function assessSunPavementWarning(
   surfaceType: SurfaceType,
   pavementAdjustment: number,
   timezone?: string,
-  options?: BuildPavementInputOptions,
+  options?: { useLiveHour?: boolean; temperatureUnit?: TemperatureUnit },
 ): SunPavementWarning | null {
   const input = buildPavementInput(conditions, surfaceType, timezone, options);
   const isDaylight = input.hourOfDay >= 6 && input.hourOfDay <= 20;
@@ -142,8 +143,10 @@ export function assessSunPavementWarning(
   if (heatTemp >= 30) return null;
 
   const severityLabel = risk === 'unsafe' ? 'dangerously hot' : 'too hot';
+  const unit = options?.temperatureUnit ?? 'celsius';
+  const fmt = (value: number) => formatTemperature(value, unit);
   return {
-    message: `Air temperature is ${Math.round(conditions.temperature)}°C, but direct sun means ${surfaceType} may be ${severityLabel} for paws (~${Math.round(surfaceTemp)}°C).`,
+    message: `Air temperature is ${fmt(conditions.temperature)}, but direct sun means ${surfaceType} may be ${severityLabel} for paws (~${fmt(surfaceTemp)}).`,
     surfaceType,
     airTemp: conditions.temperature,
     surfaceTemp,

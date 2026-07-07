@@ -1,7 +1,9 @@
+import 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
@@ -9,7 +11,7 @@ import { AppProvider } from '@/src/context/AppContext';
 import { ResponsiveContainer } from '@/src/components/ResponsiveContainer';
 import { initializeBackgroundTasks } from '@/src/services/backgroundTasks';
 import { initializeGooglePlayBilling } from '@/src/services/googlePlayBilling';
-import { initializeNotificationNavigation } from '@/src/services/notificationNavigation';
+import { NotificationNavigationHandler } from '@/src/components/NotificationNavigationHandler';
 
 export {
   ErrorBoundary,
@@ -33,7 +35,6 @@ export default function RootLayout() {
   useEffect(() => {
     initializeBackgroundTasks();
     initializeGooglePlayBilling();
-    initializeNotificationNavigation();
   }, []);
 
   useEffect(() => {
@@ -47,9 +48,12 @@ export default function RootLayout() {
   }
 
   return (
-    <AppProvider>
-      <RootLayoutNav />
-    </AppProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AppProvider>
+        <NotificationNavigationHandler />
+        <RootLayoutNav />
+      </AppProvider>
+    </GestureHandlerRootView>
   );
 }
 

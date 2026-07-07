@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { Alert, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useApp } from '@/src/context/AppContext';
+import { SwipeableRow } from '@/src/components/SwipeableRow';
 import { deleteDogProfile } from '@/src/storage/dogProfiles';
 import { confirmDogRemoval } from '@/src/utils/confirmDogRemoval';
 import { formatAgeGroup, formatSize, getDogDisplayBreed } from '@/src/utils/breeds';
@@ -43,31 +44,37 @@ export default function DogsScreen() {
           </View>
         }
         renderItem={({ item }) => (
-          <View style={styles.card}>
-            <View style={styles.cardTop}>
-              {item.photoUri ? (
-                <Image source={{ uri: item.photoUri }} style={styles.avatar} />
-              ) : (
-                <View style={styles.avatarPlaceholder}>
-                  <Text style={styles.avatarText}>{item.name.charAt(0).toUpperCase()}</Text>
-                </View>
-              )}
-              <Pressable style={styles.cardBody} onPress={() => router.push(`/dogs/${item.id}`)}>
-                <Text style={styles.name}>{item.name}</Text>
-                <Text style={styles.meta}>
-                  {getDogDisplayBreed(item)} · {formatSize(item.size)} · {formatAgeGroup(item.ageGroup)}
-                </Text>
-              </Pressable>
+          <SwipeableRow
+            onEdit={() => router.push(`/dogs/${item.id}`)}
+            onDelete={() => handleDelete(item.id, item.name)}
+            deleteLabel="Remove"
+          >
+            <View style={styles.card}>
+              <View style={styles.cardTop}>
+                {item.photoUri ? (
+                  <Image source={{ uri: item.photoUri }} style={styles.avatar} />
+                ) : (
+                  <View style={styles.avatarPlaceholder}>
+                    <Text style={styles.avatarText}>{item.name.charAt(0).toUpperCase()}</Text>
+                  </View>
+                )}
+                <Pressable style={styles.cardBody} onPress={() => router.push(`/dogs/${item.id}`)}>
+                  <Text style={styles.name}>{item.name}</Text>
+                  <Text style={styles.meta}>
+                    {getDogDisplayBreed(item)} · {formatSize(item.size)} · {formatAgeGroup(item.ageGroup)}
+                  </Text>
+                </Pressable>
+              </View>
+              <View style={styles.actions}>
+                <Pressable onPress={() => router.push(`/dogs/${item.id}`)}>
+                  <Text style={styles.edit}>Edit</Text>
+                </Pressable>
+                <Pressable onPress={() => handleDelete(item.id, item.name)}>
+                  <Text style={styles.delete}>Remove</Text>
+                </Pressable>
+              </View>
             </View>
-            <View style={styles.actions}>
-              <Pressable onPress={() => router.push(`/dogs/${item.id}`)}>
-                <Text style={styles.edit}>Edit</Text>
-              </Pressable>
-              <Pressable onPress={() => handleDelete(item.id, item.name)}>
-                <Text style={styles.delete}>Remove</Text>
-              </Pressable>
-            </View>
-          </View>
+          </SwipeableRow>
         )}
       />
 

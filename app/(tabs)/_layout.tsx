@@ -39,6 +39,14 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="log"
+        options={{
+          title: 'Log',
+          headerTitle: 'Walk & Activity log',
+          tabBarIcon: ({ color }) => <TabIcon name="log" color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="dogs"
         options={{
           title: 'Dogs',

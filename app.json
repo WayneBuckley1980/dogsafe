@@ -2,7 +2,7 @@
   "expo": {
     "name": "DogSafe",
     "slug": "dogsafe",
-    "version": "1.0.1",
+    "version": "1.0.3",
     "runtimeVersion": {
       "policy": "sdkVersion"
     },

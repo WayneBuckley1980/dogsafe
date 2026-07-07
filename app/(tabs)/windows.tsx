@@ -2,11 +2,14 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useApp } from '@/src/context/AppContext';
 import { WalkWindowTimeline } from '@/src/components/WalkWindowTimeline';
 import { HourlyVerdictTimeline } from '@/src/components/HourlyVerdictTimeline';
+import { WalkWeatherAlertsBanner } from '@/src/components/WalkWeatherAlertsBanner';
 import { formatTime } from '@/src/services/weather';
+import { formatTimeOptions } from '@/src/utils/timeFormat';
 import { findPeakHeatHour, getHourlyVerdictSlots } from '@/src/services/walkWindows';
 
 export default function WalkWindowsScreen() {
-  const { walkWindows, weather, dogs, settings } = useApp();
+  const { walkWindows, weather, dogs, settings, walkWeatherAlerts } = useApp();
+  const timeOptions = formatTimeOptions(settings.timeFormat);
   const peakHeat = weather ? findPeakHeatHour(weather.hourly) : null;
   const hourlySlots =
     weather && dogs.length > 0
@@ -15,6 +18,8 @@ export default function WalkWindowsScreen() {
           weather.hourly,
           settings.enabledSurfaces,
           weather.location.timezone,
+          24,
+          settings.temperatureUnit,
         )
       : [];
 
@@ -29,15 +34,23 @@ export default function WalkWindowsScreen() {
         </View>
       )}
 
+      <WalkWeatherAlertsBanner alerts={walkWeatherAlerts} />
+
       {peakHeat && (
         <View style={styles.peakHeat}>
           <Text style={styles.peakHeatTitle}>Expected peak heat</Text>
-          <Text style={styles.peakHeatTime}>{formatTime(peakHeat, weather?.location.timezone)}</Text>
+          <Text style={styles.peakHeatTime}>
+            {formatTime(peakHeat, weather?.location.timezone, timeOptions)}
+          </Text>
         </View>
       )}
 
       {hourlySlots.length > 0 && (
-        <HourlyVerdictTimeline slots={hourlySlots} timezone={weather?.location.timezone} />
+        <HourlyVerdictTimeline
+          slots={hourlySlots}
+          timezone={weather?.location.timezone}
+          hour12={settings.timeFormat === '12h'}
+        />
       )}
 
       <WalkWindowTimeline windows={walkWindows} />

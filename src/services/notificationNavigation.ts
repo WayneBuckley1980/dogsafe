@@ -5,18 +5,46 @@ import {
   NOTIFICATION_DEEP_LINK,
 } from '@/src/services/notificationContent';
 
-function navigateFromNotificationData(data: Record<string, unknown> | undefined): void {
+let navigationReady = false;
+let pendingTarget: string | null = null;
+let coldStartHandled = false;
+let listenerAttached = false;
+
+function resolveTarget(data: Record<string, unknown> | undefined): string {
   const target = data?.[NOTIFICATION_DATA_URL_KEY];
-  if (typeof target === 'string' && target.length > 0) {
+  if (typeof target === 'string' && target.length > 0) return target;
+  return NOTIFICATION_DEEP_LINK;
+}
+
+function flushPendingNavigation(): void {
+  if (!navigationReady || !pendingTarget) return;
+  const target = pendingTarget;
+  pendingTarget = null;
+  requestAnimationFrame(() => {
     router.push(target as Href);
+  });
+}
+
+function navigateFromNotificationData(data: Record<string, unknown> | undefined): void {
+  const target = resolveTarget(data);
+  if (!navigationReady) {
+    pendingTarget = target;
     return;
   }
-  router.push(NOTIFICATION_DEEP_LINK as Href);
+  requestAnimationFrame(() => {
+    router.push(target as Href);
+  });
+}
+
+/** Call once the Expo Router navigation tree is mounted (after fonts + splash). */
+export function setNotificationNavigationReady(ready: boolean): void {
+  navigationReady = ready;
+  if (ready) flushPendingNavigation();
 }
 
 /** Open Walk Times when the user taps a DogSafe notification. */
 export function initializeNotificationNavigation(): void {
-  if (!isNotificationsSupported()) return;
+  if (!isNotificationsSupported() || listenerAttached) return;
 
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -27,6 +55,11 @@ export function initializeNotificationNavigation(): void {
         navigateFromNotificationData(response.notification.request.content.data);
       },
     );
+
+    listenerAttached = true;
+
+    if (coldStartHandled) return;
+    coldStartHandled = true;
 
     void Notifications.getLastNotificationResponseAsync().then(
       (response: { notification: { request: { content: { data?: Record<string, unknown> } } } } | null) => {

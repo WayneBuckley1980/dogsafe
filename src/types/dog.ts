@@ -35,9 +35,11 @@ export interface DogTraits extends BreedTraits {
 }
 
 export type TemperatureUnit = 'celsius' | 'fahrenheit';
+export type TimeFormat = '12h' | '24h';
 
 export interface AppSettings {
   temperatureUnit: TemperatureUnit;
+  timeFormat: TimeFormat;
   /** Surfaces to include in safety checks (one or more). */
   enabledSurfaces: SurfaceType[];
   /** @deprecated Migrated to enabledSurfaces on load. */
@@ -51,6 +53,7 @@ export interface AppSettings {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   temperatureUnit: 'celsius',
+  timeFormat: '24h',
   enabledSurfaces: ['asphalt'],
   notificationsEnabled: true,
   heatAlertsEnabled: true,

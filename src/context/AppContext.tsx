@@ -14,7 +14,15 @@ import { DEFAULT_SETTINGS } from '@/src/types/dog';
 import type { GeoLocation, WeatherSnapshot } from '@/src/types/weather';
 import type { HouseholdSafetyResult, WalkWindow } from '@/src/types/safety';
 import type { SunPavementWarning } from '@/src/services/pavement';
+import type { WalkWeatherAlert } from '@/src/services/walkWeatherAlerts';
+import type { StreakState, WalkLogEntry } from '@/src/types/walkLog';
 import { getDogProfiles } from '@/src/storage/dogProfiles';
+import {
+  addWalkLog,
+  getWalkLogs,
+  updateWalkLogNotes,
+} from '@/src/storage/walkLogs';
+import { recordDailyOpen } from '@/src/storage/streak';
 import {
   getLastVerdict,
   getSavedLocation,
@@ -30,6 +38,7 @@ import { registerBackgroundWeatherFetch } from '@/src/services/backgroundTasks';
 import { fetchWeatherForLocation, searchLocations } from '@/src/services/weather';
 import { evaluateHouseholdSafetyForSurfaces, getHouseholdSunPavementWarning } from '@/src/services/safetyEngine';
 import { findWalkWindows } from '@/src/services/walkWindows';
+import { getCurrentWalkWeatherAlerts } from '@/src/services/walkWeatherAlerts';
 import { scheduleSafetyNotifications } from '@/src/services/notifications';
 import { syncSafetyWidget, syncSafetyWidgetPlaceholder } from '@/src/services/widgetSync';
 import * as Location from 'expo-location';
@@ -50,10 +59,25 @@ interface AppContextValue {
   safety: HouseholdSafetyResult | null;
   sunPavementWarning: SunPavementWarning | null;
   walkWindows: WalkWindow[];
+  walkWeatherAlerts: WalkWeatherAlert[];
+  walkLogs: WalkLogEntry[];
+  streak: StreakState;
+  showPawBurst: boolean;
+  showStreakCelebration: boolean;
+  welcomeStreakDays: number;
+  showHappyDog: boolean;
+  happyDogMessage: string;
   loading: boolean;
   refreshingWeather: boolean;
   error: string | null;
   refreshDogs: () => Promise<void>;
+  refreshWalkLogs: () => Promise<void>;
+  logWalk: (entry: Omit<WalkLogEntry, 'id' | 'loggedAt'>) => Promise<void>;
+  logActivity: (title: string) => Promise<void>;
+  updateWalkLogEntry: (id: string, notes: string) => Promise<void>;
+  dismissPawBurst: () => void;
+  dismissStreakCelebration: () => void;
+  dismissHappyDog: () => void;
   refreshWeather: (options?: RefreshWeatherOptions) => Promise<void>;
   updateSettings: (partial: Partial<AppSettings>) => Promise<void>;
   setLocation: (location: GeoLocation) => Promise<void>;
@@ -79,6 +103,47 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
   const notificationSyncRef = useRef<{ signature: string; at: number } | null>(null);
   const [backgroundNotificationTick, setBackgroundNotificationTick] = useState(0);
+  const [walkLogs, setWalkLogs] = useState<WalkLogEntry[]>([]);
+  const [streak, setStreak] = useState<StreakState>({
+    totalStreak: 0,
+    lastOpenDate: null,
+    openDates: [],
+  });
+  const [showPawBurst, setShowPawBurst] = useState(false);
+  const [showStreakCelebration, setShowStreakCelebration] = useState(false);
+  const [welcomeStreakDays, setWelcomeStreakDays] = useState(0);
+  const [showHappyDog, setShowHappyDog] = useState(false);
+  const [happyDogMessage, setHappyDogMessage] = useState('Nice one!');
+  const welcomeStreakDaysRef = useRef(0);
+
+  useEffect(() => {
+    welcomeStreakDaysRef.current = welcomeStreakDays;
+  }, [welcomeStreakDays]);
+
+  const dismissPawBurst = useCallback(() => {
+    setShowPawBurst(false);
+    if (welcomeStreakDaysRef.current > 0) {
+      setShowStreakCelebration(true);
+    }
+  }, []);
+
+  const dismissStreakCelebration = useCallback(() => {
+    setShowStreakCelebration(false);
+    setWelcomeStreakDays(0);
+  }, []);
+
+  const dismissHappyDog = useCallback(() => {
+    setShowHappyDog(false);
+  }, []);
+
+  const applyDailyOpen = useCallback(async (timezone?: string) => {
+    const { isFirstOpenToday, streak: updatedStreak } = await recordDailyOpen(timezone);
+    setStreak(updatedStreak);
+    if (isFirstOpenToday) {
+      setWelcomeStreakDays(updatedStreak.totalStreak);
+      setShowPawBurst(true);
+    }
+  }, []);
 
   useEffect(() => {
     weatherRef.current = weather;
@@ -96,6 +161,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const profiles = await getDogProfiles();
     setDogs(profiles);
   }, []);
+
+  const refreshWalkLogs = useCallback(async () => {
+    const entries = await getWalkLogs();
+    setWalkLogs(entries);
+  }, []);
+
+  const logWalk = useCallback(async (entry: Omit<WalkLogEntry, 'id' | 'loggedAt'>) => {
+    await addWalkLog({ ...entry, loggedAt: new Date().toISOString() });
+    await refreshWalkLogs();
+    setHappyDogMessage('Walk logged!');
+    setShowHappyDog(true);
+  }, [refreshWalkLogs]);
+
+  const logActivity = useCallback(async (title: string) => {
+    await addWalkLog({
+      type: 'activity',
+      title,
+      loggedAt: new Date().toISOString(),
+    });
+    await refreshWalkLogs();
+    setHappyDogMessage('Activity logged!');
+    setShowHappyDog(true);
+  }, [refreshWalkLogs]);
+
+  const updateWalkLogEntry = useCallback(async (id: string, notes: string) => {
+    await updateWalkLogNotes(id, notes);
+    await refreshWalkLogs();
+  }, [refreshWalkLogs]);
 
   const syncWeatherFromCache = useCallback(async () => {
     const cacheEntry = await getWeatherCache();
@@ -219,6 +312,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setWeatherUpdatedAt(cacheEntry.cachedAt);
       }
       await refreshDogs();
+      await refreshWalkLogs();
+      await applyDailyOpen(storedLocation?.timezone);
       await registerBackgroundWeatherFetch();
       syncSafetyWidgetPlaceholder('Loading weather…');
       if (!storedLocation) {
@@ -226,7 +321,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
     }
     bootstrap();
-  }, [detectLocation, refreshDogs]);
+  }, [applyDailyOpen, detectLocation, refreshDogs, refreshWalkLogs]);
 
   useEffect(() => {
     if (location) {
@@ -242,16 +337,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setBackgroundNotificationTick((tick) => tick + 1);
       }
 
-      if (nextState !== 'active' || !locationRef.current) return;
+      if (nextState !== 'active') return;
 
       void (async () => {
+        await applyDailyOpen(locationRef.current?.timezone);
+
+        if (!locationRef.current) return;
+
         await syncWeatherFromCache();
         await refreshWeather({ silent: true });
       })();
     });
 
     return () => subscription.remove();
-  }, [refreshWeather, syncWeatherFromCache]);
+  }, [applyDailyOpen, refreshWeather, syncWeatherFromCache]);
 
   useEffect(() => {
     if (!location) return;
@@ -287,9 +386,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       weather.current,
       settings.enabledSurfaces,
       weather.location.timezone,
-      { useLiveHour: true },
+      { useLiveHour: true, temperatureUnit: settings.temperatureUnit },
     );
-  }, [dogs, weather, settings.enabledSurfaces, liveHourTick]);
+  }, [dogs, weather, settings.enabledSurfaces, settings.temperatureUnit, liveHourTick]);
 
   const sunPavementWarning = useMemo(() => {
     if (!weather || dogs.length === 0) return null;
@@ -298,9 +397,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       weather.current,
       settings.enabledSurfaces,
       weather.location.timezone,
-      { useLiveHour: true },
+      { useLiveHour: true, temperatureUnit: settings.temperatureUnit },
     );
-  }, [dogs, weather, settings.enabledSurfaces, liveHourTick]);
+  }, [dogs, weather, settings.enabledSurfaces, settings.temperatureUnit, liveHourTick]);
 
   const walkWindows = useMemo(() => {
     if (!weather) return [];
@@ -309,8 +408,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       weather.hourly,
       settings.enabledSurfaces,
       weather.location.timezone,
+      24,
+      settings.timeFormat === '12h',
+      settings.temperatureUnit,
     );
-  }, [dogs, weather, settings.enabledSurfaces]);
+  }, [dogs, weather, settings.enabledSurfaces, settings.timeFormat, settings.temperatureUnit]);
+
+  const walkWeatherAlerts = useMemo(() => {
+    if (!weather) return [];
+    return getCurrentWalkWeatherAlerts(weather.current);
+  }, [weather]);
 
   useEffect(() => {
     async function syncNotifications() {
@@ -372,11 +479,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
       temperatureUnit: settings.temperatureUnit,
       locationName: location?.name ?? weather.location.name,
       timezone: weather.location.timezone,
+      walkWindow: walkWindows[0] ?? null,
+      primaryDog: dogs[0] ?? null,
+      hour12: settings.timeFormat === '12h',
     });
   }, [
     weather,
     safety,
+    walkWindows,
+    dogs,
     settings.temperatureUnit,
+    settings.timeFormat,
     location?.name,
     liveHourTick,
   ]);
@@ -391,10 +504,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
     safety,
     sunPavementWarning,
     walkWindows,
+    walkWeatherAlerts,
+    walkLogs,
+    streak,
+    showPawBurst,
+    showStreakCelebration,
+    welcomeStreakDays,
+    showHappyDog,
+    happyDogMessage,
     loading,
     refreshingWeather,
     error,
     refreshDogs,
+    refreshWalkLogs,
+    logWalk,
+    logActivity,
+    updateWalkLogEntry,
+    dismissPawBurst,
+    dismissStreakCelebration,
+    dismissHappyDog,
     refreshWeather,
     updateSettings,
     setLocation,

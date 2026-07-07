@@ -5,14 +5,17 @@ import type { IndoorActivity } from '@/src/services/indoorActivities';
 interface IndoorActivitiesSectionProps {
   activities: IndoorActivity[];
   intro?: string;
+  onLogActivity?: (title: string) => void;
 }
 
 function IndoorActivityDetail({
   activity,
   onBack,
+  onLogActivity,
 }: {
   activity: IndoorActivity;
   onBack: () => void;
+  onLogActivity?: (title: string) => void;
 }) {
   return (
     <View style={styles.detailPanel}>
@@ -33,17 +36,34 @@ function IndoorActivityDetail({
       <Pressable style={styles.backButton} onPress={onBack}>
         <Text style={styles.backButtonText}>Back to activities</Text>
       </Pressable>
+      {onLogActivity ? (
+        <Pressable
+          style={styles.logButton}
+          onPress={() => {
+            onLogActivity(activity.title);
+            onBack();
+          }}
+        >
+          <Text style={styles.logButtonText}>Log this activity</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
 
-export function IndoorActivitiesSection({ activities, intro }: IndoorActivitiesSectionProps) {
+export function IndoorActivitiesSection({ activities, intro, onLogActivity }: IndoorActivitiesSectionProps) {
   const [selected, setSelected] = useState<IndoorActivity | null>(null);
 
   if (activities.length === 0) return null;
 
   if (selected) {
-    return <IndoorActivityDetail activity={selected} onBack={() => setSelected(null)} />;
+    return (
+      <IndoorActivityDetail
+        activity={selected}
+        onBack={() => setSelected(null)}
+        onLogActivity={onLogActivity}
+      />
+    );
   }
 
   return (
@@ -174,6 +194,18 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   backButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 16,
+  },
+  logButton: {
+    backgroundColor: '#2E7D32',
+    borderRadius: 10,
+    padding: 14,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  logButtonText: {
     color: '#fff',
     fontWeight: '700',
     fontSize: 16,

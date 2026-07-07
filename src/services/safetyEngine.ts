@@ -1,4 +1,4 @@
-import type { DogProfile, SurfaceType } from '@/src/types/dog';
+import type { DogProfile, SurfaceType, TemperatureUnit } from '@/src/types/dog';
 import type {
   DogSafetyResult,
   HeatLevel,
@@ -17,6 +17,12 @@ import {
   type SunPavementWarning,
 } from '@/src/services/pavement';
 import { assessWinterHazards } from '@/src/services/winterHazards';
+import { formatTemperature } from '@/src/utils/temperature';
+
+export interface SafetyEvaluationOptions {
+  useLiveHour?: boolean;
+  temperatureUnit?: TemperatureUnit;
+}
 
 const VERDICT_ORDER: Verdict[] = ['safe', 'caution', 'unsafe'];
 
@@ -29,9 +35,11 @@ export function evaluateDogSafety(
   conditions: ConditionSnapshot,
   surfaceType: SurfaceType,
   timezone?: string,
-  options?: { useLiveHour?: boolean },
+  options?: SafetyEvaluationOptions,
 ): DogSafetyResult {
   const traits = resolveDogTraits(dog);
+  const unit = options?.temperatureUnit ?? 'celsius';
+  const fmt = (value: number) => formatTemperature(value, unit);
   const pavementInput = buildPavementInput(conditions, surfaceType, timezone, {
     useLiveHour: options?.useLiveHour,
   });
@@ -54,6 +62,7 @@ export function evaluateDogSafety(
     weatherCode: conditions.weatherCode,
     humidity: conditions.humidity,
     traits,
+    temperatureUnit: unit,
   });
 
   const reasons: string[] = [];
@@ -62,21 +71,21 @@ export function evaluateDogSafety(
   if (pavementRisk === 'unsafe') {
     verdict = 'unsafe';
     reasons.push(
-      `Estimated ${surfaceType}: ${Math.round(surfaceTemp)}°C — too hot for ${dog.name} (${getDogDisplayBreed(dog)})`,
+      `Estimated ${surfaceType}: ${fmt(surfaceTemp)} — too hot for ${dog.name} (${getDogDisplayBreed(dog)})`,
     );
   }
 
   if (heat.level === 'danger') {
     verdict = 'unsafe';
     reasons.push(
-      `Feels like ${Math.round(conditions.apparentTemperature)}°C — heatstroke risk; keep walks under 10 minutes`,
+      `Feels like ${fmt(conditions.apparentTemperature)} — heatstroke risk; keep walks under 10 minutes`,
     );
   }
 
   if (pavementRisk === 'caution' && verdict !== 'unsafe') {
     verdict = 'caution';
     reasons.push(
-      `Estimated ${surfaceType}: ${Math.round(surfaceTemp)}°C — use grass/shade and keep walks short`,
+      `Estimated ${surfaceType}: ${fmt(surfaceTemp)} — use grass/shade and keep walks short`,
     );
   }
 
@@ -119,7 +128,7 @@ export function evaluateHouseholdSafety(
   conditions: ConditionSnapshot,
   surfaceType: SurfaceType,
   timezone?: string,
-  options?: { useLiveHour?: boolean },
+  options?: SafetyEvaluationOptions,
 ): HouseholdSafetyResult {
   if (dogs.length === 0) {
     return {
@@ -154,7 +163,7 @@ export function evaluateHouseholdSafetyForSurfaces(
   conditions: ConditionSnapshot,
   surfaceTypes: SurfaceType[],
   timezone?: string,
-  options?: { useLiveHour?: boolean },
+  options?: SafetyEvaluationOptions,
 ): HouseholdSafetyResult {
   const surfaces = surfaceTypes.length > 0 ? surfaceTypes : (['asphalt'] as SurfaceType[]);
   if (surfaces.length === 1) {
@@ -248,7 +257,7 @@ export function getHouseholdSunPavementWarning(
   conditions: ConditionSnapshot,
   surfaceTypes: SurfaceType[],
   timezone?: string,
-  options?: { useLiveHour?: boolean },
+  options?: SafetyEvaluationOptions,
 ): SunPavementWarning | null {
   if (dogs.length === 0) return null;
 
@@ -265,7 +274,7 @@ export function getHouseholdSunPavementWarning(
         surfaceType,
         pavementAdjustment,
         timezone,
-        options,
+        { useLiveHour: options?.useLiveHour, temperatureUnit: options?.temperatureUnit },
       );
       if (!warning) continue;
       if (

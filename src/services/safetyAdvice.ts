@@ -106,11 +106,7 @@ export function getVerdictAdvice(input: {
   if (input.verdict === 'caution') {
     sections.push({
       title: 'What you should do',
-      items: hot
-        ? CAUTION_WALK_TIPS
-        : cold
-          ? COLD_WALK_TIPS
-          : [...CAUTION_WALK_TIPS.slice(0, 4), ...COLD_WALK_TIPS.slice(0, 2)],
+      items: hot ? CAUTION_WALK_TIPS : cold ? COLD_WALK_TIPS : CAUTION_WALK_TIPS.slice(0, 4),
     });
     sections.push(getAlternativeActivities(
       input.airTemp,

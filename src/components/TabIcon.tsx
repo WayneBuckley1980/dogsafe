@@ -7,6 +7,7 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 const TAB_ICONS = {
   home: 'home' as IconName,
   windows: 'time' as IconName,
+  log: 'book' as IconName,
   dogs: 'paw' as IconName,
   settings: 'settings' as IconName,
 };
