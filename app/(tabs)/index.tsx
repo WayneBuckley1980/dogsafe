@@ -24,6 +24,7 @@ import { formatTime } from '@/src/services/weather';
 import { getPavementAdvice } from '@/src/services/safetyAdvice';
 import { SunPavementWarningBanner } from '@/src/components/SunPavementWarningBanner';
 import { ExpoCompatibilityBanner } from '@/src/components/ExpoCompatibilityBanner';
+import { EmergencyHomePanel } from '@/src/components/EmergencyHomePanel';
 import { formatTimeOptions } from '@/src/utils/timeFormat';
 import { router } from 'expo-router';
 
@@ -143,6 +144,12 @@ export default function HomeScreen() {
       >
         <Text style={styles.title}>DogSafe</Text>
         <Text style={styles.subtitle}>Is it safe to walk your dog right now?</Text>
+
+        <EmergencyHomePanel
+          onExpandAdvice={() => {
+            setTimeout(() => scrollRef.current?.scrollTo({ y: 0, animated: true }), 150);
+          }}
+        />
 
         <StreakBar streak={streak} timezone={weather?.location.timezone ?? location?.timezone} />
 

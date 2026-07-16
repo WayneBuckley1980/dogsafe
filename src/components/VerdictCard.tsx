@@ -90,7 +90,11 @@ export function HouseholdVerdictBanner({
   const banner = (
     <>
       <Text style={styles.bannerTitle}>{verdictLabel(verdict)}</Text>
-      <Text style={styles.bannerSubtitle}>Household summary for all saved dogs</Text>
+      <Text style={styles.bannerSubtitle}>
+        {verdict === 'caution'
+          ? 'Check details — shaded grass only if hot; avoid tarmac, concrete, and direct sun'
+          : 'Household summary for all saved dogs'}
+      </Text>
       {tappable ? <Text style={styles.bannerTapHint}>Tap for advice and alternative activities</Text> : null}
     </>
   );

@@ -6,7 +6,7 @@
   <title>DogSafe Store Screenshots</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #111; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F7F9FC; }
     .phone {
       width: 390px;
       height: 844px;
@@ -26,217 +26,337 @@
       font-size: 15px;
       font-weight: 600;
       color: #111;
+      flex-shrink: 0;
     }
-    .content { flex: 1; overflow: hidden; padding: 12px 16px; }
+    .nav-bar {
+      background: #F7F9FC;
+      padding: 4px 16px 10px;
+      border-bottom: 1px solid #E8ECF0;
+      flex-shrink: 0;
+    }
+    .nav-bar h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a1a1a;
+      text-align: center;
+    }
+    .content { flex: 1; overflow: hidden; padding: 10px 16px 8px; }
+    .content-tight { padding-top: 6px; }
     .tabs {
       height: 83px;
       background: #fff;
       border-top: 1px solid #E0E0E0;
       display: flex;
       padding-bottom: 20px;
+      flex-shrink: 0;
     }
     .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: #888; }
     .tab.active { color: #1565C0; font-weight: 600; }
-    .tab-icon { font-size: 20px; margin-bottom: 3px; }
-    .title { font-size: 28px; font-weight: 900; color: #1565C0; text-align: center; }
-    .sub { color: #555; margin: 4px 0 12px; font-size: 14px; text-align: center; }
-    h1 { font-size: 24px; font-weight: 800; color: #1a1a1a; }
-    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
-    .banner { border-radius: 12px; padding: 16px; color: #fff; margin-bottom: 10px; text-align: center; }
+    .tab-icon { font-size: 18px; margin-bottom: 2px; line-height: 1; }
+    .title { font-size: 26px; font-weight: 900; color: #1565C0; text-align: center; }
+    .sub { color: #555; margin: 2px 0 8px; font-size: 13px; text-align: center; line-height: 1.3; }
+    h1.page-title { font-size: 22px; font-weight: 800; color: #1a1a1a; margin-bottom: 2px; }
+    .card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .banner { border-radius: 12px; padding: 14px; color: #fff; margin-bottom: 8px; text-align: center; }
     .banner.safe { background: #2E7D32; }
     .banner.caution { background: #F9A825; }
-    .banner h2 { font-size: 24px; font-weight: 800; }
-    .banner p { font-size: 12px; opacity: .95; margin-top: 4px; }
-    .label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .4px; font-weight: 700; }
-    .value { font-size: 15px; font-weight: 600; margin-top: 4px; }
+    .banner h2 { font-size: 22px; font-weight: 800; }
+    .banner p { font-size: 11px; opacity: .95; margin-top: 3px; }
+    .label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: .4px; font-weight: 700; }
+    .value { font-size: 14px; font-weight: 600; margin-top: 2px; }
     .row { display: flex; justify-content: space-between; align-items: center; }
-    .badge { color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .badge { color: #fff; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .badge.safe { background: #2E7D32; }
     .badge.caution { background: #F9A825; }
-    .section-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a; }
-    .weather-line { font-size: 13px; color: #444; margin-bottom: 3px; }
-    .warn-box { background: #FFF8E1; border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid #FFE082; }
-    .warn-box.red { background: #FFEBEE; border-color: #FFCDD2; }
-    .warn-title { font-weight: 800; font-size: 14px; color: #1a1a1a; }
-    .warn-body { font-size: 12px; color: #444; margin-top: 4px; line-height: 1.4; }
+    .section-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #1a1a1a; }
+    .weather-line { font-size: 12px; color: #444; margin-bottom: 2px; line-height: 1.35; }
+    .warn-box { background: #FFF8E1; border-radius: 10px; padding: 10px; margin-bottom: 8px; border: 1px solid #FFE082; }
+    .warn-title { font-weight: 800; font-size: 13px; color: #1a1a1a; }
+    .warn-body { font-size: 11px; color: #444; margin-top: 3px; line-height: 1.35; }
     .streak-bar {
       background: #fff;
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
       border: 1px solid #E3F2FD;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
-    .streak-day { text-align: center; min-width: 26px; }
-    .streak-paw { font-size: 14px; color: #D4AF37; }
-    .streak-dot { color: #ccc; font-size: 14px; }
-    .streak-day-label { font-size: 9px; color: #777; font-weight: 600; }
-    .streak-count { margin-left: auto; font-size: 12px; font-weight: 800; color: #1565C0; white-space: nowrap; }
-    .dog-card { border-left: 4px solid #2E7D32; }
+    .streak-day { text-align: center; min-width: 24px; }
+    .streak-paw { font-size: 13px; color: #D4AF37; font-weight: 700; }
+    .streak-dot { color: #ccc; font-size: 13px; }
+    .streak-day-label { font-size: 8px; color: #777; font-weight: 600; margin-top: 1px; }
+    .streak-count { margin-left: auto; font-size: 11px; font-weight: 800; color: #1565C0; white-space: nowrap; }
+    .dog-card { border-left: 4px solid #2E7D32; padding: 10px 12px; }
     .dog-card.caution { border-left-color: #F9A825; }
-    .dog-name { font-size: 16px; font-weight: 700; }
-    .dog-meta { color: #666; font-size: 12px; margin-top: 2px; }
-    .dog-reason { color: #666; font-size: 12px; margin-top: 6px; }
-    .hour-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .dog-name { font-size: 15px; font-weight: 700; }
+    .dog-meta { color: #666; font-size: 11px; margin-top: 1px; }
+    .dog-reason { color: #666; font-size: 11px; margin-top: 4px; line-height: 1.3; }
+    .hour-grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .hour-block {
-      width: 52px; height: 34px; border-radius: 6px;
+      width: 48px; height: 30px; border-radius: 6px;
       display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 9px; font-weight: 700;
+      color: #fff; font-size: 8px; font-weight: 700;
     }
     .hour-block.safe { background: #2E7D32; }
     .hour-block.caution { background: #F9A825; }
     .hour-block.unsafe { background: #C62828; }
-    .window-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #EEE; }
-    .window-time { font-weight: 700; font-size: 14px; min-width: 110px; }
-    .window-badge { font-size: 10px; font-weight: 700; color: #fff; padding: 3px 8px; border-radius: 999px; }
-    .log-entry { border: 1px solid #eee; border-radius: 12px; padding: 12px; margin-bottom: 8px; background: #fff; }
-    .log-title { font-weight: 700; font-size: 15px; }
-    .log-time { font-size: 11px; color: #777; }
-    .log-notes { font-size: 13px; color: #444; margin-top: 6px; line-height: 1.35; }
+    .window-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #EEE; }
+    .window-time { font-weight: 700; font-size: 13px; min-width: 100px; }
+    .window-badge { font-size: 9px; font-weight: 700; color: #fff; padding: 3px 7px; border-radius: 999px; }
+    .log-entry { border: 1px solid #eee; border-radius: 12px; padding: 10px; margin-bottom: 6px; background: #fff; }
+    .log-title { font-weight: 700; font-size: 14px; }
+    .log-time { font-size: 10px; color: #777; }
+    .log-notes { font-size: 12px; color: #444; margin-top: 4px; line-height: 1.35; }
+    .log-hint { font-size: 12px; color: #1565C0; font-weight: 600; margin-top: 4px; }
     .primary-btn {
       background: #1565C0; color: #fff; text-align: center; font-weight: 700;
-      padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 15px;
+      padding: 11px; border-radius: 10px; margin-bottom: 10px; font-size: 14px;
+    }
+    .secondary-btn {
+      background: #E3F2FD; color: #1565C0; text-align: center; font-weight: 700;
+      padding: 8px; border-radius: 8px; font-size: 12px; margin-top: 6px;
     }
     .dropdown-header {
       display: flex; justify-content: space-between; align-items: center;
       background: #E3F2FD; border: 1px solid #BBDEFB; border-radius: 12px;
-      padding: 14px; margin-bottom: 10px;
+      padding: 12px; margin-bottom: 8px;
     }
-    .dropdown-title { font-size: 16px; font-weight: 800; color: #0D47A1; }
-    .section { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0F0F0; font-size: 14px; }
-    .switch { width: 48px; height: 28px; background: #1565C0; border-radius: 14px; position: relative; flex-shrink: 0; }
-    .switch::after { content: ''; width: 24px; height: 24px; background: #fff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
+    .dropdown-title { font-size: 15px; font-weight: 800; color: #0D47A1; }
+    .section { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #F0F0F0; font-size: 13px; }
+    .switch-row:last-child { border-bottom: none; }
+    .switch { width: 46px; height: 26px; background: #1565C0; border-radius: 13px; position: relative; flex-shrink: 0; }
+    .switch::after { content: ''; width: 22px; height: 22px; background: #fff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
     .switch.off { background: #CCC; }
     .switch.off::after { right: auto; left: 2px; }
+    .display-row { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 0; }
     .avatar {
-      width: 44px; height: 44px; border-radius: 22px; background: #E3F2FD;
-      display: flex; align-items: center; justify-content: center; font-size: 22px; margin-right: 10px;
+      width: 42px; height: 42px; border-radius: 21px; background: #E3F2FD;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; margin-right: 10px;
+      border: 2px solid #BBDEFB;
     }
     .dog-list-row { display: flex; align-items: center; }
     .widget-preview {
-      background: #E8F5E9; border-radius: 16px; padding: 12px; margin-top: 8px;
-      border: 2px solid #2E7D32; display: flex; gap: 10px; align-items: flex-start;
+      background: #fff; border-radius: 14px; padding: 10px; margin-top: 6px;
+      border: 2px solid #2E7D32; display: flex; gap: 8px; align-items: flex-start;
     }
-    .widget-photo { width: 30px; height: 30px; border-radius: 15px; background: #BBDEFB; font-size: 16px; display:flex;align-items:center;justify-content:center; }
-    .widget-text h3 { font-size: 13px; font-weight: 800; color: #2E7D32; }
-    .widget-text p { font-size: 11px; color: #333; margin-top: 2px; }
+    .widget-photo { width: 30px; height: 30px; border-radius: 15px; background: #BBDEFB; font-size: 14px; display:flex;align-items:center;justify-content:center; flex-shrink:0; overflow:hidden; }
+    .widget-text h3 { font-size: 12px; font-weight: 800; color: #2E7D32; }
+    .widget-text p { font-size: 10px; color: #333; margin-top: 1px; }
+    .peak-heat { background: #FFEBEE; border-radius: 10px; padding: 10px; margin-bottom: 8px; border: 1px solid #FFCDD2; }
+    .peak-heat-title { font-size: 11px; font-weight: 700; color: #C62828; text-transform: uppercase; }
+    .peak-heat-time { font-size: 18px; font-weight: 800; color: #1a1a1a; margin-top: 2px; }
+    .hand-test { background: #FFF8E1; border-radius: 10px; padding: 10px; margin-top: 4px; border: 1px solid #FFE082; }
+    .hand-test-title { font-weight: 800; font-size: 12px; color: #F57F17; }
+    .hand-test-body { font-size: 10px; color: #555; margin-top: 4px; line-height: 1.35; }
+    .forecast-row { display: flex; gap: 6px; margin-top: 6px; }
+    .forecast-day { flex: 1; background: #F5F5F5; border-radius: 8px; padding: 6px 4px; text-align: center; }
+    .forecast-day-label { font-size: 9px; color: #666; font-weight: 700; }
+    .forecast-temp { font-size: 11px; font-weight: 800; color: #1a1a1a; margin-top: 2px; }
+    .section-hint { font-size: 11px; color: #666; margin-bottom: 6px; line-height: 1.35; }
+    .calendar { background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 10px; border: 1px solid #E3F2FD; }
+    .cal-header { display: flex; align-items: center; margin-bottom: 8px; }
+    .cal-nav { width: 28px; text-align: center; font-size: 22px; color: #1565C0; font-weight: 600; }
+    .cal-center { flex: 1; text-align: center; }
+    .cal-month { font-size: 15px; font-weight: 800; }
+    .cal-streak { font-size: 11px; font-weight: 700; color: #1565C0; margin-top: 1px; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 2px; }
+    .cal-weekday { text-align: center; font-size: 10px; font-weight: 700; color: #888; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+    .cal-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #333; border-radius: 6px; padding: 2px; }
+    .cal-cell.logged { background: #E3F2FD; }
+    .cal-cell.today { border: 2px solid #1565C0; }
+    .cal-markers { display: flex; gap: 2px; min-height: 8px; margin-top: 1px; }
+    .cal-dot { width: 4px; height: 4px; border-radius: 2px; background: #1565C0; }
+    .cal-paw { font-size: 8px; color: #D4AF37; }
+    .cal-legend { display: flex; gap: 10px; margin-top: 8px; padding-top: 6px; border-top: 1px solid #eee; font-size: 9px; color: #666; }
+    .cal-legend-item { display: flex; align-items: center; gap: 3px; }
+    .updated-at { font-size: 10px; color: #888; }
     .screen-wrap { display: inline-block; margin: 0; }
     #screens { display: flex; flex-wrap: wrap; gap: 0; }
+    .indoor-card { background: #E3F2FD; border: 1px solid #BBDEFB; border-radius: 12px; padding: 10px; margin-top: 4px; }
+    .indoor-title { font-size: 14px; font-weight: 800; color: #0D47A1; }
+    .indoor-item { font-size: 11px; color: #333; margin-top: 4px; padding-left: 8px; }
+    .action-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .action-btn { flex: 1; background: #1565C0; color: #fff; text-align: center; font-weight: 700; padding: 10px 6px; border-radius: 10px; font-size: 12px; }
+    .action-btn.secondary { background: #E3F2FD; color: #1565C0; }
   </style>
 </head>
 <body>
   <div id="screens">
-    <!-- HOME -->
+
+    <!-- 1. HOME — full safety dashboard -->
     <div class="screen-wrap" id="screen-home">
       <div class="phone">
         <div class="status">9:41</div>
         <div class="content">
           <div class="title">DogSafe</div>
           <p class="sub">Is it safe to walk your dog right now?</p>
+
           <div class="streak-bar">
             <div class="streak-day"><div class="streak-paw">🐾</div><div class="streak-day-label">Mon</div></div>
             <div class="streak-day"><div class="streak-paw">🐾</div><div class="streak-day-label">Tue</div></div>
             <div class="streak-day"><div class="streak-paw">🐾</div><div class="streak-day-label">Wed</div></div>
-            <div class="streak-day"><div class="streak-dot">·</div><div class="streak-day-label">Thu</div></div>
+            <div class="streak-day"><div class="streak-paw">🐾</div><div class="streak-day-label">Thu</div></div>
             <div class="streak-day"><div class="streak-dot">·</div><div class="streak-day-label">Fri</div></div>
             <div class="streak-day"><div class="streak-dot">·</div><div class="streak-day-label">Sat</div></div>
             <div class="streak-day"><div class="streak-dot">·</div><div class="streak-day-label">Sun</div></div>
             <div class="streak-count">12 days streak</div>
           </div>
-          <div class="card" style="padding:10px 14px;">
+
+          <div class="card" style="padding:9px 12px;">
             <div class="label">Location</div>
             <div class="value">Manchester, United Kingdom</div>
+            <div style="font-size:10px;color:#888;margin-top:2px;">Europe/London</div>
           </div>
+
           <div class="banner safe">
             <h2>Safe to Walk</h2>
             <p>All dogs · household summary</p>
           </div>
+
           <div class="section-title">Your dogs</div>
           <div class="card dog-card">
             <div class="row"><span class="dog-name">Max</span><span class="badge safe">Safe</span></div>
-            <div class="dog-meta">Labrador · Large</div>
+            <div class="dog-meta">Labrador · Large · Adult</div>
           </div>
           <div class="card dog-card caution">
             <div class="row"><span class="dog-name">Poppy</span><span class="badge caution">Caution</span></div>
-            <div class="dog-meta">French Bulldog · Small</div>
-            <div class="dog-reason">• Sun may heat pavement despite mild air</div>
+            <div class="dog-meta">French Bulldog · Small · Senior</div>
+            <div class="dog-reason">Sun may heat pavement despite mild air</div>
           </div>
+
           <div class="card">
-            <div class="section-title" style="margin-bottom:6px;">Current conditions</div>
+            <div class="row" style="margin-bottom:4px;">
+              <div class="section-title" style="margin:0;">Current conditions</div>
+              <span class="updated-at">Updated 9:38 AM</span>
+            </div>
             <div class="weather-line">Air: 64°F · Feels like: 61°F</div>
-            <div class="weather-line">Wind: 18 km/h · UV 4.2</div>
+            <div class="weather-line">Humidity: 58% · Wind: 18 km/h · UV 4.2</div>
+            <div class="weather-line">Est. sunny asphalt: 72°F · shade/grass: 61°F / 58°F</div>
+          </div>
+
+          <div class="hand-test">
+            <div class="hand-test-title">7-second hand test</div>
+            <div class="hand-test-body">Press the back of your hand on the pavement for 7 seconds. If it's too hot for you, it's too hot for paw pads.</div>
           </div>
         </div>
         <div class="tabs">
           <div class="tab active"><span class="tab-icon">🏠</span>Home</div>
-          <div class="tab"><span class="tab-icon">🕐</span>Times</div>
+          <div class="tab"><span class="tab-icon">🕐</span>Walk Times</div>
           <div class="tab"><span class="tab-icon">📖</span>Log</div>
           <div class="tab"><span class="tab-icon">🐕</span>Dogs</div>
-          <div class="tab"><span class="tab-icon">⚙️</span>Set</div>
+          <div class="tab"><span class="tab-icon">⚙️</span>Settings</div>
         </div>
       </div>
     </div>
 
-    <!-- WALK TIMES -->
+    <!-- 2. WALK TIMES — planning & alerts -->
     <div class="screen-wrap" id="screen-walktimes">
       <div class="phone">
         <div class="status">9:41</div>
-        <div class="content">
-          <h1>Best Walk Windows</h1>
-          <p class="sub" style="text-align:left;">Recommended times for the next 12–24 hours</p>
+        <div class="nav-bar"><h1>Walk Times</h1></div>
+        <div class="content content-tight">
+          <h1 class="page-title">Best Walk Windows</h1>
+          <p class="sub" style="text-align:left;margin-bottom:8px;">Recommended times for the next 12–24 hours</p>
+
           <div class="warn-box">
             <div class="warn-title">Strong winds (42 km/h)</div>
             <div class="warn-body">Small and nervous dogs may struggle in gusts — keep walks short.</div>
           </div>
+
+          <div class="peak-heat">
+            <div class="peak-heat-title">Expected peak heat</div>
+            <div class="peak-heat-time">1:00 PM</div>
+          </div>
+
           <div class="card">
             <div class="section-title">Next 24 hours</div>
-            <p style="font-size:11px;color:#666;margin-bottom:6px;">Green = safe · Amber = caution · Red = not safe</p>
+            <p style="font-size:10px;color:#666;margin-bottom:4px;">Green = safe · Amber = caution · Red = not safe</p>
             <div class="hour-grid">
-              <div class="hour-block safe">07:00</div>
-              <div class="hour-block safe">08:00</div>
-              <div class="hour-block safe">09:00</div>
-              <div class="hour-block caution">10:00</div>
-              <div class="hour-block caution">11:00</div>
-              <div class="hour-block unsafe">12:00</div>
-              <div class="hour-block unsafe">13:00</div>
-              <div class="hour-block caution">14:00</div>
-              <div class="hour-block safe">18:00</div>
-              <div class="hour-block safe">19:00</div>
+              <div class="hour-block safe">6 AM</div>
+              <div class="hour-block safe">7 AM</div>
+              <div class="hour-block safe">8 AM</div>
+              <div class="hour-block safe">9 AM</div>
+              <div class="hour-block caution">10 AM</div>
+              <div class="hour-block caution">11 AM</div>
+              <div class="hour-block unsafe">12 PM</div>
+              <div class="hour-block unsafe">1 PM</div>
+              <div class="hour-block caution">2 PM</div>
+              <div class="hour-block caution">3 PM</div>
+              <div class="hour-block safe">6 PM</div>
+              <div class="hour-block safe">7 PM</div>
             </div>
           </div>
+
           <div class="card">
+            <div class="section-title">Recommended windows</div>
             <div class="window-row">
-              <span class="window-time">07:00 – 09:00</span>
+              <span class="window-time">7:00 – 9:00 AM</span>
               <span class="window-badge" style="background:#2E7D32;">Safe</span>
             </div>
-            <div class="window-row">
-              <span class="window-time">18:30 – 20:30</span>
+            <div class="window-row" style="border:none;">
+              <span class="window-time">6:30 – 8:30 PM</span>
               <span class="window-badge" style="background:#2E7D32;">Safe</span>
             </div>
-            <p style="font-size:12px;color:#555;margin-top:8px;">Morning cool spell — best conditions for your dogs</p>
+            <p style="font-size:11px;color:#555;margin-top:6px;">Morning cool spell — best conditions for Max and Poppy</p>
           </div>
         </div>
         <div class="tabs">
           <div class="tab"><span class="tab-icon">🏠</span>Home</div>
-          <div class="tab active"><span class="tab-icon">🕐</span>Times</div>
+          <div class="tab active"><span class="tab-icon">🕐</span>Walk Times</div>
           <div class="tab"><span class="tab-icon">📖</span>Log</div>
           <div class="tab"><span class="tab-icon">🐕</span>Dogs</div>
-          <div class="tab"><span class="tab-icon">⚙️</span>Set</div>
+          <div class="tab"><span class="tab-icon">⚙️</span>Settings</div>
         </div>
       </div>
     </div>
 
-    <!-- WALK LOG -->
+    <!-- 3. WALK & ACTIVITY LOG -->
     <div class="screen-wrap" id="screen-log">
       <div class="phone">
         <div class="status">9:41</div>
-        <div class="content">
-          <h1>Walk log</h1>
-          <p class="sub" style="text-align:left;">Track walks and add notes for your dogs.</p>
+        <div class="nav-bar"><h1>Walk &amp; Activity log</h1></div>
+        <div class="content content-tight">
+          <p class="sub" style="text-align:left;margin-bottom:8px;">Track walks, activities, and notes for your dogs.</p>
+
+          <div class="calendar">
+            <div class="cal-header">
+              <div class="cal-nav">‹</div>
+              <div class="cal-center">
+                <div class="cal-month">July 2026</div>
+                <div class="cal-streak">12 day streak</div>
+              </div>
+              <div class="cal-nav">›</div>
+            </div>
+            <div class="cal-weekdays">
+              <div class="cal-weekday">M</div><div class="cal-weekday">T</div><div class="cal-weekday">W</div>
+              <div class="cal-weekday">T</div><div class="cal-weekday">F</div><div class="cal-weekday">S</div><div class="cal-weekday">S</div>
+            </div>
+            <div class="cal-grid">
+              <div class="cal-cell"></div><div class="cal-cell"></div>
+              <div class="cal-cell logged"><span>1</span><div class="cal-markers"><div class="cal-dot"></div><span class="cal-paw">🐾</span></div></div>
+              <div class="cal-cell logged"><span>2</span><div class="cal-markers"><div class="cal-dot"></div><span class="cal-paw">🐾</span></div></div>
+              <div class="cal-cell logged"><span>3</span><div class="cal-markers"><div class="cal-dot"></div><span class="cal-paw">🐾</span></div></div>
+              <div class="cal-cell logged"><span>4</span><div class="cal-markers"><div class="cal-dot"></div><span class="cal-paw">🐾</span></div></div>
+              <div class="cal-cell logged today"><span>5</span><div class="cal-markers"><div class="cal-dot"></div><span class="cal-paw">🐾</span></div></div>
+              <div class="cal-cell"><span>6</span></div><div class="cal-cell"><span>7</span></div>
+              <div class="cal-cell logged"><span>8</span><div class="cal-markers"><div class="cal-dot"></div></div></div>
+              <div class="cal-cell"><span>9</span></div><div class="cal-cell logged"><span>10</span><div class="cal-markers"><div class="cal-dot"></div><span class="cal-paw">🐾</span></div></div>
+              <div class="cal-cell"><span>11</span></div><div class="cal-cell logged"><span>12</span><div class="cal-markers"><div class="cal-dot"></div></div></div>
+              <div class="cal-cell"><span>13</span></div><div class="cal-cell"><span>14</span></div>
+            </div>
+            <div class="cal-legend">
+              <div class="cal-legend-item"><div class="cal-dot"></div> Logged walk/activity</div>
+              <div class="cal-legend-item"><span class="cal-paw">🐾</span> Opened app</div>
+            </div>
+          </div>
+
           <div class="primary-btn">Log a walk</div>
+          <div class="section-title">Recent entries</div>
+
           <div class="log-entry">
             <div class="row">
               <span class="log-title">🐾 Walk logged</span>
@@ -251,33 +371,27 @@
             </div>
             <div class="log-notes">Indoor activity — too hot for pavement at peak heat.</div>
           </div>
-          <div class="log-entry">
-            <div class="row">
-              <span class="log-title">🐾 Walk logged</span>
-              <span class="log-time">Mon, 6:45 PM</span>
-            </div>
-            <div class="log-notes">Evening walk with Max. Shaded route along the canal.</div>
-          </div>
         </div>
         <div class="tabs">
           <div class="tab"><span class="tab-icon">🏠</span>Home</div>
-          <div class="tab"><span class="tab-icon">🕐</span>Times</div>
+          <div class="tab"><span class="tab-icon">🕐</span>Walk Times</div>
           <div class="tab active"><span class="tab-icon">📖</span>Log</div>
           <div class="tab"><span class="tab-icon">🐕</span>Dogs</div>
-          <div class="tab"><span class="tab-icon">⚙️</span>Set</div>
+          <div class="tab"><span class="tab-icon">⚙️</span>Settings</div>
         </div>
       </div>
     </div>
 
-    <!-- DOGS -->
+    <!-- 4. DOGS + WIDGET -->
     <div class="screen-wrap" id="screen-dogs">
       <div class="phone">
         <div class="status">9:41</div>
         <div class="content">
-          <div class="row" style="margin-bottom:12px;">
-            <h1>Your Dogs</h1>
-            <span style="background:#1565C0;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px;">+ Add</span>
+          <div class="row" style="margin-bottom:10px;">
+            <h1 class="page-title">Your Dogs</h1>
+            <span style="background:#1565C0;color:#fff;padding:7px 11px;border-radius:8px;font-weight:700;font-size:12px;">+ Add</span>
           </div>
+
           <div class="card">
             <div class="dog-list-row">
               <div class="avatar">🐕</div>
@@ -296,64 +410,93 @@
               </div>
             </div>
           </div>
+
           <div class="card" style="background:#E3F2FD;border:1px solid #BBDEFB;">
-            <div class="section-title" style="color:#0D47A1;">📱 Home screen widget</div>
+            <div class="section-title" style="color:#0D47A1;margin-bottom:4px;">Home screen widget</div>
+            <p style="font-size:10px;color:#555;margin-bottom:6px;">See safety status at a glance on your iPhone home screen</p>
             <div class="widget-preview">
               <div class="widget-photo">🐕</div>
               <div class="widget-text">
                 <h3>Safe to Walk</h3>
-                <p>07:00 – 09:00 · 64°F</p>
+                <p>7:00 – 9:00 AM · 64°F</p>
                 <p style="color:#666;">Max · Manchester</p>
               </div>
             </div>
           </div>
+
+          <p style="font-size:10px;color:#888;margin-top:8px;text-align:center;">Swipe left on a dog to edit or remove</p>
         </div>
         <div class="tabs">
           <div class="tab"><span class="tab-icon">🏠</span>Home</div>
-          <div class="tab"><span class="tab-icon">🕐</span>Times</div>
+          <div class="tab"><span class="tab-icon">🕐</span>Walk Times</div>
           <div class="tab"><span class="tab-icon">📖</span>Log</div>
           <div class="tab active"><span class="tab-icon">🐕</span>Dogs</div>
-          <div class="tab"><span class="tab-icon">⚙️</span>Set</div>
+          <div class="tab"><span class="tab-icon">⚙️</span>Settings</div>
         </div>
       </div>
     </div>
 
-    <!-- SETTINGS -->
+    <!-- 5. SETTINGS -->
     <div class="screen-wrap" id="screen-settings">
       <div class="phone">
         <div class="status">9:41</div>
-        <div class="content">
-          <h1>Settings</h1>
-          <p class="sub" style="text-align:left;">&nbsp;</p>
+        <div class="nav-bar"><h1>Settings</h1></div>
+        <div class="content content-tight">
           <div class="section">
             <div class="section-title">Display</div>
-            <div class="switch-row"><span>24-hour clock</span><div class="switch off"></div><span>12-hour</span></div>
+            <div class="display-row">
+              <span>24-hour clock</span>
+              <div class="switch off"></div>
+              <span>12-hour clock</span>
+            </div>
           </div>
+
           <div class="section">
             <div class="section-title">Units</div>
-            <div class="switch-row"><span>°C</span><div class="switch off"></div><span>°F</span></div>
+            <div class="display-row">
+              <span>Celsius (°C)</span>
+              <div class="switch off"></div>
+              <span>Fahrenheit (°F)</span>
+            </div>
           </div>
+
           <div class="section">
             <div class="section-title">Walking surfaces</div>
+            <p class="section-hint">Turn on every surface you walk on. Safety uses the strictest result across enabled surfaces.</p>
             <div class="switch-row"><span>Asphalt</span><div class="switch"></div></div>
             <div class="switch-row"><span>Concrete</span><div class="switch"></div></div>
             <div class="switch-row"><span>Grass</span><div class="switch"></div></div>
           </div>
-          <div class="dropdown-header">
-            <span class="dropdown-title">🏠 Indoor activities</span>
-            <span style="color:#1565C0;font-size:20px;">▾</span>
+
+          <div class="section">
+            <div class="section-title">Notifications</div>
+            <div class="switch-row"><span>Enable notifications</span><div class="switch"></div></div>
+            <div class="switch-row"><span>Morning walk summary</span><div class="switch"></div></div>
+            <div class="switch-row"><span>Afternoon walk summary</span><div class="switch"></div></div>
           </div>
-          <p style="font-size:12px;color:#555;">4 ideas — enrichment when it's too hot or cold outside</p>
+
+          <div class="dropdown-header">
+            <span class="dropdown-title">Indoor activities</span>
+            <span style="color:#1565C0;font-size:18px;">▾</span>
+          </div>
+          <div class="indoor-card">
+            <div class="indoor-title">Enrichment ideas</div>
+            <div class="indoor-item">• Snuffle mat or scatter feeding</div>
+            <div class="indoor-item">• Puzzle toy or frozen Kong</div>
+            <div class="indoor-item">• Hide-and-seek with treats</div>
+            <div class="indoor-item">• Short training session indoors</div>
+          </div>
         </div>
         <div class="tabs">
           <div class="tab"><span class="tab-icon">🏠</span>Home</div>
-          <div class="tab"><span class="tab-icon">🕐</span>Times</div>
+          <div class="tab"><span class="tab-icon">🕐</span>Walk Times</div>
           <div class="tab"><span class="tab-icon">📖</span>Log</div>
           <div class="tab"><span class="tab-icon">🐕</span>Dogs</div>
-          <div class="tab active"><span class="tab-icon">⚙️</span>Set</div>
+          <div class="tab active"><span class="tab-icon">⚙️</span>Settings</div>
         </div>
       </div>
     </div>
+
   </div>
 </body>
 </html>

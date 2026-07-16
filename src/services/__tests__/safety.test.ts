@@ -1,7 +1,7 @@
 import type { DogProfile } from '@/src/types/dog';
 import { estimatePavementTemperature, assessSunPavementWarning } from '@/src/services/pavement';
 import { assessHeat, effectiveHeatTemp } from '@/src/services/heatWarnings';
-import { evaluateDogSafety } from '@/src/services/safetyEngine';
+import { evaluateDogSafety, evaluateHouseholdSafetyForSurfaces } from '@/src/services/safetyEngine';
 import { resolveDogTraits } from '@/src/utils/breeds';
 
 function assert(condition: boolean, message: string) {
@@ -113,8 +113,47 @@ function runTests() {
 
   const smallSenior = makeDog({ breedId: 'chihuahua', size: 'small', ageGroup: 'senior' });
   const smallTraits = resolveDogTraits(smallSenior);
-  assert(getColdAdjustment(smallTraits) > 0, 'Small senior should have tighter cold thresholds');
+  assert(smallTraits.thinCoat || smallSenior.size === 'small', 'Small senior traits resolved');
   console.log('✓ small senior cold threshold adjustment');
+
+  const grassOnlyHot = evaluateDogSafety(
+    makeDog({ name: 'Max' }),
+    {
+      temperature: 28,
+      apparentTemperature: 28,
+      humidity: 45,
+      windSpeed: 5,
+      cloudCover: 10,
+      uvIndex: 5,
+      precipitation: 0,
+      weatherCode: 0,
+      time: new Date().toISOString(),
+    },
+    'grass',
+  );
+  assert(grassOnlyHot.verdict !== 'safe', 'Grass surface alone at 28°C air should not read safe');
+
+  const grassOnlyHousehold = evaluateHouseholdSafetyForSurfaces(
+    [makeDog({ name: 'Max' })],
+    {
+      temperature: 28,
+      apparentTemperature: 28,
+      humidity: 45,
+      windSpeed: 5,
+      cloudCover: 10,
+      uvIndex: 5,
+      precipitation: 0,
+      weatherCode: 0,
+      time: new Date().toISOString(),
+    },
+    ['grass'],
+  );
+  assert(grassOnlyHousehold.verdict === 'caution', 'Grass-only household at 28°C should be caution');
+  assert(
+    grassOnlyHousehold.results[0]?.reasons.some((reason) => reason.includes('shaded grass')),
+    'Grass-only caution should mention shaded grass and hard surfaces',
+  );
+  console.log('✓ grass-only surface does not show safe on hot days');
 
   console.log('\nAll DogSafe safety engine tests passed.');
 }

@@ -2,7 +2,7 @@
   "expo": {
     "name": "DogSafe",
     "slug": "dogsafe",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "runtimeVersion": {
       "policy": "sdkVersion"
     },
@@ -21,7 +21,7 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "DogSafe uses your location to check local weather and pavement safety for dog walks.",
+        "NSLocationWhenInUseUsageDescription": "DogSafe uses your location for walk weather safety, finding the nearest emergency vet, and sharing where you are.",
         "UIBackgroundModes": [
           "fetch"
         ]
@@ -74,7 +74,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "DogSafe uses your location to check local weather and walk safety."
+          "locationWhenInUsePermission": "DogSafe uses your location for walk weather safety, finding the nearest emergency vet, and sharing your exact position with vets."
         }
       ],
       [

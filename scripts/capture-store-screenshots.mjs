@@ -20,7 +20,7 @@ const SCREENS = [
 ];
 
 const SIZES = [
-  { label: 'ios-6.7', width: 1290, height: 2796 },
+  { label: 'ios-6.7', width: 1284, height: 2778 },
   { label: 'ios-6.5', width: 1242, height: 2688 },
   { label: 'ios-ipad-13', width: 2064, height: 2752 },
   { label: 'android', width: 1080, height: 1920 },
@@ -46,8 +46,8 @@ async function main() {
       const outPath = path.join(OUT, size.label, `${screen.name}.png`);
       await sharp(buffer)
         .resize(size.width, size.height, {
-          fit: 'contain',
-          background: { r: 247, g: 249, b: 252, alpha: 1 },
+          fit: 'cover',
+          position: 'centre',
         })
         .png()
         .toFile(outPath);

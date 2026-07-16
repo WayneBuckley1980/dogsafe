@@ -1,0 +1,33 @@
+# DogSafe 1.0.4 — App Store ASO copy
+
+## What's New (under 500 characters)
+
+```
+Life-saving dog first aid aligned with RVC & RSPCA guidance — heatstroke, adder bites, poisoning, choking, and more. Search emergencies instantly, call the nearest emergency vet in one tap, and share your GPS location on remote walks. Plus clearer walk safety when only grass is enabled, and a calendar-linked activity log.
+```
+
+## Keywords (100 chars max)
+
+```
+dog walk,weather,pavement,heat,paw,breed,safety,first aid,emergency,vet,poisoning,choking,heatstroke,widget
+```
+
+## Promotional text (170 chars — can update anytime)
+
+```
+RVC-aligned first aid, emergency search & one-tap vet dialer. Share your GPS location on walks. Breed-aware safety, pavement heat, walk windows. Pay once — no subscription.
+```
+
+## Description opening (paste at top of full description on next version)
+
+```
+DogSafe helps you decide when it is safe to walk — and what to do in an emergency.
+
+NEW: EMERGENCY FIRST AID
+• RVC & RSPCA-aligned guidance for heatstroke, adder bites, stings, poisoning, choking, and seasonal risks
+• Instant emergency search — type symptoms like "chocolate" or "bee sting"
+• One-tap call to the nearest emergency vet
+• Copy, share, or open your GPS location in Maps for remote walks
+
+(Keep existing description sections below this block.)
+```

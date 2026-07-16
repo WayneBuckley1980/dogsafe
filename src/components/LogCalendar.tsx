@@ -9,6 +9,8 @@ interface LogCalendarProps {
   logDateKeys: Set<string>;
   streak: StreakState;
   timezone?: string;
+  selectedDateKey?: string | null;
+  onSelectDate?: (dateKey: string | null) => void;
 }
 
 const WEEKDAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -31,9 +33,16 @@ function getMondayOffset(date: Date): number {
   return day === 0 ? 6 : day - 1;
 }
 
-export function LogCalendar({ logDateKeys, streak, timezone }: LogCalendarProps) {
+export function LogCalendar({
+  logDateKeys,
+  streak,
+  timezone,
+  selectedDateKey,
+  onSelectDate,
+}: LogCalendarProps) {
   const todayKey = getLocalDateKey(new Date(), timezone);
   const [visibleMonth, setVisibleMonth] = useState(() => startOfMonth(new Date()));
+  const activeDateKey = selectedDateKey ?? todayKey;
 
   const cells = useMemo(() => {
     const year = visibleMonth.getFullYear();
@@ -101,24 +110,31 @@ export function LogCalendar({ logDateKeys, streak, timezone }: LogCalendarProps)
           const hasLog = logDateKeys.has(cell.dateKey);
           const openedApp = streak.openDates.includes(cell.dateKey);
           const isToday = cell.dateKey === todayKey;
+          const isSelected = cell.dateKey === activeDateKey;
 
           return (
-            <View
+            <Pressable
               key={cell.key}
               style={[
                 styles.cell,
                 hasLog && styles.cellLogged,
                 isToday && styles.cellToday,
+                isSelected && styles.cellSelected,
               ]}
+              onPress={() => onSelectDate?.(cell.dateKey ?? null)}
+              accessibilityRole="button"
+              accessibilityLabel={`${cell.day}${hasLog ? ', has logged activity' : ''}${isSelected ? ', selected' : ''}`}
             >
-              <Text style={[styles.dayNumber, isToday && styles.dayNumberToday]}>{cell.day}</Text>
+              <Text style={[styles.dayNumber, (isToday || isSelected) && styles.dayNumberToday]}>
+                {cell.day}
+              </Text>
               <View style={styles.markers}>
                 {hasLog ? <View style={styles.logDot} /> : null}
                 {openedApp ? (
                   <Ionicons name="paw" size={10} color={STREAK_GOLD} style={styles.pawIcon} />
                 ) : null}
               </View>
-            </View>
+            </Pressable>
           );
         })}
       </View>
@@ -207,6 +223,10 @@ const styles = StyleSheet.create({
   cellToday: {
     borderWidth: 2,
     borderColor: APP_BLUE,
+    borderRadius: 8,
+  },
+  cellSelected: {
+    backgroundColor: '#BBDEFB',
     borderRadius: 8,
   },
   dayNumber: {

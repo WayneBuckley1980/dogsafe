@@ -1,0 +1,212 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import type { EmergencyTopic } from '@/src/services/emergencyAdvice';
+import { EMERGENCY_DISCLAIMER } from '@/src/services/emergencyAdvice';
+
+interface EmergencyAdviceSectionProps {
+  topics: EmergencyTopic[];
+  selectedTopic: EmergencyTopic | null;
+  onSelectTopic: (topic: EmergencyTopic | null) => void;
+  onFindVet?: () => void;
+}
+
+export function EmergencyAdviceSection({
+  topics,
+  selectedTopic,
+  onSelectTopic,
+  onFindVet,
+}: EmergencyAdviceSectionProps) {
+  if (selectedTopic) {
+    return (
+      <View style={styles.detailPanel}>
+        <View style={styles.disclaimerBanner}>
+          <Text style={styles.disclaimerText}>{EMERGENCY_DISCLAIMER}</Text>
+        </View>
+
+        <Text style={styles.detailEmoji}>{selectedTopic.emoji}</Text>
+        <Text style={styles.detailTitle}>{selectedTopic.title}</Text>
+        <Text style={styles.detailSummary}>{selectedTopic.summary}</Text>
+
+        <Text style={styles.sectionHeading}>Emergency actions</Text>
+        {selectedTopic.actions.map((action) => (
+          <View key={action.title} style={styles.actionRow}>
+            <Text style={styles.actionBullet}>•</Text>
+            <View style={styles.actionContent}>
+              <Text style={styles.actionTitle}>{action.title}</Text>
+              <Text style={styles.actionDetail}>{action.detail}</Text>
+            </View>
+          </View>
+        ))}
+
+        <View style={styles.doNotBox}>
+          <Text style={styles.doNotHeading}>❌ DO NOT DO THIS</Text>
+          {selectedTopic.doNot.map((item) => (
+            <Text key={item} style={styles.doNotItem}>
+              {item}
+            </Text>
+          ))}
+        </View>
+
+        {onFindVet ? (
+          <Pressable style={styles.vetButton} onPress={onFindVet}>
+            <Text style={styles.vetButtonText}>📞 Find nearest emergency vet</Text>
+          </Pressable>
+        ) : null}
+
+        <Pressable style={styles.backButton} onPress={() => onSelectTopic(null)}>
+          <Text style={styles.backButtonText}>Back to emergencies</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  return (
+    <View>
+      {topics.map((topic) => (
+        <Pressable key={topic.id} style={styles.topicRow} onPress={() => onSelectTopic(topic)}>
+          <Text style={styles.topicEmoji}>{topic.emoji}</Text>
+          <View style={styles.topicText}>
+            <Text style={styles.topicTitle}>{topic.title}</Text>
+            <Text style={styles.topicSummary}>{topic.summary}</Text>
+          </View>
+          <Text style={styles.topicChevron}>›</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  detailPanel: {
+    marginTop: 8,
+  },
+  disclaimerBanner: {
+    backgroundColor: '#B71C1C',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 12,
+  },
+  disclaimerText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
+  },
+  detailEmoji: {
+    fontSize: 32,
+    marginBottom: 4,
+  },
+  detailTitle: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: '#fff',
+    marginBottom: 4,
+  },
+  detailSummary: {
+    fontSize: 13,
+    color: 'rgba(255,255,255,0.9)',
+    marginBottom: 12,
+  },
+  sectionHeading: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#fff',
+    marginBottom: 8,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 10,
+  },
+  actionBullet: {
+    color: '#fff',
+    fontWeight: '800',
+    fontSize: 16,
+    lineHeight: 20,
+  },
+  actionContent: {
+    flex: 1,
+  },
+  actionTitle: {
+    color: '#fff',
+    fontWeight: '800',
+    fontSize: 14,
+    marginBottom: 2,
+  },
+  actionDetail: {
+    color: 'rgba(255,255,255,0.92)',
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  doNotBox: {
+    backgroundColor: '#FFEBEE',
+    borderRadius: 10,
+    padding: 12,
+    marginTop: 4,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#FFCDD2',
+  },
+  doNotHeading: {
+    color: '#B71C1C',
+    fontWeight: '800',
+    fontSize: 13,
+    marginBottom: 6,
+  },
+  doNotItem: {
+    color: '#5D4037',
+    fontSize: 12,
+    lineHeight: 17,
+    marginBottom: 4,
+  },
+  vetButton: {
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  vetButtonText: {
+    color: '#C62828',
+    fontWeight: '800',
+    fontSize: 15,
+  },
+  backButton: {
+    alignItems: 'center',
+    paddingVertical: 8,
+  },
+  backButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 14,
+    textDecorationLine: 'underline',
+  },
+  topicRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.2)',
+  },
+  topicEmoji: {
+    fontSize: 22,
+  },
+  topicText: {
+    flex: 1,
+  },
+  topicTitle: {
+    color: '#fff',
+    fontWeight: '800',
+    fontSize: 15,
+  },
+  topicSummary: {
+    color: 'rgba(255,255,255,0.85)',
+    fontSize: 12,
+    marginTop: 2,
+  },
+  topicChevron: {
+    color: '#fff',
+    fontSize: 22,
+    fontWeight: '600',
+  },
+});

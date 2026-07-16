@@ -35,8 +35,11 @@ export default function WalkLogScreen() {
   const insets = useSafeAreaInsets();
   const [notesModal, setNotesModal] = useState<WalkLogEntry | null>(null);
   const [notesDraft, setNotesDraft] = useState('');
+  const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
 
   const timezone = location?.timezone;
+  const todayKey = getLocalDateKey(new Date(), timezone);
+  const activeDateKey = selectedDateKey ?? todayKey;
 
   useEffect(() => {
     void refreshWalkLogs();
@@ -49,6 +52,24 @@ export default function WalkLogScreen() {
     }
     return keys;
   }, [walkLogs, timezone]);
+
+  const entriesForSelectedDay = useMemo(() => {
+    return walkLogs.filter(
+      (entry) => getLocalDateKey(new Date(entry.loggedAt), timezone) === activeDateKey,
+    );
+  }, [walkLogs, timezone, activeDateKey]);
+
+  const selectedDayLabel = useMemo(() => {
+    const [year, month, day] = activeDateKey.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    if (activeDateKey === todayKey) return 'Today';
+    return date.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      timeZone: timezone,
+    });
+  }, [activeDateKey, todayKey, timezone]);
 
   const openNotes = useCallback((entry: WalkLogEntry) => {
     setNotesModal(entry);
@@ -117,27 +138,42 @@ export default function WalkLogScreen() {
   return (
     <View style={styles.container}>
       <FlatList
-        data={walkLogs}
+        data={entriesForSelectedDay}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
           <>
             <Text style={styles.subtitle}>Track walks, activities, and notes for your dogs.</Text>
 
-            <LogCalendar logDateKeys={logDateKeys} streak={streak} timezone={timezone} />
+            <LogCalendar
+              logDateKeys={logDateKeys}
+              streak={streak}
+              timezone={timezone}
+              selectedDateKey={activeDateKey}
+              onSelectDate={setSelectedDateKey}
+            />
 
             <Pressable style={styles.primaryButton} onPress={handleLogWalk}>
               <Text style={styles.primaryButtonText}>Log a walk</Text>
             </Pressable>
 
-            {walkLogs.length > 0 ? (
-              <Text style={styles.sectionTitle}>Recent entries</Text>
-            ) : null}
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>{selectedDayLabel}</Text>
+              {selectedDateKey && selectedDateKey !== todayKey ? (
+                <Pressable onPress={() => setSelectedDateKey(null)}>
+                  <Text style={styles.clearDayFilter}>Show today</Text>
+                </Pressable>
+              ) : null}
+            </View>
           </>
         }
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Text style={styles.emptyText}>No walks or activities logged yet. Tap above after a good stroll.</Text>
+            <Text style={styles.emptyText}>
+              {entriesForSelectedDay.length === 0 && walkLogs.length > 0
+                ? `Nothing logged on ${selectedDayLabel.toLowerCase()}. Tap a highlighted day on the calendar or log a walk above.`
+                : 'No walks or activities logged yet. Tap above after a good stroll.'}
+            </Text>
           </View>
         }
         renderItem={({ item }) => renderEntry(item)}
@@ -207,6 +243,17 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#1a1a1a',
     marginBottom: 8,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  clearDayFilter: {
+    color: '#1565C0',
+    fontWeight: '600',
+    fontSize: 13,
   },
   primaryButton: {
     backgroundColor: '#1565C0',

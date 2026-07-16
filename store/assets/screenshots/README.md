@@ -6,20 +6,20 @@ Phone screenshots for App Store and Google Play upload.
 
 | Folder | Size | Platform |
 |--------|------|----------|
-| `ios-6.7/` | 1290 × 2796 | **Apple** — iPhone 6.7" display (required) |
+| `ios-6.7/` | 1284 × 2778 | **Apple** — iPhone 6.7" display (required) |
 | `ios-6.5/` | 1242 × 2688 | **Apple** — iPhone 6.5" display (required) |
 | `ios-ipad-13/` | 2064 × 2752 | **Apple** — iPad 13" display (required when `supportsTablet: true`) |
 | `android/` | 1080 × 1920 | **Google Play** phone screenshots |
 
-Each folder contains **5 screens** (v1.0.3):
+Each folder contains **5 screens** for **DogSafe 1.0.3 (build 23)**:
 
-| File | Shows |
+| File | Screen |
 |------|--------|
-| `01-home.png` | Streak bar, household verdict, dogs above conditions, °F |
-| `02-walk-times.png` | Weather alerts, 24-hour grid, walk windows |
-| `03-walk-log.png` | Walk log with notes |
-| `04-dogs.png` | Dog profiles + home screen widget preview |
-| `05-settings.png` | 12/24hr clock, °C/°F, multi-surface, indoor activities |
+| `01-home.png` | Home — streak bar, location, household verdict, per-dog safety, conditions & hand test |
+| `02-walk-times.png` | Walk Times — weather alerts, peak heat, 24-hour grid, recommended windows |
+| `03-walk-log.png` | Walk & Activity log — calendar, streak days, recent entries |
+| `04-dogs.png` | Dogs — profiles and home screen widget preview |
+| `05-settings.png` | Settings — clock, °C/°F, surfaces, notifications, indoor activities |
 
 ## Regenerate
 

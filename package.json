@@ -1,13 +1,14 @@
 {
   "name": "dogsafe",
   "main": "expo-router/entry",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "dependencies": {
     "@expo/ui": "~56.0.18",
     "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~56.0.12",
     "expo-background-fetch": "~56.0.19",
+    "expo-clipboard": "~56.0.4",
     "expo-constants": "~56.0.18",
     "expo-dev-client": "~56.0.20",
     "expo-file-system": "~56.0.8",
