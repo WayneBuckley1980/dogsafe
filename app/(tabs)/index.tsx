@@ -143,15 +143,14 @@ export default function HomeScreen() {
         }
       >
         <Text style={styles.title}>DogSafe</Text>
-        <Text style={styles.subtitle}>Is it safe to walk your dog right now?</Text>
+
+        <StreakBar streak={streak} timezone={weather?.location.timezone ?? location?.timezone} />
 
         <EmergencyHomePanel
           onExpandAdvice={() => {
             setTimeout(() => scrollRef.current?.scrollTo({ y: 0, animated: true }), 150);
           }}
         />
-
-        <StreakBar streak={streak} timezone={weather?.location.timezone ?? location?.timezone} />
 
         <ExpoCompatibilityBanner />
 

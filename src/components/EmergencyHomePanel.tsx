@@ -24,13 +24,12 @@ interface EmergencyHomePanelProps {
 
 export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) {
   const [query, setQuery] = useState('');
+  const [adviceExpanded, setAdviceExpanded] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<EmergencyTopic | null>(null);
   const [vet, setVet] = useState<EmergencyVetResult | null>(null);
   const [locationInfo, setLocationInfo] = useState<EmergencyLocationInfo | null>(null);
   const [loadingVet, setLoadingVet] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  const searchResults = query.trim() ? searchEmergencyTopics(query) : [];
 
   const loadLocationServices = useCallback(async () => {
     setLoadingVet(true);
@@ -63,6 +62,32 @@ export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) 
   useEffect(() => {
     void loadLocationServices();
   }, [loadLocationServices]);
+
+  function handleQueryChange(text: string) {
+    setQuery(text);
+    setAdviceExpanded(true);
+    onExpandAdvice?.();
+
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setSelectedTopic(null);
+      return;
+    }
+
+    const results = searchEmergencyTopics(trimmed);
+    if (results.length === 1) {
+      setSelectedTopic(results[0]);
+    } else {
+      setSelectedTopic(null);
+    }
+  }
+
+  function handleClearSearch() {
+    setQuery('');
+    setSelectedTopic(null);
+    setAdviceExpanded(true);
+    onExpandAdvice?.();
+  }
 
   async function handleCallVet() {
     if (vet?.phone) {
@@ -100,15 +125,6 @@ export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) 
     });
   }
 
-  function handleSelectSearchResult(topic: EmergencyTopic) {
-    setSelectedTopic(topic);
-    onExpandAdvice?.();
-  }
-
-  const vetLabel = vet?.name
-    ? `📞 Call ${vet.name}${vet.distanceKm ? ` (${vet.distanceKm.toFixed(1)} km)` : ''}`
-    : '🚨 Call nearest emergency vet';
-
   return (
     <View style={styles.container}>
       <View style={styles.searchRow}>
@@ -117,47 +133,34 @@ export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) 
           placeholder="Search symptoms or emergencies (e.g., chocolate, bee sting)…"
           placeholderTextColor="#888"
           value={query}
-          onChangeText={setQuery}
+          onChangeText={handleQueryChange}
           autoCorrect={false}
           autoCapitalize="none"
           returnKeyType="search"
           clearButtonMode="while-editing"
         />
         {query.length > 0 ? (
-          <Pressable style={styles.clearButton} onPress={() => setQuery('')} accessibilityLabel="Clear search">
+          <Pressable style={styles.clearButton} onPress={handleClearSearch} accessibilityLabel="Clear search">
             <Text style={styles.clearButtonText}>✕</Text>
           </Pressable>
         ) : null}
       </View>
 
-      {query.trim() ? (
-        <View style={styles.resultsBox}>
-          {searchResults.length > 0 ? (
-            searchResults.map((topic) => (
-              <Pressable key={topic.id} style={styles.resultRow} onPress={() => handleSelectSearchResult(topic)}>
-                <Text style={styles.resultEmoji}>{topic.emoji}</Text>
-                <View style={styles.resultText}>
-                  <Text style={styles.resultTitle}>{topic.title}</Text>
-                  <Text style={styles.resultSummary}>{topic.summary}</Text>
-                </View>
-              </Pressable>
-            ))
-          ) : (
-            <View style={styles.noResults}>
-              <Text style={styles.noResultsText}>No match found for that search.</Text>
-              <Pressable style={styles.noResultsButton} onPress={handleCallVet}>
-                <Text style={styles.noResultsButtonText}>Can't find it? Tap for emergency vet contact</Text>
-              </Pressable>
-            </View>
-          )}
-        </View>
-      ) : null}
+      <EmergencyAdviceCard
+        searchQuery={query}
+        expanded={adviceExpanded}
+        onExpandedChange={setAdviceExpanded}
+        onExpand={onExpandAdvice}
+        onFindVet={handleCallVet}
+        selectedTopic={selectedTopic}
+        onSelectedTopicChange={setSelectedTopic}
+      />
 
       <Pressable style={styles.callButton} onPress={handleCallVet}>
         {loadingVet ? (
           <ActivityIndicator color="#fff" />
         ) : (
-          <Text style={styles.callButtonText}>{vetLabel}</Text>
+          <Text style={styles.callButtonText}>📞 Call nearest vets</Text>
         )}
       </Pressable>
 
@@ -190,14 +193,6 @@ export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) 
           Enable location to find the nearest vet and share where you are.
         </Text>
       )}
-
-      <EmergencyAdviceCard
-        searchQuery={query}
-        onExpand={onExpandAdvice}
-        onFindVet={handleCallVet}
-        externalSelectedTopic={selectedTopic}
-        onSelectedTopicChange={setSelectedTopic}
-      />
     </View>
   );
 }
@@ -235,55 +230,6 @@ const styles = StyleSheet.create({
     color: '#C62828',
     fontWeight: '800',
     fontSize: 16,
-  },
-  resultsBox: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#FFCDD2',
-    marginBottom: 10,
-    overflow: 'hidden',
-  },
-  resultRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    padding: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-  },
-  resultEmoji: {
-    fontSize: 20,
-  },
-  resultText: {
-    flex: 1,
-  },
-  resultTitle: {
-    fontWeight: '800',
-    color: '#1a1a1a',
-    fontSize: 14,
-  },
-  resultSummary: {
-    color: '#666',
-    fontSize: 12,
-    marginTop: 2,
-  },
-  noResults: {
-    padding: 12,
-  },
-  noResultsText: {
-    color: '#666',
-    marginBottom: 8,
-  },
-  noResultsButton: {
-    backgroundColor: '#FFEBEE',
-    borderRadius: 8,
-    padding: 10,
-  },
-  noResultsButtonText: {
-    color: '#C62828',
-    fontWeight: '700',
-    fontSize: 13,
   },
   callButton: {
     backgroundColor: '#B71C1C',

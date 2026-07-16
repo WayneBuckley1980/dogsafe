@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   EMERGENCY_TOPICS,
@@ -9,69 +9,82 @@ import { EmergencyAdviceSection } from '@/src/components/EmergencyAdviceSection'
 
 interface EmergencyAdviceCardProps {
   searchQuery?: string;
+  expanded: boolean;
+  onExpandedChange: (expanded: boolean) => void;
   onExpand?: () => void;
   onFindVet?: () => void;
-  externalSelectedTopic?: EmergencyTopic | null;
-  onSelectedTopicChange?: (topic: EmergencyTopic | null) => void;
+  selectedTopic: EmergencyTopic | null;
+  onSelectedTopicChange: (topic: EmergencyTopic | null) => void;
 }
 
 export function EmergencyAdviceCard({
   searchQuery = '',
+  expanded,
+  onExpandedChange,
   onExpand,
   onFindVet,
-  externalSelectedTopic,
+  selectedTopic,
   onSelectedTopicChange,
 }: EmergencyAdviceCardProps) {
-  const [expanded, setExpanded] = useState(false);
-  const [internalSelected, setInternalSelected] = useState<EmergencyTopic | null>(null);
-
-  const selectedTopic = externalSelectedTopic !== undefined ? externalSelectedTopic : internalSelected;
-
-  const setSelectedTopic = (topic: EmergencyTopic | null) => {
-    if (onSelectedTopicChange) onSelectedTopicChange(topic);
-    else setInternalSelected(topic);
-    if (topic && !expanded) setExpanded(true);
-  };
+  const trimmedQuery = searchQuery.trim();
 
   const visibleTopics = useMemo(() => {
-    if (searchQuery.trim()) return searchEmergencyTopics(searchQuery);
+    if (trimmedQuery) return searchEmergencyTopics(trimmedQuery);
     return EMERGENCY_TOPICS;
-  }, [searchQuery]);
+  }, [trimmedQuery]);
 
-  const collapsedHint =
-    searchQuery.trim() && visibleTopics.length > 0
-      ? `${visibleTopics.length} match${visibleTopics.length === 1 ? '' : 'es'} — tap to view steps`
-      : `${EMERGENCY_TOPICS.length} emergencies — heatstroke, poisoning, choking, and more`;
+  const headerSubtitle = trimmedQuery
+    ? visibleTopics.length === 0
+      ? 'No match — try another term or call a vet'
+      : visibleTopics.length === 1
+        ? `Showing: ${visibleTopics[0].title}`
+        : `${visibleTopics.length} matches for “${trimmedQuery}”`
+    : `${EMERGENCY_TOPICS.length} emergencies — heatstroke, poisoning, choking, and more`;
 
   return (
     <View style={styles.card}>
       <Pressable
         style={styles.header}
         onPress={() => {
-          setExpanded((value) => {
-            const next = !value;
-            if (next) onExpand?.();
-            return next;
-          });
+          const next = !expanded;
+          onExpandedChange(next);
+          if (next) onExpand?.();
         }}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
         accessibilityLabel={`Dog first aid. ${expanded ? 'Collapse' : 'Expand'} emergency advice.`}
       >
-        <Text style={styles.cardTitle}>🚨 Dog first aid & emergencies</Text>
+        <View style={styles.headerText}>
+          <Text style={styles.cardTitle}>🚨 Dog first aid & emergencies</Text>
+          {!expanded ? <Text style={styles.collapsedHint}>{headerSubtitle}</Text> : null}
+        </View>
         <Text style={styles.chevron}>{expanded ? '▾' : '▸'}</Text>
       </Pressable>
 
       {expanded ? (
-        <EmergencyAdviceSection
-          topics={visibleTopics}
-          selectedTopic={selectedTopic}
-          onSelectTopic={setSelectedTopic}
-          onFindVet={onFindVet}
-        />
-      ) : (
-        <Text style={styles.collapsedHint}>{collapsedHint}</Text>
-      )}
+        <>
+          {trimmedQuery ? (
+            <Text style={styles.expandedSearchLabel}>{headerSubtitle}</Text>
+          ) : null}
+          {visibleTopics.length === 0 && trimmedQuery ? (
+            <View style={styles.noResults}>
+              <Text style={styles.noResultsText}>No emergency guide matches that search.</Text>
+              {onFindVet ? (
+                <Pressable style={styles.noResultsButton} onPress={onFindVet}>
+                  <Text style={styles.noResultsButtonText}>Call nearest vets instead</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : (
+            <EmergencyAdviceSection
+              topics={visibleTopics}
+              selectedTopic={selectedTopic}
+              onSelectTopic={onSelectedTopicChange}
+              onFindVet={onFindVet}
+            />
+          )}
+        </>
+      ) : null}
     </View>
   );
 }
@@ -81,7 +94,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#C62828',
     borderRadius: 12,
     padding: 16,
-    marginBottom: 16,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: '#B71C1C',
   },
@@ -91,11 +104,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
   },
+  headerText: {
+    flex: 1,
+  },
   cardTitle: {
     fontSize: 18,
     fontWeight: '800',
     color: '#fff',
-    flex: 1,
   },
   chevron: {
     fontSize: 22,
@@ -103,9 +118,35 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   collapsedHint: {
-    marginTop: 8,
+    marginTop: 4,
     fontSize: 13,
     color: 'rgba(255,255,255,0.9)',
     lineHeight: 18,
+  },
+  expandedSearchLabel: {
+    marginTop: 8,
+    marginBottom: 4,
+    fontSize: 13,
+    fontWeight: '600',
+    color: 'rgba(255,255,255,0.95)',
+  },
+  noResults: {
+    marginTop: 8,
+  },
+  noResultsText: {
+    color: 'rgba(255,255,255,0.95)',
+    marginBottom: 10,
+    lineHeight: 18,
+  },
+  noResultsButton: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    padding: 10,
+    alignItems: 'center',
+  },
+  noResultsButtonText: {
+    color: '#C62828',
+    fontWeight: '700',
+    fontSize: 13,
   },
 });
