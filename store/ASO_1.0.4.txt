@@ -18,16 +18,54 @@ dog walk,weather,pavement,heat,paw,breed,safety,first aid,emergency,vet,poisonin
 RVC-aligned first aid, emergency search & one-tap vet dialer. Share your GPS location on walks. Breed-aware safety, pavement heat, walk windows. Pay once — no subscription.
 ```
 
-## Description opening (paste at top of full description on next version)
+## Description (full field — paste into App Store Connect)
 
 ```
-DogSafe helps you decide when it is safe to walk — and what to do in an emergency.
+DogSafe is a walk planner for dog owners who want more than a quick weather check — breed-specific safety, pavement heat, the best times to walk today, and clear guidance when something goes wrong. Pay once. No subscription.
 
-NEW: EMERGENCY FIRST AID
-• RVC & RSPCA-aligned guidance for heatstroke, adder bites, stings, poisoning, choking, and seasonal risks
-• Instant emergency search — type symptoms like "chocolate" or "bee sting"
+WHY DOGSAFE?
+
+• One purchase — no monthly fees (unlike many pet weather apps)
+• Built for households with multiple dogs — one clear verdict for everyone
+• Tells you when to walk, not just whether it is safe right now — best windows for the next 24 hours
+• Goes beyond air temperature — heat index (humidity), UV/sun pavement warnings, and winter hazards
+• Emergency tools on the home screen — search first-aid topics, call the nearest vet, and share your location on remote walks
+
+SAFETY THAT FITS YOUR DOGS
+
+• Personalised verdicts from breed, size, age, and coat traits (including flat-faced breeds)
+• Mixed-breed? Set custom traits manually
+• Save a profile and photo for each dog
+• RVC & RSPCA-aligned first-aid guidance for heatstroke, adder bites, stings, poisoning, choking, and seasonal risks — search by symptom (e.g. "chocolate" or "bee sting") and follow step-by-step advice
+
+PAVEMENT & WEATHER
+
+• Estimated pavement heat for asphalt, concrete, and grass — enable every surface you walk on
+• Smarter safety when only grass is enabled — grass alone cannot override hot air or ambient heat
+• Sun warning when the air feels mild but direct sun could still burn paws
+• Live weather for your location (Open-Meteo)
+• Winter alerts for ice, salt, and cold exposure
+
+PLANNING & ALERTS
+
+• Hourly safety outlook and recommended walk windows
+• Morning and afternoon check-ins — alerts when conditions change, not notification spam
+• Activity log with calendar — tap any day to review walks for that date
+• Home screen widget (iOS) — glance at today's status
+
+EMERGENCIES ON THE TRAIL
+
+• Instant emergency search from the home screen — matched topics open inside the first-aid guide
 • One-tap call to the nearest emergency vet
-• Copy, share, or open your GPS location in Maps for remote walks
+• Copy, share, or open your GPS location in Maps so you can give rescuers or your vet an accurate position
 
-(Keep existing description sections below this block.)
+PRIVACY
+
+• Dog profiles stay on your device
+• Location is used only to fetch local weather, find nearby vets, and show your position in emergencies — no account required
+• No ads
+
+IMPORTANT
+
+DogSafe provides safety estimates and general first-aid guidance, not a substitute for professional veterinary care. In an emergency, call your vet immediately. Always use the 7-second hand test on pavement before walking on hard surfaces.
 ```
