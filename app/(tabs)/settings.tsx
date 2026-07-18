@@ -1,13 +1,21 @@
-import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useApp } from '@/src/context/AppContext';
-import type { SurfaceType } from '@/src/types/dog';
+import type { SurfaceType, VaccinationRecord } from '@/src/types/dog';
 import { isNotificationsSupported } from '@/src/services/notifications';
 import { STORE_CONFIG } from '@/src/constants/store';
 import { ALL_SURFACE_TYPES, toggleEnabledSurface } from '@/src/utils/surfaces';
+import { formatVaccinationDueMessage, getVaccinationsDueSoon } from '@/src/services/vaccinationReminders';
+
+function createVaccinationId(): string {
+  return `vac-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
 
 export default function SettingsScreen() {
   const { settings, updateSettings } = useApp();
   const notificationsAvailable = isNotificationsSupported();
+  const vaccinationsDue = getVaccinationsDueSoon(settings.vaccinations);
+
+  const vet = settings.registeredVet ?? { name: '', phone: '', address: '' };
 
   function handleSurfaceToggle(surface: SurfaceType, enabled: boolean) {
     if (enabled) {
@@ -18,9 +26,136 @@ export default function SettingsScreen() {
     updateSettings({ enabledSurfaces: toggleEnabledSurface(settings.enabledSurfaces, surface) });
   }
 
+  function updateVet(partial: Partial<typeof vet>) {
+    updateSettings({
+      registeredVet: {
+        name: partial.name ?? vet.name,
+        phone: partial.phone ?? vet.phone,
+        address: partial.address ?? vet.address,
+      },
+    });
+  }
+
+  function addVaccination() {
+    const record: VaccinationRecord = {
+      id: createVaccinationId(),
+      label: 'Annual booster',
+      lastGivenDate: '',
+      nextDueDate: '',
+    };
+    updateSettings({ vaccinations: [...settings.vaccinations, record] });
+  }
+
+  function updateVaccination(id: string, partial: Partial<VaccinationRecord>) {
+    updateSettings({
+      vaccinations: settings.vaccinations.map((record) =>
+        record.id === id ? { ...record, ...partial } : record,
+      ),
+    });
+  }
+
+  function removeVaccination(id: string) {
+    updateSettings({
+      vaccinations: settings.vaccinations.filter((record) => record.id !== id),
+    });
+  }
+
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.title}>Settings</Text>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Your registered vet</Text>
+        <Text style={styles.sectionHint}>
+          Saved on your device for quick dial during emergencies. Based on RVC guidance to contact
+          your practice immediately in an emergency.
+        </Text>
+        <Text style={styles.fieldLabel}>Practice name</Text>
+        <TextInput
+          style={styles.input}
+          value={vet.name}
+          onChangeText={(name) => updateVet({ name })}
+          placeholder="e.g. Oak Tree Veterinary Centre"
+          placeholderTextColor="#999"
+        />
+        <Text style={styles.fieldLabel}>Phone number</Text>
+        <TextInput
+          style={styles.input}
+          value={vet.phone}
+          onChangeText={(phone) => updateVet({ phone })}
+          placeholder="e.g. 01234 567890"
+          placeholderTextColor="#999"
+          keyboardType="phone-pad"
+        />
+        <Text style={styles.fieldLabel}>Address</Text>
+        <TextInput
+          style={[styles.input, styles.inputMultiline]}
+          value={vet.address}
+          onChangeText={(address) => updateVet({ address })}
+          placeholder="Street, town, postcode"
+          placeholderTextColor="#999"
+          multiline
+        />
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Vaccinations</Text>
+        <Text style={styles.sectionHint}>
+          Record last and next due dates (YYYY-MM-DD). Reminders appear on Home when due within 7
+          days.
+        </Text>
+        {vaccinationsDue.length > 0 ? (
+          <View style={styles.dueBanner}>
+            {vaccinationsDue.map((item) => (
+              <Text key={item.record.id} style={styles.dueLine}>
+                {formatVaccinationDueMessage(item)}
+              </Text>
+            ))}
+          </View>
+        ) : null}
+        {settings.vaccinations.map((record) => (
+          <View key={record.id} style={styles.vaccinationCard}>
+            <Text style={styles.fieldLabel}>Vaccination name</Text>
+            <TextInput
+              style={styles.input}
+              value={record.label}
+              onChangeText={(label) => updateVaccination(record.id, { label })}
+              placeholder="e.g. Kennel cough, Rabies"
+              placeholderTextColor="#999"
+            />
+            <Text style={styles.fieldLabel}>Last given (YYYY-MM-DD)</Text>
+            <TextInput
+              style={styles.input}
+              value={record.lastGivenDate}
+              onChangeText={(lastGivenDate) => updateVaccination(record.id, { lastGivenDate })}
+              placeholder="2026-01-15"
+              placeholderTextColor="#999"
+            />
+            <Text style={styles.fieldLabel}>Next due (YYYY-MM-DD)</Text>
+            <TextInput
+              style={styles.input}
+              value={record.nextDueDate}
+              onChangeText={(nextDueDate) => updateVaccination(record.id, { nextDueDate })}
+              placeholder="2027-01-15"
+              placeholderTextColor="#999"
+            />
+            <Text style={styles.fieldLabel}>Notes (optional)</Text>
+            <TextInput
+              style={styles.input}
+              value={record.notes ?? ''}
+              onChangeText={(notes) => updateVaccination(record.id, { notes })}
+              placeholder="Batch number, vet name, etc."
+              placeholderTextColor="#999"
+            />
+            <Pressable style={styles.removeButton} onPress={() => removeVaccination(record.id)}>
+              <Text style={styles.removeButtonText}>Remove</Text>
+            </Pressable>
+          </View>
+        ))}
+        <Pressable style={styles.addButton} onPress={addVaccination}>
+          <Text style={styles.addButtonText}>+ Add vaccination</Text>
+        </Pressable>
+      </View>
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Display</Text>
@@ -110,12 +245,12 @@ export default function SettingsScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Privacy</Text>
         <Text style={styles.body}>
-          Your location and dog profiles stay on this device. Weather data is fetched directly from
-          Open-Meteo using coordinates only.
+          Your location, vet details, and dog profiles stay on this device. Weather data is fetched
+          directly from Open-Meteo using coordinates only.
         </Text>
         <Text style={styles.disclaimer}>
-          DogSafe provides safety estimates, not veterinary advice. Always use the 7-second hand test
-          before walking on hard surfaces.
+          DogSafe provides safety estimates and general first-aid guidance aligned with RVC and
+          RSPCA public advice. It is not a substitute for professional veterinary care.
         </Text>
         <Pressable
           onPress={() => Linking.openURL(STORE_CONFIG.privacyPolicyUrl)}
@@ -181,6 +316,70 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
     marginBottom: 10,
+  },
+  fieldLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#555',
+    marginBottom: 4,
+    marginTop: 8,
+  },
+  input: {
+    backgroundColor: '#F7F9FC',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 15,
+    color: '#1a1a1a',
+  },
+  inputMultiline: {
+    minHeight: 64,
+    textAlignVertical: 'top',
+  },
+  dueBanner: {
+    backgroundColor: '#FFF8E1',
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: '#FFE082',
+  },
+  dueLine: {
+    color: '#E65100',
+    fontSize: 13,
+    lineHeight: 18,
+    marginBottom: 4,
+    fontWeight: '600',
+  },
+  vaccinationCard: {
+    backgroundColor: '#F7F9FC',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: '#E3F2FD',
+  },
+  addButton: {
+    backgroundColor: '#E3F2FD',
+    borderRadius: 10,
+    padding: 12,
+    alignItems: 'center',
+  },
+  addButtonText: {
+    color: '#1565C0',
+    fontWeight: '800',
+    fontSize: 14,
+  },
+  removeButton: {
+    alignSelf: 'flex-start',
+    marginTop: 8,
+  },
+  removeButtonText: {
+    color: '#C62828',
+    fontWeight: '700',
+    fontSize: 13,
   },
   row: {
     flexDirection: 'row',

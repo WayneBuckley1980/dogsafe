@@ -11,6 +11,7 @@ import {
 import { AppState, type AppStateStatus } from 'react-native';
 import type { AppSettings, DogProfile, SurfaceType } from '@/src/types/dog';
 import { DEFAULT_SETTINGS } from '@/src/types/dog';
+import { syncVaccinationReminders } from '@/src/services/vaccinationReminders';
 import type { GeoLocation, WeatherSnapshot } from '@/src/types/weather';
 import type { HouseholdSafetyResult, WalkWindow } from '@/src/types/safety';
 import type { SunPavementWarning } from '@/src/services/pavement';
@@ -294,6 +295,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const next = { ...settings, ...partial };
     setSettings(next);
     await saveSettings(next);
+    if (
+      partial.vaccinations !== undefined ||
+      partial.notificationsEnabled !== undefined
+    ) {
+      await syncVaccinationReminders(next.vaccinations, next.notificationsEnabled);
+    }
   }, [settings]);
 
   useEffect(() => {
@@ -316,6 +323,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await applyDailyOpen(storedLocation?.timezone);
       await registerBackgroundWeatherFetch();
       syncSafetyWidgetPlaceholder('Loading weather…');
+      await syncVaccinationReminders(
+        storedSettings.vaccinations,
+        storedSettings.notificationsEnabled,
+      );
       if (!storedLocation) {
         await detectLocation();
       }

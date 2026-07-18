@@ -1,11 +1,13 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   EMERGENCY_TOPICS,
   searchEmergencyTopics,
+  shouldShowCriticalVetBanner,
   type EmergencyTopic,
 } from '@/src/services/emergencyAdvice';
 import { EmergencyAdviceSection } from '@/src/components/EmergencyAdviceSection';
+import { EmergencyCriticalBanner } from '@/src/components/EmergencyCriticalBanner';
 
 interface EmergencyAdviceCardProps {
   searchQuery?: string;
@@ -27,11 +29,18 @@ export function EmergencyAdviceCard({
   onSelectedTopicChange,
 }: EmergencyAdviceCardProps) {
   const trimmedQuery = searchQuery.trim();
+  const [dehydrationCritical, setDehydrationCritical] = useState(false);
 
   const visibleTopics = useMemo(() => {
     if (trimmedQuery) return searchEmergencyTopics(trimmedQuery);
     return EMERGENCY_TOPICS;
   }, [trimmedQuery]);
+
+  const showCriticalBanner = shouldShowCriticalVetBanner(
+    searchQuery,
+    selectedTopic,
+    dehydrationCritical,
+  );
 
   const headerSubtitle = trimmedQuery
     ? visibleTopics.length === 0
@@ -39,10 +48,12 @@ export function EmergencyAdviceCard({
       : visibleTopics.length === 1
         ? `Showing: ${visibleTopics[0].title}`
         : `${visibleTopics.length} matches for “${trimmedQuery}”`
-    : `${EMERGENCY_TOPICS.length} emergencies — heatstroke, poisoning, choking, and more`;
+    : `${EMERGENCY_TOPICS.length} emergencies — bleeding, CPR, poisoning, and more`;
 
   return (
     <View style={styles.card}>
+      {expanded && showCriticalBanner ? <EmergencyCriticalBanner /> : null}
+
       <Pressable
         style={styles.header}
         onPress={() => {
@@ -81,6 +92,8 @@ export function EmergencyAdviceCard({
               selectedTopic={selectedTopic}
               onSelectTopic={onSelectedTopicChange}
               onFindVet={onFindVet}
+              searchQuery={searchQuery}
+              onCriticalStateChange={setDehydrationCritical}
             />
           )}
         </>

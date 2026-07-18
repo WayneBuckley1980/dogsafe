@@ -1,12 +1,18 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { EmergencyTopic } from '@/src/services/emergencyAdvice';
 import { EMERGENCY_DISCLAIMER } from '@/src/services/emergencyAdvice';
+import { EmergencyCriticalBanner } from '@/src/components/EmergencyCriticalBanner';
+import { EmergencyCprModule } from '@/src/components/EmergencyCprModule';
+import { EmergencyDehydrationModule } from '@/src/components/EmergencyDehydrationModule';
 
 interface EmergencyAdviceSectionProps {
   topics: EmergencyTopic[];
   selectedTopic: EmergencyTopic | null;
   onSelectTopic: (topic: EmergencyTopic | null) => void;
   onFindVet?: () => void;
+  searchQuery?: string;
+  onCriticalStateChange?: (showCritical: boolean) => void;
 }
 
 export function EmergencyAdviceSection({
@@ -14,10 +20,24 @@ export function EmergencyAdviceSection({
   selectedTopic,
   onSelectTopic,
   onFindVet,
+  onCriticalStateChange,
 }: EmergencyAdviceSectionProps) {
+  const [dehydrationFlagsActive, setDehydrationFlagsActive] = useState(false);
+
+  function handleDehydrationFlags(hasFlags: boolean) {
+    setDehydrationFlagsActive(hasFlags);
+    onCriticalStateChange?.(
+      hasFlags || !!selectedTopic?.requiresImmediateVet,
+    );
+  }
+
   if (selectedTopic) {
+    const showCritical = selectedTopic.requiresImmediateVet || dehydrationFlagsActive;
+
     return (
       <View style={styles.detailPanel}>
+        {showCritical ? <EmergencyCriticalBanner /> : null}
+
         <View style={styles.disclaimerBanner}>
           <Text style={styles.disclaimerText}>{EMERGENCY_DISCLAIMER}</Text>
         </View>
@@ -26,7 +46,27 @@ export function EmergencyAdviceSection({
         <Text style={styles.detailTitle}>{selectedTopic.title}</Text>
         <Text style={styles.detailSummary}>{selectedTopic.summary}</Text>
 
-        <Text style={styles.sectionHeading}>Emergency actions</Text>
+        {selectedTopic.coreRule ? (
+          <View style={styles.coreRuleBox}>
+            <Text style={styles.coreRuleLabel}>Core rule</Text>
+            <Text style={styles.coreRuleText}>{selectedTopic.coreRule}</Text>
+          </View>
+        ) : null}
+
+        {selectedTopic.moduleType === 'cpr' && selectedTopic.cprBodyTypes ? (
+          <EmergencyCprModule bodyTypes={selectedTopic.cprBodyTypes} />
+        ) : null}
+
+        {selectedTopic.moduleType === 'dehydration' && selectedTopic.dehydrationTriage ? (
+          <EmergencyDehydrationModule
+            steps={selectedTopic.dehydrationTriage}
+            onFlagsChange={handleDehydrationFlags}
+          />
+        ) : null}
+
+        <Text style={styles.sectionHeading}>
+          {selectedTopic.moduleType === 'dehydration' ? 'First aid protocol' : 'Emergency actions'}
+        </Text>
         {selectedTopic.actions.map((action) => (
           <View key={action.title} style={styles.actionRow}>
             <Text style={styles.actionBullet}>•</Text>
@@ -52,7 +92,14 @@ export function EmergencyAdviceSection({
           </Pressable>
         ) : null}
 
-        <Pressable style={styles.backButton} onPress={() => onSelectTopic(null)}>
+        <Pressable
+          style={styles.backButton}
+          onPress={() => {
+            setDehydrationFlagsActive(false);
+            onCriticalStateChange?.(false);
+            onSelectTopic(null);
+          }}
+        >
           <Text style={styles.backButtonText}>Back to emergencies</Text>
         </Pressable>
       </View>
@@ -62,7 +109,14 @@ export function EmergencyAdviceSection({
   return (
     <View>
       {topics.map((topic) => (
-        <Pressable key={topic.id} style={styles.topicRow} onPress={() => onSelectTopic(topic)}>
+        <Pressable
+          key={topic.id}
+          style={styles.topicRow}
+          onPress={() => {
+            onSelectTopic(topic);
+            onCriticalStateChange?.(!!topic.requiresImmediateVet);
+          }}
+        >
           <Text style={styles.topicEmoji}>{topic.emoji}</Text>
           <View style={styles.topicText}>
             <Text style={styles.topicTitle}>{topic.title}</Text>
@@ -105,6 +159,27 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: 'rgba(255,255,255,0.9)',
     marginBottom: 12,
+  },
+  coreRuleBox: {
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: '#FF6F00',
+  },
+  coreRuleLabel: {
+    color: '#FFE0B2',
+    fontWeight: '800',
+    fontSize: 11,
+    textTransform: 'uppercase',
+    marginBottom: 4,
+  },
+  coreRuleText: {
+    color: '#fff',
+    fontWeight: '800',
+    fontSize: 14,
+    lineHeight: 20,
   },
   sectionHeading: {
     fontSize: 15,

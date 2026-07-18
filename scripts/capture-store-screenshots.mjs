@@ -20,6 +20,7 @@ const SCREENS = [
 ];
 
 const SIZES = [
+  { label: 'ios-6.9', width: 1320, height: 2868 },
   { label: 'ios-6.7', width: 1284, height: 2778 },
   { label: 'ios-6.5', width: 1242, height: 2688 },
   { label: 'ios-ipad-13', width: 2064, height: 2752 },

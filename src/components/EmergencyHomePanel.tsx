@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -17,12 +17,16 @@ import { EmergencyAdviceCard } from '@/src/components/EmergencyAdviceCard';
 import { searchEmergencyTopics, type EmergencyTopic } from '@/src/services/emergencyAdvice';
 import { getEmergencyLocationInfo, type EmergencyLocationInfo } from '@/src/services/emergencyLocation';
 import { findNearestEmergencyVet, type EmergencyVetResult } from '@/src/services/emergencyVet';
+import type { RegisteredVet } from '@/src/types/dog';
 
 interface EmergencyHomePanelProps {
   onExpandAdvice?: () => void;
+  /** Rendered between the first-aid card and call-vet buttons (e.g. Safe to Walk banner). */
+  afterAdvice?: ReactNode;
+  registeredVet?: RegisteredVet;
 }
 
-export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) {
+export function EmergencyHomePanel({ onExpandAdvice, afterAdvice, registeredVet }: EmergencyHomePanelProps) {
   const [query, setQuery] = useState('');
   const [adviceExpanded, setAdviceExpanded] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<EmergencyTopic | null>(null);
@@ -87,6 +91,12 @@ export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) 
     setSelectedTopic(null);
     setAdviceExpanded(true);
     onExpandAdvice?.();
+  }
+
+  async function handleCallRegisteredVet() {
+    const phone = registeredVet?.phone?.trim();
+    if (!phone) return;
+    await Linking.openURL(`tel:${phone.replace(/\s+/g, '')}`);
   }
 
   async function handleCallVet() {
@@ -155,6 +165,16 @@ export function EmergencyHomePanel({ onExpandAdvice }: EmergencyHomePanelProps) 
         selectedTopic={selectedTopic}
         onSelectedTopicChange={setSelectedTopic}
       />
+
+      {afterAdvice}
+
+      {registeredVet?.phone?.trim() ? (
+        <Pressable style={styles.registeredVetButton} onPress={handleCallRegisteredVet}>
+          <Text style={styles.registeredVetButtonText}>
+            📞 Call {registeredVet.name?.trim() || 'your vet'}
+          </Text>
+        </Pressable>
+      ) : null}
 
       <Pressable style={styles.callButton} onPress={handleCallVet}>
         {loadingVet ? (
@@ -239,6 +259,22 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     minHeight: 48,
     justifyContent: 'center',
+  },
+  registeredVetButton: {
+    backgroundColor: '#1565C0',
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+    marginBottom: 8,
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  registeredVetButtonText: {
+    color: '#fff',
+    fontWeight: '800',
+    fontSize: 14,
+    textAlign: 'center',
+    paddingHorizontal: 8,
   },
   callButtonText: {
     color: '#fff',

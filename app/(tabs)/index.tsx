@@ -25,6 +25,8 @@ import { getPavementAdvice } from '@/src/services/safetyAdvice';
 import { SunPavementWarningBanner } from '@/src/components/SunPavementWarningBanner';
 import { ExpoCompatibilityBanner } from '@/src/components/ExpoCompatibilityBanner';
 import { EmergencyHomePanel } from '@/src/components/EmergencyHomePanel';
+import { VaccinationReminderBanner } from '@/src/components/VaccinationReminderBanner';
+import { getVaccinationsDueSoon } from '@/src/services/vaccinationReminders';
 import { formatTimeOptions } from '@/src/utils/timeFormat';
 import { router } from 'expo-router';
 
@@ -108,6 +110,24 @@ export default function HomeScreen() {
     ) ?? [];
   const uniqueHouseholdReasons = [...new Set(householdReasons)];
 
+  const vaccinationsDue = useMemo(
+    () => getVaccinationsDueSoon(settings.vaccinations),
+    [settings.vaccinations],
+  );
+
+  const verdictBanner =
+    weather && safety ? (
+      <HouseholdVerdictBanner
+        verdict={safety.verdict}
+        worstHeatLevel={safety.worstHeatLevel}
+        airTemp={weather.current.temperature}
+        feelsLike={weather.current.apparentTemperature}
+        winterHazards={safety.allWinterHazards}
+        surfaceType={primarySurface}
+        reasons={uniqueHouseholdReasons}
+      />
+    ) : null;
+
   const dogsSection = weather && safety ? (
     <>
       <Text style={styles.sectionTitle}>Your dogs</Text>
@@ -146,7 +166,11 @@ export default function HomeScreen() {
 
         <StreakBar streak={streak} timezone={weather?.location.timezone ?? location?.timezone} />
 
+        <VaccinationReminderBanner items={vaccinationsDue} />
+
         <EmergencyHomePanel
+          registeredVet={settings.registeredVet}
+          afterAdvice={verdictBanner}
           onExpandAdvice={() => {
             setTimeout(() => scrollRef.current?.scrollTo({ y: 0, animated: true }), 150);
           }}
@@ -191,16 +215,6 @@ export default function HomeScreen() {
 
         {weather && safety && (
           <>
-            <HouseholdVerdictBanner
-              verdict={safety.verdict}
-              worstHeatLevel={safety.worstHeatLevel}
-              airTemp={weather.current.temperature}
-              feelsLike={weather.current.apparentTemperature}
-              winterHazards={safety.allWinterHazards}
-              surfaceType={primarySurface}
-              reasons={uniqueHouseholdReasons}
-            />
-
             {worstHeatResult && (
               <HeatWarningBanner
                 level={safety.worstHeatLevel}

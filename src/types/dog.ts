@@ -49,6 +49,26 @@ export interface AppSettings {
   walkWindowAlertsEnabled: boolean;
   conditionChangeAlertsEnabled: boolean;
   morningSummaryEnabled: boolean;
+  /** User's registered practice — used for quick dial in emergencies. */
+  registeredVet?: RegisteredVet;
+  /** Vaccination records for due-date reminders. */
+  vaccinations: VaccinationRecord[];
+}
+
+export interface RegisteredVet {
+  name: string;
+  phone: string;
+  address: string;
+}
+
+export interface VaccinationRecord {
+  id: string;
+  label: string;
+  /** ISO date string (YYYY-MM-DD) when last given. */
+  lastGivenDate: string;
+  /** ISO date string (YYYY-MM-DD) when next due. */
+  nextDueDate: string;
+  notes?: string;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -60,4 +80,5 @@ export const DEFAULT_SETTINGS: AppSettings = {
   walkWindowAlertsEnabled: true,
   conditionChangeAlertsEnabled: true,
   morningSummaryEnabled: true,
+  vaccinations: [],
 };

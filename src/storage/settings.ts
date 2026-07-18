@@ -25,7 +25,18 @@ function normalizeSettings(parsed: Partial<AppSettings>): AppSettings {
   const enabledSurfaces = normalizeEnabledSurfaces(parsed);
   const { defaultSurface: _legacy, ...rest } = merged;
   const timeFormat = merged.timeFormat === '12h' ? '12h' : '24h';
-  return { ...rest, enabledSurfaces, timeFormat };
+  const vaccinations = Array.isArray(parsed.vaccinations) ? parsed.vaccinations : [];
+  const registeredVet =
+    parsed.registeredVet &&
+    typeof parsed.registeredVet.name === 'string' &&
+    typeof parsed.registeredVet.phone === 'string'
+      ? {
+          name: parsed.registeredVet.name,
+          phone: parsed.registeredVet.phone,
+          address: parsed.registeredVet.address ?? '',
+        }
+      : undefined;
+  return { ...rest, enabledSurfaces, timeFormat, vaccinations, registeredVet };
 }
 
 export async function getSettings(): Promise<AppSettings> {

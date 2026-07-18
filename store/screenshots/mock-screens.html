@@ -182,18 +182,76 @@
     .action-row { display: flex; gap: 8px; margin-bottom: 8px; }
     .action-btn { flex: 1; background: #1565C0; color: #fff; text-align: center; font-weight: 700; padding: 10px 6px; border-radius: 10px; font-size: 12px; }
     .action-btn.secondary { background: #E3F2FD; color: #1565C0; }
+    .search-input {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #FFCDD2;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .emergency-card {
+      background: #C62828;
+      border: 1px solid #B71C1C;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .emergency-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .emergency-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .emergency-chevron { font-size: 18px; font-weight: 600; }
+    .emergency-hint { font-size: 11px; margin-top: 4px; opacity: .92; line-height: 1.3; }
+    .emergency-topic {
+      background: rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .emergency-topic-emoji { font-size: 16px; }
+    .call-vet-btn {
+      background: #B71C1C;
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .emergency-location {
+      background: #FFF3E0;
+      border: 1px solid #FFE0B2;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .emergency-location-label { font-size: 10px; font-weight: 700; color: #E65100; text-transform: uppercase; }
+    .emergency-location-value { font-size: 14px; font-weight: 800; color: #1a1a1a; margin-top: 2px; }
+    .emergency-location-detail { font-size: 10px; color: #555; margin-top: 2px; line-height: 1.3; }
+    .emergency-location-actions { display: flex; gap: 6px; margin-top: 6px; }
+    .emergency-location-btn {
+      flex: 1; background: #fff; border: 1px solid #FFE0B2; border-radius: 8px;
+      text-align: center; padding: 7px; font-size: 11px; font-weight: 700; color: #E65100;
+    }
   </style>
 </head>
 <body>
   <div id="screens">
 
-    <!-- 1. HOME — full safety dashboard -->
+    <!-- 1. HOME — streak + emergency first aid (1.0.4) -->
     <div class="screen-wrap" id="screen-home">
       <div class="phone">
         <div class="status">9:41</div>
         <div class="content">
           <div class="title">DogSafe</div>
-          <p class="sub">Is it safe to walk your dog right now?</p>
 
           <div class="streak-bar">
             <div class="streak-day"><div class="streak-paw">🐾</div><div class="streak-day-label">Mon</div></div>
@@ -206,41 +264,40 @@
             <div class="streak-count">12 days streak</div>
           </div>
 
-          <div class="card" style="padding:9px 12px;">
-            <div class="label">Location</div>
-            <div class="value">Manchester, United Kingdom</div>
-            <div style="font-size:10px;color:#888;margin-top:2px;">Europe/London</div>
+          <div class="search-input">Search symptoms or emergencies (e.g., chocolate, bee sting)…</div>
+
+          <div class="emergency-card">
+            <div class="emergency-header">
+              <div>
+                <div class="emergency-title">🚨 Dog first aid &amp; emergencies</div>
+                <div class="emergency-hint">8 emergencies — heatstroke, poisoning, choking, and more</div>
+              </div>
+              <div class="emergency-chevron">▾</div>
+            </div>
+            <div class="emergency-topic"><span class="emergency-topic-emoji">🥵</span> Heatstroke (Overheating)</div>
+            <div class="emergency-topic"><span class="emergency-topic-emoji">🐍</span> Snake Bite (Adder)</div>
+            <div class="emergency-topic"><span class="emergency-topic-emoji">🐝</span> Insect Bites/Stings</div>
+            <div class="emergency-topic"><span class="emergency-topic-emoji">🕷️</span> Ticks</div>
+          </div>
+
+          <div class="call-vet-btn">📞 Call nearest vets</div>
+
+          <div class="emergency-location">
+            <div class="row">
+              <div class="emergency-location-label">Your location for the vet</div>
+              <div style="color:#1565C0;font-size:11px;font-weight:700;">Copy</div>
+            </div>
+            <div class="emergency-location-value">Peak District trail</div>
+            <div class="emergency-location-detail">53.3481, -1.8165 · Edale, Derbyshire</div>
+            <div class="emergency-location-actions">
+              <div class="emergency-location-btn">Open in Maps</div>
+              <div class="emergency-location-btn">Share</div>
+            </div>
           </div>
 
           <div class="banner safe">
             <h2>Safe to Walk</h2>
             <p>All dogs · household summary</p>
-          </div>
-
-          <div class="section-title">Your dogs</div>
-          <div class="card dog-card">
-            <div class="row"><span class="dog-name">Max</span><span class="badge safe">Safe</span></div>
-            <div class="dog-meta">Labrador · Large · Adult</div>
-          </div>
-          <div class="card dog-card caution">
-            <div class="row"><span class="dog-name">Poppy</span><span class="badge caution">Caution</span></div>
-            <div class="dog-meta">French Bulldog · Small · Senior</div>
-            <div class="dog-reason">Sun may heat pavement despite mild air</div>
-          </div>
-
-          <div class="card">
-            <div class="row" style="margin-bottom:4px;">
-              <div class="section-title" style="margin:0;">Current conditions</div>
-              <span class="updated-at">Updated 9:38 AM</span>
-            </div>
-            <div class="weather-line">Air: 64°F · Feels like: 61°F</div>
-            <div class="weather-line">Humidity: 58% · Wind: 18 km/h · UV 4.2</div>
-            <div class="weather-line">Est. sunny asphalt: 72°F · shade/grass: 61°F / 58°F</div>
-          </div>
-
-          <div class="hand-test">
-            <div class="hand-test-title">7-second hand test</div>
-            <div class="hand-test-body">Press the back of your hand on the pavement for 7 seconds. If it's too hot for you, it's too hot for paw pads.</div>
           </div>
         </div>
         <div class="tabs">
