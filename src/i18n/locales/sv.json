@@ -1,0 +1,617 @@
+{
+  "tabs": {
+    "home": "Hem",
+    "walkTimes": "Promenadtider",
+    "log": "Logga",
+    "logHeader": "Gålogg",
+    "dogs": "Hundar",
+    "settings": "Inställningar"
+  },
+  "common": {
+    "close": "Stäng",
+    "cancel": "Avbryt",
+    "save": "Spara",
+    "delete": "Ta bort",
+    "copy": "Kopiera",
+    "today": "Idag",
+    "remove": "Ta bort",
+    "add": "Lägg till"
+  },
+  "language": {
+    "title": "Språk",
+    "auto": "Automatisk (enhetsspråk)",
+    "en": "engelska",
+    "de": "tyska",
+    "fr": "franska",
+    "es": "spanska",
+    "it": "italienska",
+    "pt": "portugisiska",
+    "da": "danska",
+    "fi": "finska",
+    "sv": "Svenska"
+  },
+  "home": {
+    "title": "DogSafe",
+    "location": "Plats",
+    "detectingLocation": "Upptäcker din plats...",
+    "useGps": "Använd GPS-plats",
+    "searchCity": "Sök efter en stad",
+    "yourDogs": "Dina hundar",
+    "addFirstDog": "Lägg till din första hund",
+    "currentConditions": "Nuvarande förhållanden",
+    "air": "Lufttemperatur",
+    "feelsLike": "Känns som",
+    "humidity": "Fuktighet",
+    "wind": "Vind",
+    "updated": "Uppdaterad",
+    "updating": "Uppdaterar...",
+    "lastUpdatedRefreshing": "Senast uppdaterad {{time}} · Uppdaterar...",
+    "handTestTitle": "Handtest på trottoaren",
+    "handTestBody": "Placera handryggen på trottoaren i 7 sekunder. Om det är för varmt för att hålla, är det för varmt för tassar."
+  },
+  "settings": {
+    "title": "Inställningar",
+    "registeredVet": "Din registrerade veterinär",
+    "vetHint": "Sparad på din enhet för snabbuppringning under nödsituationer. Baserat på RVC-vägledning för att kontakta din praktik omedelbart i en nödsituation.",
+    "practiceName": "Öva namn",
+    "practiceNamePlaceholder": "t.ex. Oak Tree Veterinary Center",
+    "phoneNumber": "Telefonnummer",
+    "phoneNumberPlaceholder": "t.ex. 01234 567890",
+    "address": "Adress",
+    "addressPlaceholder": "Gata, stad, postnummer",
+    "vaccinations": "Vaccinationer",
+    "vaccinationsHint": "Registrera sista och nästa förfallodatum (ÅÅÅÅ-MM-DD). Påminnelser visas på startsidan när de kommer inom 7 dagar.",
+    "vaccinationName": "Vaccinationsnamn",
+    "vaccinationNamePlaceholder": "t.ex. Kennelhosta, rabies",
+    "lastGiven": "Senast angivna (ÅÅÅÅ-MM-DD)",
+    "nextDue": "Nästa förfallodatum (ÅÅÅÅ-MM-DD)",
+    "notesOptional": "Anteckningar (valfritt)",
+    "notesPlaceholder": "Batchnummer, veterinärnamn osv.",
+    "addVaccination": "Lägg till vaccination",
+    "annualBooster": "Årlig booster",
+    "display": "Display",
+    "clock24": "24-timmars klocka",
+    "clock12": "12-timmars klocka",
+    "units": "Enheter",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "surfaces": "Gångytor",
+    "surfacesHint": "Slå på varje yta du går på. Säkerhetskontroller använder det strängaste resultatet över aktiverade ytor.",
+    "notifications": "Aviseringar",
+    "notificationsWebNote": "Push-meddelanden finns på iOS och Android. Använd mobilappen för promenad- och värmevarningar.",
+    "enableNotifications": "Aktivera aviseringar",
+    "heatAlerts": "Högtemperaturvarningar",
+    "walkReminders": "Påminnelser om gåfönster",
+    "conditionAlerts": "Varningar om tillståndsändringar",
+    "morningSummary": "Morgonsammanfattning",
+    "privacy": "Sekretess",
+    "privacyBody": "Din plats, veterinärinformation och hundprofiler finns kvar på den här enheten. Väderdata hämtas direkt från Open-Meteo med endast koordinater.",
+    "privacyDisclaimer": "DogSafe tillhandahåller säkerhetsuppskattningar och allmän första hjälpen vägledning i linje med RVC och RSPCA offentliga råd. Det är inte en ersättning för professionell veterinärvård.",
+    "privacyPolicy": "Sekretesspolicy",
+    "contactSupport": "Kontakta supporten"
+  },
+  "emergency": {
+    "disclaimer": "🚨 KRITISK ANSVARSFRISKRIVNING: Denna app tillhandahåller endast omedelbara, tillfälliga första hjälpen-steg. Det ersätter inte professionell veterinärvård. Du måste ringa och transportera din hund till en akut veterinär omedelbart.",
+    "seekImmediateVet": "⚠️ SÖK OMEDELBART VETARISKVÅRD — Dröj inte. Ring din veterinär eller akutmottagning nu och transportera din hund.",
+    "cardTitle": "Akut första hjälpen",
+    "searchPlaceholder": "Sök akutråd",
+    "callNearestVets": "Ring närmaste akuta veterinärer",
+    "callYourVet": "Ring din veterinär",
+    "noResults": "Inga nödämnen hittades",
+    "callInstead": "Ring en veterinär omedelbart om du är orolig.",
+    "collapsedHint": "Välj ett ämne för omedelbara första hjälpen-steg.",
+    "coreRule": "Kärnregel",
+    "emergencyActions": "Nödåtgärder",
+    "firstAidProtocol": "Första hjälpen-protokoll",
+    "doNotHeading": "❌ GÖR INTE DETTA",
+    "findVet": "📞 Hitta närmaste akut veterinär",
+    "backToEmergencies": "Tillbaka till nödsituationer",
+    "locationForVet": "Din plats används för att hitta närliggande akuta veterinärer.",
+    "openMaps": "Öppna i Maps",
+    "share": "Dela",
+    "locationUnavailable": "Platsen är inte tillgänglig",
+    "shareMessage": "DogSafe nödsituation: Jag behöver hjälp med att hitta en veterinär nära {{location}}.",
+    "cpr": {
+      "bodyTypeGuide": "Kroppstypsguide",
+      "position": "Position",
+      "compressions": "Kompressioner",
+      "cycle": "Cykla",
+      "cycleSteps": [
+        "30 kompressioner (100–120 bpm)",
+        "2 räddnings andetag (mun till näsa)",
+        "Upprepa - byt varannan minut"
+      ]
+    },
+    "dehydration": {
+      "triageHeading": "3-stegs triagekontroll",
+      "step": "Steg {{number}}",
+      "flagIf": "⚠️ Flagga om:",
+      "tapHint": "Tryck på varje steg om varningsskylten finns."
+    },
+    "topics": {
+      "severe-bleeding": {
+        "title": "Svår blödning",
+        "summary": "Direkt tryck först — RVC sårvårdsprotokoll",
+        "coreRule": "Kontrollera vätskeförlusten omedelbart genom direkt tryck.",
+        "actions": [
+          {
+            "title": "Applicera direkt tryck",
+            "detail": "Använd en ren trasa, handduk eller steril gasväv. Tryck hårt och kontinuerligt i minst 3 hela minuter."
+          },
+          {
+            "title": "Lagerprotokoll",
+            "detail": "Om blod tränger igenom, ta INTE bort trasan. Lägg ett andra rent lager ovanpå och fortsätt att trycka."
+          },
+          {
+            "title": "Höj lemmen",
+            "detail": "Om blödningen är på en tass eller ett ben, höj den försiktigt över hjärtnivån för att bromsa blodflödet."
+          },
+          {
+            "title": "Bandage när du saktar ner",
+            "detail": "Linda ordentligt när blödningen saktar ner. Du bör passa två fingrar under bandaget."
+          },
+          {
+            "title": "Varning för arteriell blödning",
+            "detail": "Om blodet sprutar eller knallrött, applicera maximalt tryck och gå till en veterinär omedelbart."
+          }
+        ],
+        "doNot": [
+          "Ta INTE bort blötlagda förband (detta sliter bort och bildar proppar).",
+          "ANVÄND INTE en stämpel om inte en veterinär instruerar dig per telefon.",
+          "Undersök eller stick INTE djupa sticksår."
+        ]
+      },
+      "burns-scalds": {
+        "title": "Brännskador och skållningar",
+        "summary": "Kyl med rinnande vatten - använd aldrig is eller smör",
+        "coreRule": "Kyl bränna snabbt men säkert. Använd inte huskurer.",
+        "actions": [
+          {
+            "title": "Spola med kallt vatten",
+            "detail": "Kör kallt, rent, långsamt vatten över bränningen i minst 10 minuter i följd."
+          },
+          {
+            "title": "Täck löst",
+            "detail": "Skydda det kylda området med en ren, fuktig trasa eller matfilm under transport."
+          },
+          {
+            "title": "Ring din veterinär",
+            "detail": "Ring framåt – brännskador kräver professionell bedömning även om de ser milda ut."
+          }
+        ],
+        "doNot": [
+          "ANVÄND INTE is eller isbad (orsakar vävnadsskador och chock).",
+          "Applicera INTE smör, oljor eller salvor (fångar värme inuti).",
+          "Applicera INTE täta eller självhäftande bandage direkt på brännskadan."
+        ]
+      },
+      "collapse-unconscious": {
+        "title": "Kollaps & medvetslöshet",
+        "summary": "Håll dig stilla, varm och skydda ryggraden - RSPCA triage",
+        "coreRule": "Håll hunden stilla och varm. Skydda ryggraden.",
+        "actions": [
+          {
+            "title": "Kontrollera lyhördhet",
+            "detail": "Ring försiktigt deras namn eller nyp en tå. Notera om de svarar alls."
+          },
+          {
+            "title": "Ryggsäkerhet",
+            "detail": "Om trauma misstänks, flytta INTE hunden om det inte är absolut nödvändigt."
+          },
+          {
+            "title": "Brädtransport",
+            "detail": "Skjut en platt bräda under om du måste flytta dem till bilen."
+          },
+          {
+            "title": "Rensa luftvägarna",
+            "detail": "Dra försiktigt tungan framåt. Ta bort synliga kräkningar eller vätska från munnen."
+          },
+          {
+            "title": "Återhämtningsposition",
+            "detail": "Om de är medvetslösa men andas, lägg dem på sidan med huvudet lätt upphöjt."
+          },
+          {
+            "title": "Förhindra värmeförlust",
+            "detail": "Slå in i en lätt filt. Använd inte externa värmepaket."
+          }
+        ],
+        "doNot": [
+          "Tvinga INTE in vatten i en medvetslös hund.",
+          "Flytta INTE en hund efter ett fall eller en trafikolycka utan ryggstöd.",
+          "Lämna INTE hunden ensam ens för ett ögonblick."
+        ]
+      },
+      "cpr": {
+        "title": "HLR (hjärtstopp)",
+        "summary": "30 kompressioner, 2 andetag — RVC återupplivningsvägledning",
+        "coreRule": "Varva 30 snabba bröstkompressioner med 2 räddningsandningar.",
+        "actions": [
+          {
+            "title": "Kompressionshastighet",
+            "detail": "Tryck 100–120 gånger per minut — matcha rytmen i \"Staying Alive\". Räkna exakt 30 kompressioner."
+          },
+          {
+            "title": "Rädda andetag",
+            "detail": "Täta munnen över näsan. Ge två snabba andetag och se efter att bröstkorgen reser sig."
+          },
+          {
+            "title": "Cykla",
+            "detail": "Upprepa: 30 kompressioner → 2 andetag. Byt roller varannan minut om någon kan hjälpa."
+          },
+          {
+            "title": "Transport",
+            "detail": "Fortsätt HLR under transport till akuten veterinär om möjligt."
+          }
+        ],
+        "doNot": [
+          "SLUTA INTE HLR förrän en veterinär tar över eller hunden börjar andas på egen hand.",
+          "Fördröja INTE att ringa akutmottagningen medan du startar kompressioner."
+        ],
+        "cprBodyTypes": [
+          {
+            "id": "most-dogs",
+            "label": "De flesta hundar",
+            "positioning": "Lägg hunden på höger sida på en stadig, plan yta.",
+            "compressionTechnique": "Placera händerna på den bredaste delen av bröstet. Komprimera 1/3 till 1/2 bröstbredd djupt."
+          },
+          {
+            "id": "barrel-chest",
+            "label": "Barrel-chested (Bulldogs)",
+            "positioning": "Lägg hunden platt på rygg.",
+            "compressionTechnique": "Placera händerna direkt över bröstbenet. Komprimera 1/3 till 1/2 bröstbredd."
+          },
+          {
+            "id": "deep-chest",
+            "label": "Djupt bröst (vinthundar)",
+            "positioning": "Ligg på höger sida på ett stadigt underlag.",
+            "compressionTechnique": "Stapla händerna direkt över hjärtat. Komprimera 1/3 till 1/2 bröstbredd."
+          },
+          {
+            "id": "small-dogs",
+            "label": "Små hundar & valpar",
+            "positioning": "Kupa bröstet i ena handen eller använd två fingrar på bröstbenet.",
+            "compressionTechnique": "Enhandskompression — kläm ihop bröstet mellan tummen och fingrarna."
+          }
+        ]
+      },
+      "dehydration": {
+        "title": "Dehydrering Triage",
+        "summary": "Hud-, tandkötts- och kapillärpåfyllningskontroller – RSPCA hydreringsvägledning",
+        "coreRule": "Bedöm hydrering innan du erbjuder vätska. Tvinga aldrig vätska på en slö eller kräkande hund.",
+        "actions": [
+          {
+            "title": "Ge vatten långsamt",
+            "detail": "Ge några matskedar var 15:e minut. Varna för snabb klunkning."
+          },
+          {
+            "title": "Säkra elektrolyter",
+            "detail": "Osmaksatt oral rehydreringslösning eller hundelektrolytpulver kan hjälpa — fråga din veterinär först."
+          },
+          {
+            "title": "Sök veterinärvård",
+            "detail": "Måttlig eller svår uttorkning behöver intravenös vätska från en veterinär."
+          }
+        ],
+        "doNot": [
+          "Tvinga INTE vätskor via spruta om hunden är slö eller kräks (aspirationsrisk).",
+          "Ge INTE salta buljonger eller mänskliga sportdrycker utan veterinärens råd."
+        ],
+        "dehydrationTriage": [
+          {
+            "id": "skin-turgor",
+            "step": "Hudturgor test",
+            "howTo": "Nyp ihop nacken på baksidan av nacken och släpp.",
+            "flagIf": "Huden förblir tältad eller sjunker långsamt tillbaka (mer än 2 sekunder)."
+          },
+          {
+            "id": "crt",
+            "step": "Kapillärpåfyllningstid (CRT)",
+            "howTo": "Tryck ett finger på tandköttet tills det blir vitt och släpp sedan.",
+            "flagIf": "Det tar mer än 2 sekunder för tandköttet att återgå till rosa."
+          },
+          {
+            "id": "gums",
+            "step": "Klibbigt tandkött kolla",
+            "howTo": "Dra ett rent finger längs tandköttet.",
+            "flagIf": "Tandköttet känns torrt, klibbigt eller klibbigt istället för fuktigt."
+          }
+        ]
+      },
+      "heatstroke": {
+        "title": "Värmeslag (överhettning)",
+        "summary": "Cool först, transport sedan - RVC-protokoll",
+        "coreRule": "Kyl först, transport sedan – snabb kylning räddar liv.",
+        "actions": [
+          {
+            "title": "Flytta till skugga",
+            "detail": "Ta bort hunden från solen eller den varma bilen omedelbart."
+          },
+          {
+            "title": "Cool först, transport sedan",
+            "detail": "Prioritera snabb nedkylning innan du flyttar hunden långt."
+          },
+          {
+            "title": "Skölj med kallt vatten",
+            "detail": "Häll kallt kranvatten helt över kroppen."
+          },
+          {
+            "title": "Skapa luftflöde",
+            "detail": "Använd en fläkt, luftkonditionering eller manuell fläkt på den våta hunden."
+          },
+          {
+            "title": "Erbjud kallt vatten",
+            "detail": "Ge små klunkar vatten; tvinga dem inte att dricka."
+          },
+          {
+            "title": "Fortsätt kyla under transporten",
+            "detail": "Fortsätt kylningsåtgärder under transporten till veterinären."
+          },
+          {
+            "title": "Ring veterinären på vägen",
+            "detail": "Ring i förväg så att kliniken kan förbereda sig för ankomst."
+          }
+        ],
+        "doNot": [
+          "Linda INTE in hunden i våta handdukar (detta fångar värmen).",
+          "ANVÄND INTE isbad (blodkärl drar ihop sig och långsam intern kylning).",
+          "Tvinga INTE ner vatten i halsen på en medvetslös hund."
+        ]
+      },
+      "snake-bite": {
+        "title": "Ormbett (huggorm)",
+        "summary": "Håll dig stilla, ring veterinär på vägen — RSPCA/PDSA-protokoll",
+        "coreRule": "Håll hunden stilla för att bromsa giftspridningen.",
+        "actions": [
+          {
+            "title": "Håll dig helt stilla",
+            "detail": "Bär din hund till bilen för att stoppa giftet att cirkulera."
+          },
+          {
+            "title": "Ta bort kragar",
+            "detail": "Ta av halsband eller selar om bettet är i ansiktet eller på halsen."
+          },
+          {
+            "title": "Håll såret lågt",
+            "detail": "Om möjligt, håll bitstället under hjärtnivån."
+          },
+          {
+            "title": "Ring veterinär på vägen",
+            "detail": "Ring i förväg så att kliniken kan förbereda antigift."
+          },
+          {
+            "title": "Ta ett foto",
+            "detail": "Om det är säkert, fotografera ormen på avstånd för veterinären."
+          },
+          {
+            "title": "Notera tiden",
+            "detail": "Berätta för veterinären exakt när bettet inträffade."
+          }
+        ],
+        "doNot": [
+          "APPLICERA INTE ett bandage eller ett hårt bandage.",
+          "Klipp INTE av såret eller sug ut giftet.",
+          "Tvätta INTE bettstället (resterande gift hjälper till att identifiera ormen)."
+        ]
+      },
+      "insect-stings": {
+        "title": "Insektsbett/stick",
+        "summary": "Skrapa stinger, ispåse, övervaka andning",
+        "coreRule": "Ta bort stinger utan att pressa in mer gift.",
+        "actions": [
+          {
+            "title": "Flytta till säkerhet",
+            "detail": "Lämna området för att undvika ytterligare stick."
+          },
+          {
+            "title": "Skrapa stinger",
+            "detail": "Använd ett kreditkort för att skrapa ut en bisticka; klämma inte på den."
+          },
+          {
+            "title": "Applicera ispåse",
+            "detail": "Slå in frysta grönsaker i en handduk och applicera för att lindra svullnad."
+          },
+          {
+            "title": "Övervaka andningen",
+            "detail": "Se upp för plötslig ansiktssvullnad eller andningssvårigheter."
+          },
+          {
+            "title": "Ring veterinär för medicin",
+            "detail": "Kontakta en veterinär för råd om lämplig användning av antihistamin."
+          },
+          {
+            "title": "Gå omedelbart om svullnaden sprider sig",
+            "detail": "Svullnad eller väsande andning i ansiktet kräver akut veterinärvård."
+          }
+        ],
+        "doNot": [
+          "ANVÄND INTE en pincett för att dra en stinger (detta pressar in mer gift)."
+        ]
+      },
+      "tick-bites": {
+        "title": "Tick Bites",
+        "summary": "Vrid och ta bort, rengör, övervaka för sjukdom",
+        "coreRule": "Ta bort fästingen rent utan att klämma på kroppen.",
+        "actions": [
+          {
+            "title": "Använd ett bockverktyg",
+            "detail": "Vrid och dra uppåt med ett särskilt verktyg för att ta bort fästingar."
+          },
+          {
+            "title": "Dra rakt upp",
+            "detail": "Om du använder en fin pincett, ta tag nära huden och dra rakt."
+          },
+          {
+            "title": "Rengör området",
+            "detail": "Tvätta bettplatsen med djursäker antiseptisk eller mild tvål."
+          },
+          {
+            "title": "Spara bocken",
+            "detail": "Placera den i en förseglad behållare ifall veterinären behöver testa den."
+          },
+          {
+            "title": "Övervaka för sjukdom",
+            "detail": "Se upp för slöhet, hälta eller feber under de närmaste veckorna."
+          },
+          {
+            "title": "Kontakta din veterinär",
+            "detail": "Rapportera fästingbett om din hund verkar dålig efteråt."
+          }
+        ],
+        "doNot": [
+          "Kläm INTE, bränn eller täck inte fästingen i vaselin (detta tvingar in gifter i hunden)."
+        ]
+      },
+      "dog-bite-wounds": {
+        "title": "Hundbettssår",
+        "summary": "Tryck, lugn, veterinär för djupa sår",
+        "coreRule": "Applicera ett hårt tryck för att kontrollera blödning från bettsår.",
+        "actions": [
+          {
+            "title": "Applicera ett hårt tryck",
+            "detail": "Använd en ren handduk för att trycka på blödande sår i 3 minuter."
+          },
+          {
+            "title": "Tvätta mindre skärsår",
+            "detail": "Rengör grunda sår med mild tvål och varmt vatten."
+          },
+          {
+            "title": "Håll dig lugn",
+            "detail": "Håll hunden stilla för att sänka blodtrycket och blöda."
+          },
+          {
+            "title": "Kontrollera djupet",
+            "detail": "Djupa punkteringar och revor behöver en veterinär - bakterier fäller lätt."
+          },
+          {
+            "title": "Ring din veterinär",
+            "detail": "Bitsår behöver ofta antibiotika även om de ser små ut."
+          }
+        ],
+        "doNot": [
+          "GÖRA INTE peta eller undersöka djupa sticksår.",
+          "Applicera INTE mänskliga antiseptiska krämer eller kemikalier."
+        ]
+      },
+      "poisoning": {
+        "title": "Förtäring / Förgiftning",
+        "summary": "Identifiera gift, ring veterinären omedelbart",
+        "coreRule": "Identifiera vad som äts och ring din veterinär innan du gör något annat.",
+        "actions": [
+          {
+            "title": "Identifiera giftet",
+            "detail": "Hitta paketet, omslaget eller växtnamnet omedelbart."
+          },
+          {
+            "title": "Uppskatta beloppet",
+            "detail": "Räkna ut hur mycket hunden åt och när det hände."
+          },
+          {
+            "title": "Ring veterinär omedelbart",
+            "detail": "Ge veterinären detaljerna innan du lämnar huset."
+          },
+          {
+            "title": "Samla ett prov",
+            "detail": "Ta med eventuell förpackning eller kvarvarande växtmaterial till kliniken."
+          },
+          {
+            "title": "Ta med kräkprov",
+            "detail": "Ta ett prov om hunden redan har kräkts."
+          },
+          {
+            "title": "Vänta inte",
+            "detail": "Många toxiner behöver behandling innan symtom uppträder."
+          }
+        ],
+        "doNot": [
+          "Framkalla INTE kräkningar om inte en veterinär specifikt säger åt dig att göra det.",
+          "Ge INTE mjölk, saltvatten eller huskurer.",
+          "Vänta INTE tills symtomen visar sig innan du agerar."
+        ]
+      },
+      "choking": {
+        "title": "Kvävning",
+        "summary": "Öppen mun, bröststötar, gå till veterinär",
+        "coreRule": "Rensa luftvägarna endast om du kan se föremålet.",
+        "actions": [
+          {
+            "title": "Öppna munnen",
+            "detail": "Dra isär käftarna på ett säkert sätt för att se efter ett synligt föremål."
+          },
+          {
+            "title": "Svep objektet",
+            "detail": "Använd fingrarna i en svepande rörelse endast om föremålet är löst."
+          },
+          {
+            "title": "Utför bröststötar",
+            "detail": "Placera händerna på båda sidor av bröstkorgen och pressa kraftigt inåt."
+          },
+          {
+            "title": "Använd gravitation (små hundar)",
+            "detail": "Lyft små hundar i bakbenen för att låta tyngdkraften hjälpa till att få bort föremål."
+          },
+          {
+            "title": "Gå till veterinär omedelbart",
+            "detail": "Res till akutmottagningen även om föremålet lossnar."
+          },
+          {
+            "title": "Telefon på väg",
+            "detail": "Ring i förväg så att veterinären kan kontrollera luftvägsskador."
+          }
+        ],
+        "doNot": [
+          "Tryck INTE fingrarna rakt ner i halsen (detta tvingar föremålet djupare).",
+          "Dra INTE ut en pinne om den är spetsad i halsen.",
+          "Lämna INTE hunden ensam en enda sekund."
+        ]
+      },
+      "seasonal-risks": {
+        "title": "Alabama röta och blågröna alger",
+        "summary": "Tvätta lera, undvik giftigt vatten — säsongsbetonad förebyggande",
+        "coreRule": "Tvätta bort leran efter skogspromenader och undvik stillastående vatten.",
+        "actions": [
+          {
+            "title": "Tvätta av leran",
+            "detail": "Tvätta bort all skogslera från din hund direkt efter promenader."
+          },
+          {
+            "title": "Kolla efter sår",
+            "detail": "Kontrollera regelbundet tassar, ben och mage för oförklarliga hudsår."
+          },
+          {
+            "title": "Övervaka njurarna",
+            "detail": "Se upp för plötsliga kräkningar, slöhet eller aptitlöshet."
+          },
+          {
+            "title": "Undvik giftiga sjöar",
+            "detail": "Håll hundar borta från vatten med gröna flingor eller brunt skum."
+          },
+          {
+            "title": "Skölj omedelbart",
+            "detail": "Tvätta hunden med rent vatten om den rör vid alger."
+          },
+          {
+            "title": "Se upp för kollaps",
+            "detail": "Sök omedelbart en veterinär om hunden rycker, kräks eller kollapsar."
+          }
+        ],
+        "doNot": [
+          "LÅT INTE din hund slicka sin päls eller tassar efter att ha gått genom djup vinterlera.",
+          "Låt INTE din hund dricka från stillastående vatten eller sjöar med synligt avskum."
+        ]
+      }
+    }
+  },
+  "vaccination": {
+    "reminderTitle": "Vaccinationspåminnelser",
+    "dueToday": "{{name}} kommer i dag",
+    "dueInDays": "{{name}} kommer om {{days}} dagar",
+    "overdue": "{{name}} är försenad med {{days}} dagar",
+    "moreInSettings": "Hantera vaccinationer i Inställningar"
+  },
+  "verdict": {
+    "safeToWalk": "Säker att gå",
+    "useCaution": "Var försiktig",
+    "notSafe": "Inte säkert att gå",
+    "householdSummary": "{{safe}} säker · {{caution}} försiktighet · {{unsafe}} inte säker"
+  }
+}

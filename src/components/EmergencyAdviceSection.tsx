@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { EmergencyTopic } from '@/src/services/emergencyAdvice';
-import { EMERGENCY_DISCLAIMER } from '@/src/services/emergencyAdvice';
+import { getEmergencyDisclaimer } from '@/src/services/emergencyAdvice';
 import { EmergencyCriticalBanner } from '@/src/components/EmergencyCriticalBanner';
 import { EmergencyCprModule } from '@/src/components/EmergencyCprModule';
 import { EmergencyDehydrationModule } from '@/src/components/EmergencyDehydrationModule';
@@ -11,7 +12,6 @@ interface EmergencyAdviceSectionProps {
   selectedTopic: EmergencyTopic | null;
   onSelectTopic: (topic: EmergencyTopic | null) => void;
   onFindVet?: () => void;
-  searchQuery?: string;
   onCriticalStateChange?: (showCritical: boolean) => void;
 }
 
@@ -22,13 +22,12 @@ export function EmergencyAdviceSection({
   onFindVet,
   onCriticalStateChange,
 }: EmergencyAdviceSectionProps) {
+  const { t } = useTranslation();
   const [dehydrationFlagsActive, setDehydrationFlagsActive] = useState(false);
 
   function handleDehydrationFlags(hasFlags: boolean) {
     setDehydrationFlagsActive(hasFlags);
-    onCriticalStateChange?.(
-      hasFlags || !!selectedTopic?.requiresImmediateVet,
-    );
+    onCriticalStateChange?.(hasFlags || !!selectedTopic?.requiresImmediateVet);
   }
 
   if (selectedTopic) {
@@ -39,7 +38,7 @@ export function EmergencyAdviceSection({
         {showCritical ? <EmergencyCriticalBanner /> : null}
 
         <View style={styles.disclaimerBanner}>
-          <Text style={styles.disclaimerText}>{EMERGENCY_DISCLAIMER}</Text>
+          <Text style={styles.disclaimerText}>{getEmergencyDisclaimer(t)}</Text>
         </View>
 
         <Text style={styles.detailEmoji}>{selectedTopic.emoji}</Text>
@@ -48,7 +47,7 @@ export function EmergencyAdviceSection({
 
         {selectedTopic.coreRule ? (
           <View style={styles.coreRuleBox}>
-            <Text style={styles.coreRuleLabel}>Core rule</Text>
+            <Text style={styles.coreRuleLabel}>{t('emergency.coreRule')}</Text>
             <Text style={styles.coreRuleText}>{selectedTopic.coreRule}</Text>
           </View>
         ) : null}
@@ -65,7 +64,9 @@ export function EmergencyAdviceSection({
         ) : null}
 
         <Text style={styles.sectionHeading}>
-          {selectedTopic.moduleType === 'dehydration' ? 'First aid protocol' : 'Emergency actions'}
+          {selectedTopic.moduleType === 'dehydration'
+            ? t('emergency.firstAidProtocol')
+            : t('emergency.emergencyActions')}
         </Text>
         {selectedTopic.actions.map((action) => (
           <View key={action.title} style={styles.actionRow}>
@@ -78,7 +79,7 @@ export function EmergencyAdviceSection({
         ))}
 
         <View style={styles.doNotBox}>
-          <Text style={styles.doNotHeading}>❌ DO NOT DO THIS</Text>
+          <Text style={styles.doNotHeading}>{t('emergency.doNotHeading')}</Text>
           {selectedTopic.doNot.map((item) => (
             <Text key={item} style={styles.doNotItem}>
               {item}
@@ -88,7 +89,7 @@ export function EmergencyAdviceSection({
 
         {onFindVet ? (
           <Pressable style={styles.vetButton} onPress={onFindVet}>
-            <Text style={styles.vetButtonText}>📞 Find nearest emergency vet</Text>
+            <Text style={styles.vetButtonText}>{t('emergency.findVet')}</Text>
           </Pressable>
         ) : null}
 
@@ -100,7 +101,7 @@ export function EmergencyAdviceSection({
             onSelectTopic(null);
           }}
         >
-          <Text style={styles.backButtonText}>Back to emergencies</Text>
+          <Text style={styles.backButtonText}>{t('emergency.backToEmergencies')}</Text>
         </Pressable>
       </View>
     );

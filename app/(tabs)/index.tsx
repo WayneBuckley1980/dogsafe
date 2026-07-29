@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Pressable,
@@ -31,6 +32,7 @@ import { formatTimeOptions } from '@/src/utils/timeFormat';
 import { router } from 'expo-router';
 
 export default function HomeScreen() {
+  const { t } = useTranslation();
   const {
     dogs,
     settings,
@@ -162,7 +164,7 @@ export default function HomeScreen() {
           <RefreshControl refreshing={refreshingWeather} onRefresh={() => refreshWeather()} />
         }
       >
-        <Text style={styles.title}>DogSafe</Text>
+        <Text style={styles.title}>{t('home.title')}</Text>
 
         <StreakBar streak={streak} timezone={weather?.location.timezone ?? location?.timezone} />
 
@@ -179,19 +181,19 @@ export default function HomeScreen() {
         <ExpoCompatibilityBanner />
 
         <View style={styles.locationCard}>
-          <Text style={styles.locationLabel}>Location</Text>
-          <Text style={styles.locationValue}>{location?.name ?? 'Detecting location…'}</Text>
+          <Text style={styles.locationLabel}>{t('home.location')}</Text>
+          <Text style={styles.locationValue}>{location?.name ?? t('home.detectingLocation')}</Text>
           {location?.timezone ? (
             <Text style={styles.locationTimezone}>{location.timezone.replace(/_/g, ' ')}</Text>
           ) : null}
           <View style={styles.locationActions}>
             <Pressable style={styles.secondaryButton} onPress={detectLocation}>
-              <Text style={styles.secondaryButtonText}>Use GPS</Text>
+              <Text style={styles.secondaryButtonText}>{t('home.useGps')}</Text>
             </Pressable>
           </View>
           <TextInput
             style={styles.input}
-            placeholder="Search city"
+            placeholder={t('home.searchCity')}
             value={cityQuery}
             onChangeText={handleCitySearch}
           />

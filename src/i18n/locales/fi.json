@@ -1,0 +1,617 @@
+{
+  "tabs": {
+    "home": "Kotiin",
+    "walkTimes": "Kävelyajat",
+    "log": "Loki",
+    "logHeader": "Kävele loki",
+    "dogs": "koirat",
+    "settings": "Asetukset"
+  },
+  "common": {
+    "close": "Sulje",
+    "cancel": "Peruuta",
+    "save": "Tallenna",
+    "delete": "Poista",
+    "copy": "Kopioi",
+    "today": "Tänään",
+    "remove": "Poista",
+    "add": "Lisää"
+  },
+  "language": {
+    "title": "Kieli",
+    "auto": "Automaattinen (laitteen kieli)",
+    "en": "englanti",
+    "de": "saksaksi",
+    "fr": "ranskalainen",
+    "es": "espanja",
+    "it": "italialainen",
+    "pt": "portugali",
+    "da": "tanskalainen",
+    "fi": "Suomi",
+    "sv": "ruotsinkielinen"
+  },
+  "home": {
+    "title": "DogSafe",
+    "location": "Sijainti",
+    "detectingLocation": "Havaitaan sijaintiasi…",
+    "useGps": "Käytä GPS-sijaintia",
+    "searchCity": "Etsi kaupunki",
+    "yourDogs": "Sinun koirasi",
+    "addFirstDog": "Lisää ensimmäinen koirasi",
+    "currentConditions": "Nykyiset olosuhteet",
+    "air": "Ilman lämpötila",
+    "feelsLike": "Tuntuu",
+    "humidity": "Kosteus",
+    "wind": "Tuuli",
+    "updated": "Päivitetty",
+    "updating": "Päivitetään…",
+    "lastUpdatedRefreshing": "Viimeksi päivitetty {{time}} · Päivitetään…",
+    "handTestTitle": "Jalkakäytävän käsitesti",
+    "handTestBody": "Aseta kätesi jalkakäytävälle 7 sekunniksi. Jos se on liian kuuma pitää, se on liian kuuma tassuille."
+  },
+  "settings": {
+    "title": "Asetukset",
+    "registeredVet": "Rekisteröity eläinlääkärisi",
+    "vetHint": "Tallennettu laitteellesi nopeaa soittamista varten hätätilanteissa. Perustuu RVC:n ohjeisiin, että otat hätätilanteessa välittömästi yhteyttä vastaanottoon.",
+    "practiceName": "Käytännön nimi",
+    "practiceNamePlaceholder": "esim. Oak Treen eläinlääkintäkeskus",
+    "phoneNumber": "Puhelinnumero",
+    "phoneNumberPlaceholder": "esim. 01234 567890",
+    "address": "Osoite",
+    "addressPlaceholder": "Katu, kaupunki, postinumero",
+    "vaccinations": "Rokotukset",
+    "vaccinationsHint": "Kirjaa viimeinen ja seuraava eräpäivä (VVVV-KK-PP). Muistutukset näkyvät etusivulla, kun eräpäivä on 7 päivää.",
+    "vaccinationName": "Rokotuksen nimi",
+    "vaccinationNamePlaceholder": "esim. Kennelyskä, raivotauti",
+    "lastGiven": "Viimeksi annettu (VVVV-KK-PP)",
+    "nextDue": "Seuraava eräpäivä (VVVV-KK-PP)",
+    "notesOptional": "Huomautuksia (valinnainen)",
+    "notesPlaceholder": "Eränumero, eläinlääkärin nimi jne.",
+    "addVaccination": "Lisää rokotus",
+    "annualBooster": "Vuosittainen tehostin",
+    "display": "Näyttö",
+    "clock24": "24 tunnin kello",
+    "clock12": "12 tunnin kello",
+    "units": "Yksiköt",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "surfaces": "Kävelypinnat",
+    "surfacesHint": "Käännä jokaiselle pinnalle, jolla kävelet. Turvatarkastukset käyttävät tiukinta tulosta sallituilla pinnoilla.",
+    "notifications": "Ilmoitukset",
+    "notificationsWebNote": "Push-ilmoitukset ovat saatavilla iOS- ja Android-laitteisiin. Käytä mobiilisovellusta kävely- ja lämpöhälytyksiin.",
+    "enableNotifications": "Ota ilmoitukset käyttöön",
+    "heatAlerts": "Korkean lämpötilan hälytykset",
+    "walkReminders": "Kävelyikkunamuistutukset",
+    "conditionAlerts": "Varoitukset kunnon muutoksista",
+    "morningSummary": "Aamun yhteenveto",
+    "privacy": "Yksityisyys",
+    "privacyBody": "Sijaintisi, eläinlääkäritietosi ja koiraprofiilisi pysyvät tällä laitteella. Säätiedot haetaan suoraan Open-Meteosta käyttämällä vain koordinaatteja.",
+    "privacyDisclaimer": "DogSafe tarjoaa turvallisuusarvioita ja yleisiä ensiapuohjeita RVC:n ja RSPCA:n julkisten neuvojen mukaisesti. Se ei korvaa ammattimaista eläinlääkärinhoitoa.",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "contactSupport": "Ota yhteyttä tukeen"
+  },
+  "emergency": {
+    "disclaimer": "🚨 KRIITTINEN VASTUUVAPAUSLAUSEKE: Tämä sovellus tarjoaa vain välittömiä, väliaikaisia ensiapuvaiheita. Se ei korvaa ammattieläinlääkärinhoitoa. Sinun tulee soittaa ja viedä koirasi päivystykseen välittömästi.",
+    "seekImmediateVet": "⚠️ HAKE VÄLITTÖMÄSTI ELÄINHOITOA - Älä viivyttele. Soita eläinlääkärillesi tai ensiapuun nyt ja kuljeta koirasi.",
+    "cardTitle": "Hätäensiapu",
+    "searchPlaceholder": "Etsi hätäneuvoja",
+    "callNearestVets": "Soita lähimmille ensiapueläinlääkärille",
+    "callYourVet": "Soita eläinlääkärillesi",
+    "noResults": "Hätätilanteita ei löytynyt",
+    "callInstead": "Soita välittömästi eläinlääkärille, jos olet huolissasi.",
+    "collapsedHint": "Valitse aihe välittömiä ensiaputoimenpiteitä varten.",
+    "coreRule": "Perussääntö",
+    "emergencyActions": "Hätätoimet",
+    "firstAidProtocol": "Ensiapuprotokolla",
+    "doNotHeading": "❌ ÄLÄ TEE TÄTÄ",
+    "findVet": "📞 Etsi lähin päivystyseläinlääkäri",
+    "backToEmergencies": "Takaisin hätätilanteisiin",
+    "locationForVet": "Sijaintiasi käytetään lähellä olevien ensiapueläinlääkärien etsimiseen.",
+    "openMaps": "Avaa Mapsissa",
+    "share": "Jaa",
+    "locationUnavailable": "Sijainti ei ole käytettävissä",
+    "shareMessage": "DogSafe hätätilanne: Tarvitsen apua eläinlääkärin löytämisessä lähellä {{location}}.",
+    "cpr": {
+      "bodyTypeGuide": "Vartalotyypin opas",
+      "position": "asema",
+      "compressions": "Kompressiot",
+      "cycle": "Kierrä",
+      "cycleSteps": [
+        "30 pakkausta (100-120 bpm)",
+        "2 pelastavaa hengitystä (suusta nenään)",
+        "Toista - vaihda 2 minuutin välein"
+      ]
+    },
+    "dehydration": {
+      "triageHeading": "3-vaiheinen triage-tarkastus",
+      "step": "Vaihe {{number}}",
+      "flagIf": "⚠️ Lippu, jos:",
+      "tapHint": "Napauta jokaista vaihetta, jos varoitusmerkki on näkyvissä."
+    },
+    "topics": {
+      "severe-bleeding": {
+        "title": "Vakava verenvuoto",
+        "summary": "Suora paine ensin — RVC haavanhoitoprotokolla",
+        "coreRule": "Hallitse nestehukkaa välittömästi suoralla paineella.",
+        "actions": [
+          {
+            "title": "Käytä suoraa painetta",
+            "detail": "Käytä puhdasta liinaa, pyyhettä tai steriiliä sideharsoa. Paina tiukasti ja jatkuvasti vähintään 3 täyttä minuuttia."
+          },
+          {
+            "title": "Kerrostusprotokolla",
+            "detail": "Jos verta imeytyy läpi, ÄLÄ poista kangasta. Lisää päälle toinen puhdas kerros ja jatka painamista."
+          },
+          {
+            "title": "Nosta raajaa",
+            "detail": "Jos tassussa tai jalassa on verenvuotoa, nosta se varovasti sydämen tason yläpuolelle verenkierron hidastamiseksi."
+          },
+          {
+            "title": "Sidos hidastaessaan",
+            "detail": "Kääri tiukasti, kun verenvuoto hidastuu. Sinun tulee sovittaa kaksi sormea ​​siteen alle."
+          },
+          {
+            "title": "Valtimoverenvuotovaroitus",
+            "detail": "Jos veri roiskuu tai kirkkaan punaista, käytä maksimipainetta ja mene välittömästi eläinlääkäriin."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ poista kastunutta sidosta (tämä repii pois ja muodostaa hyytymiä).",
+          "ÄLÄ käytä kiristyssidettä, ellei eläinlääkäri neuvo sinua puhelimitse.",
+          "ÄLÄ koettele tai pistele syviä pistohaavoja."
+        ]
+      },
+      "burns-scalds": {
+        "title": "Palovammat ja palovammat",
+        "summary": "Jäähdytä juoksevalla vedellä – älä koskaan käytä jäätä tai voita",
+        "coreRule": "Jäähdytä palovamma nopeasti mutta turvallisesti. Älä käytä kotihoitoa.",
+        "actions": [
+          {
+            "title": "Huuhtelu viileällä vedellä",
+            "detail": "Juota kylmää, puhdasta, hidasta vettä palovamman päälle vähintään 10 minuuttia yhtäjaksoisesti."
+          },
+          {
+            "title": "Peitä löysästi",
+            "detail": "Suojaa jäähdytetty alue puhtaalla, kostealla liinalla tai kalvolla kuljetuksen aikana."
+          },
+          {
+            "title": "Soita eläinlääkärillesi",
+            "detail": "Puhelin eteenpäin – palovammat vaativat ammattimaisen arvioinnin, vaikka ne näyttäisivätkin lieviltä."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ käytä jäätä tai jääkylpyjä (aiheuttaa kudosvaurioita ja shokkia).",
+          "ÄLÄ levitä voita, öljyjä tai voiteita (vangitsee lämpöä sisälle).",
+          "ÄLÄ kiinnitä tiukkoja tai tarttuvia siteitä suoraan palovammaan."
+        ]
+      },
+      "collapse-unconscious": {
+        "title": "Romahdus ja tajuttomuus",
+        "summary": "Pidä paikallaan, lämpimänä ja suojaa selkärankaa – RSPCA-triage",
+        "coreRule": "Pidä koira paikallaan ja lämpimänä. Suojaa selkärankaa.",
+        "actions": [
+          {
+            "title": "Tarkista reagointikyky",
+            "detail": "Soita hellästi heidän nimelleen tai purista varvasta. Huomaa jos he vastaavat ollenkaan."
+          },
+          {
+            "title": "Selkärangan turvallisuus",
+            "detail": "Jos epäilet traumaa, ÄLÄ liikuta koiraa, ellei se ole ehdottoman välttämätöntä."
+          },
+          {
+            "title": "Lautakuljetukset",
+            "detail": "Liu'uta litteä lauta alle, jos sinun on siirrettävä ne autoon."
+          },
+          {
+            "title": "Tyhjennä hengitystiet",
+            "detail": "Vedä kieltä varovasti eteenpäin. Kirkas näkyvä oksentelu tai neste suusta."
+          },
+          {
+            "title": "Palautusasento",
+            "detail": "Jos he ovat tajuttomia, mutta hengittävät, makaa ne kyljellään pää hieman koholla."
+          },
+          {
+            "title": "Estä lämpöhäviö",
+            "detail": "Kääri kevyeen peittoon. Älä käytä ulkoisia lämpöpakkauksia."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ pakota vettä tajuttomaan koiraan.",
+          "ÄLÄ liikuta koiraa putoamisen tai liikenneonnettomuuden jälkeen ilman selkätukea.",
+          "ÄLÄ jätä koiraa yksin edes hetkeksi."
+        ]
+      },
+      "cpr": {
+        "title": "CPR (sydämenpysähdys)",
+        "summary": "30 painallusta, 2 hengitystä — RVC-elvytysopastus",
+        "coreRule": "Vuorottele 30 nopeaa rintakehän painallusta 2 pelastushengityksellä.",
+        "actions": [
+          {
+            "title": "Puristusnopeus",
+            "detail": "Paina 100–120 kertaa minuutissa – sovi \"Staying Alive\" -soittimen rytmiin. Laske tarkalleen 30 painallusta."
+          },
+          {
+            "title": "Pelastushengitys",
+            "detail": "Sulje suusi nenän päälle. Hengitä 2 nopeasti ja tarkkaile rintakehän nousua."
+          },
+          {
+            "title": "Kierrä",
+            "detail": "Toista: 30 painallusta → 2 hengitystä. Vaihda rooleja 2 minuutin välein, jos joku voi auttaa."
+          },
+          {
+            "title": "Kuljetus",
+            "detail": "Jatka elvytystoimintaa kuljetuksen aikana ensiapuun eläinlääkäriin, jos mahdollista."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ lopeta elvytystyötä ennen kuin eläinlääkäri ottaa vallan tai koira alkaa hengittää itsekseen.",
+          "ÄLÄ viivyttele päivystyspoliklinikalle soittamista, kun aloitat kompressioiden."
+        ],
+        "cprBodyTypes": [
+          {
+            "id": "most-dogs",
+            "label": "Suurin osa koirista",
+            "positioning": "Makaa koira oikealle kyljelleen kiinteälle, tasaiselle alustalle.",
+            "compressionTechnique": "Aseta kädet rinnan leveimmälle alueelle. Purista 1/3 - 1/2 rinnan leveydeltä syvälle."
+          },
+          {
+            "id": "barrel-chest",
+            "label": "tynnyririntainen (bulldogit)",
+            "positioning": "Makaa koira selälleen.",
+            "compressionTechnique": "Aseta kädet suoraan rintalastan päälle. Purista 1/3 - 1/2 rinnan leveydeltä."
+          },
+          {
+            "id": "deep-chest",
+            "label": "Syvärintainen (vinttikoira)",
+            "positioning": "Makaa oikealla puolella kiinteällä alustalla.",
+            "compressionTechnique": "Pinoa kädet suoraan sydämen päälle. Purista 1/3 - 1/2 rinnan leveydeltä."
+          },
+          {
+            "id": "small-dogs",
+            "label": "Pienet koirat & pennut",
+            "positioning": "Purista rintakehä toisessa kädessä tai käytä kahta sormea rintalastassa.",
+            "compressionTechnique": "Yhdellä kädellä käärepakkaus – purista rintakehä peukalon ja sormien välissä."
+          }
+        ]
+      },
+      "dehydration": {
+        "title": "Dehydraatiotriage",
+        "summary": "Ihon, ikenien ja kapillaarien täyttötarkistukset – RSPCA-hydraatio-opastus",
+        "coreRule": "Arvioi nesteytys ennen nesteiden tarjoamista. Älä koskaan pakota nesteitä letargiaan tai oksentavaan koiraan.",
+        "actions": [
+          {
+            "title": "Tarjoa vettä hitaasti",
+            "detail": "Anna muutama ruokalusikallinen 15 minuutin välein. Varoita nopeasta nielemisestä."
+          },
+          {
+            "title": "Turvalliset elektrolyytit",
+            "detail": "Maustamaton oraalinen nesteytysliuos tai koiran elektrolyyttijauhe voivat auttaa – kysy ensin eläinlääkäriltäsi."
+          },
+          {
+            "title": "Hakeudu eläinlääkäriin",
+            "detail": "Keskivaikea tai vaikea kuivuminen vaatii suonensisäisiä nesteitä eläinlääkäriltä."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ pakota nesteitä ruiskun kautta, jos koira on unelias tai oksentaa (aspiraatioriski).",
+          "ÄLÄ anna suolaisia liemiä tai ihmisten urheilujuomia ilman eläinlääkärin neuvoja."
+        ],
+        "dehydrationTriage": [
+          {
+            "id": "skin-turgor",
+            "step": "Ihon turgorin testi",
+            "howTo": "Purista naaras niskaan ja vapauta se.",
+            "flagIf": "Iho pysyy teltassa tai vajoaa takaisin hitaasti (yli 2 sekuntia)."
+          },
+          {
+            "id": "crt",
+            "step": "Kapillaarin täyttöaika (CRT)",
+            "howTo": "Paina sormella ikeniä, kunnes ne muuttuvat valkoisiksi, ja vapauta sitten.",
+            "flagIf": "Ienten palautuminen vaaleanpunaisiksi kestää yli 2 sekuntia."
+          },
+          {
+            "id": "gums",
+            "step": "Tarkista tahmeat ikenet",
+            "howTo": "Juosta puhtaalla sormella ikeniä pitkin.",
+            "flagIf": "Ienet tuntuvat kuivilta, tahmeilta tai tahmeilta kostean sijaan."
+          }
+        ]
+      },
+      "heatstroke": {
+        "title": "Lämpöhalvaus (ylikuumeneminen)",
+        "summary": "Jäähdytys ensin, kuljetus toiseksi — RVC-protokolla",
+        "coreRule": "Jäähdytä ensin, kuljetus sitten – nopea jäähdytys säästää ihmishenkiä.",
+        "actions": [
+          {
+            "title": "Siirrä varjoon",
+            "detail": "Vie koira välittömästi pois auringosta tai kuumasta autosta."
+          },
+          {
+            "title": "Jäähdytys ensin, kuljetus sitten",
+            "detail": "Priorisoi nopea jäähdytys ennen kuin siirrät koiran kauas."
+          },
+          {
+            "title": "Huuhtele kylmällä vedellä",
+            "detail": "Kaada kylmää vesijohtovettä kokonaan heidän kehonsa päälle."
+          },
+          {
+            "title": "Luo ilmavirtaus",
+            "detail": "Käytä tuuletinta, ilmastointilaitetta tai manuaalista tuuletinta märällä koiralla."
+          },
+          {
+            "title": "Tarjoa kylmää vettä",
+            "detail": "Tarjoa pieniä kulauksia vettä; älä pakota heitä juomaan."
+          },
+          {
+            "title": "Jäähdytä kuljetuksen aikana",
+            "detail": "Jatka jäähdytystä eläinlääkäriin kuljetuksen aikana."
+          },
+          {
+            "title": "Soita eläinlääkärille matkalla",
+            "detail": "Soita etukäteen, jotta klinikka voi valmistautua saapumiseen."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ kääri koiraa kosteisiin pyyhkeisiin (tämä vangitsee lämpöä).",
+          "ÄLÄ käytä jääkuutiokylpyjä (verisuonet supistuvat ja hidastavat sisäistä jäähtymistä).",
+          "ÄLÄ pakota vettä tajuttoman koiran kurkkuun."
+        ]
+      },
+      "snake-bite": {
+        "title": "Käärmeen purema (lisääjä)",
+        "summary": "Pysy paikallaan, soita eläinlääkärille matkalla — RSPCA/PDSA-protokolla",
+        "coreRule": "Pidä koira paikallaan hidastaaksesi myrkyn leviämistä.",
+        "actions": [
+          {
+            "title": "Pysy täysin paikallaan",
+            "detail": "Kanna koirasi autoon, jotta myrkky ei pääse kiertämään."
+          },
+          {
+            "title": "Irrota kaulukset",
+            "detail": "Ota kaulukset tai valjaat pois, jos purema on kasvoissa tai kaulassa."
+          },
+          {
+            "title": "Pidä haava matalana",
+            "detail": "Jos mahdollista, pidä purentakohta sydämen tason alapuolella."
+          },
+          {
+            "title": "Soita eläinlääkärille reitin varrella",
+            "detail": "Soita eteenpäin, jotta klinikka voi valmistaa antimyrkkyä."
+          },
+          {
+            "title": "Ota valokuva",
+            "detail": "Jos turvassa, valokuvaa käärme kaukaa eläinlääkäriä varten."
+          },
+          {
+            "title": "Huomaa aika",
+            "detail": "Kerro eläinlääkärille tarkalleen, milloin purema tapahtui."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ kiinnitä kiristyssidettä tai tiukkaa sidettä.",
+          "ÄLÄ leikkaa haavaa tai ime myrkkyä.",
+          "ÄLÄ pese puremakohtaa (jäännösmyrkky auttaa tunnistamaan käärmeen)."
+        ]
+      },
+      "insect-stings": {
+        "title": "Hyönteisten puremat/pistot",
+        "summary": "Scrape Stinger, jääpakkaus, seurata hengitystä",
+        "coreRule": "Poista pistin puristamatta lisää myrkkyä sisään.",
+        "actions": [
+          {
+            "title": "Siirry turvaan",
+            "detail": "Poistu alueelta uusien pistosten välttämiseksi."
+          },
+          {
+            "title": "Kaavi pistooli",
+            "detail": "Käytä luottokorttia mehiläisenpiston poistamiseen; älä purista sitä."
+          },
+          {
+            "title": "Levitä jääpakkaus",
+            "detail": "Kääri pakastevihannekset pyyhkeeseen ja levitä turvotuksen helpottamiseksi."
+          },
+          {
+            "title": "Tarkkaile hengitystä",
+            "detail": "Varo äkillistä kasvojen turvotusta tai hengitysvaikeuksia."
+          },
+          {
+            "title": "Soita eläinlääkärille lääkkeitä varten",
+            "detail": "Ota yhteyttä eläinlääkäriin saadaksesi neuvoja asianmukaisesta antihistamiinin käytöstä."
+          },
+          {
+            "title": "Mene heti, jos turvotus leviää",
+            "detail": "Kasvojen turvotus tai hengityksen vinkuminen vaatii kiireellistä eläinlääkärin hoitoa."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ käytä pinsettejä pistoksen vetämiseen (tämä puristaa lisää myrkkyä sisään)."
+        ]
+      },
+      "tick-bites": {
+        "title": "Punkkien puremat",
+        "summary": "Kierrä ja poista, puhdista, tarkkaile sairauden varalta",
+        "coreRule": "Poista punkki siististi puristamatta sen vartaloa.",
+        "actions": [
+          {
+            "title": "Käytä rastityökalua",
+            "detail": "Kierrä ja vedä ylöspäin käyttämällä erityistä punkinpoistotyökalua."
+          },
+          {
+            "title": "Vedä suoraan ylös",
+            "detail": "Jos käytät hienoja pinsettejä, tartu läheltä ihoa ja vedä suoraan."
+          },
+          {
+            "title": "Puhdista alue",
+            "detail": "Pese puremakohta lemmikkieläimille turvallisella antiseptisellä aineella tai miedolla saippualla."
+          },
+          {
+            "title": "Säästä rasti",
+            "detail": "Aseta se suljettuun astiaan siltä varalta, että eläinlääkärin on testattava se."
+          },
+          {
+            "title": "Valvo sairauden varalta",
+            "detail": "Varo letargiaa, ontumista tai kuumetta seuraavien viikkojen aikana."
+          },
+          {
+            "title": "Ota yhteyttä eläinlääkäriisi",
+            "detail": "Ilmoita punkin puremista, jos koirasi vaikuttaa huonolta jälkeenpäin."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ purista, polta tai peitä punkkia vaseliinilla (tämä pakottaa myrkkyjä koiran sisään)."
+        ]
+      },
+      "dog-bite-wounds": {
+        "title": "Koiran puremat haavat",
+        "summary": "Paine, rauhallinen, eläinlääkäri syviin haavoihin",
+        "coreRule": "Käytä lujaa painetta verenvuodon hillitsemiseksi puremahaavoista.",
+        "actions": [
+          {
+            "title": "Käytä lujaa painetta",
+            "detail": "Käytä puhdasta pyyhettä painaaksesi verta vuotavia haavoja 3 minuutin ajan."
+          },
+          {
+            "title": "Pese pienet viillot",
+            "detail": "Puhdista matalat haavat miedolla saippualla ja lämpimällä vedellä."
+          },
+          {
+            "title": "Pysy rauhallisena",
+            "detail": "Pidä koira paikallaan alentaaksesi verenpainetta ja verenvuotoa."
+          },
+          {
+            "title": "Tarkista syvyys",
+            "detail": "Syvät pistot ja repeämät vaativat eläinlääkärin – bakteerit jäävät helposti loukkuun."
+          },
+          {
+            "title": "Soita eläinlääkärillesi",
+            "detail": "Puremahaavat tarvitsevat usein antibiootteja, vaikka ne näyttävät pieniltä."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ pistele tai mittaa syviä pistohaavoja.",
+          "ÄLÄ käytä ihmisille tarkoitettuja antiseptisiä voiteita tai kemikaaleja."
+        ]
+      },
+      "poisoning": {
+        "title": "Nieleminen / Myrkytys",
+        "summary": "Tunnista myrkky, soita välittömästi eläinlääkärille",
+        "coreRule": "Tunnista, mitä söit, ja soita eläinlääkärillesi ennen kuin teet mitään muuta.",
+        "actions": [
+          {
+            "title": "Tunnista myrkky",
+            "detail": "Etsi heti paketin, kääreen tai kasvin nimi."
+          },
+          {
+            "title": "Arvioi summa",
+            "detail": "Selvitä, kuinka paljon koira söi ja milloin se tapahtui."
+          },
+          {
+            "title": "Soita välittömästi eläinlääkärille",
+            "detail": "Anna tiedot eläinlääkärille ennen kuin lähdet kotoa."
+          },
+          {
+            "title": "Kerää näyte",
+            "detail": "Vie kaikki pakkaukset tai jäljelle jäänyt kasvimateriaali klinikalle."
+          },
+          {
+            "title": "Ota mukaan oksennusnäyte",
+            "detail": "Ota näyte, jos koira on jo oksentanut."
+          },
+          {
+            "title": "Älä odota",
+            "detail": "Monet toksiinit tarvitsevat hoitoa ennen oireiden ilmaantumista."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ oksennuta, ellei eläinlääkäri erityisesti kehota sinua tekemään niin.",
+          "ÄLÄ anna maitoa, suolavettä tai kotihoitoa.",
+          "ÄLÄ odota oireiden ilmaantumista ennen kuin toimit."
+        ]
+      },
+      "choking": {
+        "title": "Tukehtuminen",
+        "summary": "Suu auki, rinta työntö, mene eläinlääkäriin",
+        "coreRule": "Vapauta hengitystiet vain, jos näet kohteen.",
+        "actions": [
+          {
+            "title": "Avaa suu",
+            "detail": "Vedä leuat turvallisesti erilleen tarkistaaksesi, onko näkyvissä esineitä."
+          },
+          {
+            "title": "Pyyhkäise objektia",
+            "detail": "Käytä sormiasi pyyhkäisyllä vain, jos esine on löysällä."
+          },
+          {
+            "title": "Suorita rintatyöntöjä",
+            "detail": "Aseta kädet rintakehän molemmille puolille ja purista voimakkaasti sisäänpäin."
+          },
+          {
+            "title": "Käytä painovoimaa (pienet koirat)",
+            "detail": "Nosta pieniä koiria niiden takajaloista, jotta painovoima auttaa irrottamaan esineitä."
+          },
+          {
+            "title": "Mene heti eläinlääkäriin",
+            "detail": "Mene päivystykseen, vaikka esine irtoaa."
+          },
+          {
+            "title": "Puhelin matkalla",
+            "detail": "Soita etukäteen, jotta eläinlääkäri voi tarkistaa hengitystievauriot."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ työnnä sormiasi suoraan kurkkuun (tämä pakottaa esineen syvemmälle).",
+          "ÄLÄ vedä tikkua ulos, jos se on pudonnut kurkkuun.",
+          "ÄLÄ jätä koiraa yksin hetkeksikään."
+        ]
+      },
+      "seasonal-risks": {
+        "title": "Alabama Rot & Sinilevät",
+        "summary": "Mutapesu, vältä myrkyllistä vettä – kausiluonteinen ehkäisy",
+        "coreRule": "Pese muta pois metsässä kävelyn jälkeen ja vältä seisovaa vettä.",
+        "actions": [
+          {
+            "title": "Pese muta pois",
+            "detail": "Pese kaikki metsämaan muta pois koiraltasi heti kävelyn jälkeen."
+          },
+          {
+            "title": "Tarkista haavaumien varalta",
+            "detail": "Tarkista säännöllisesti tassut, jalat ja vatsa selittämättömien ihohaavojen varalta."
+          },
+          {
+            "title": "Tarkkaile munuaisia",
+            "detail": "Varo äkillistä oksentelua, letargiaa tai ruokahaluttomuutta."
+          },
+          {
+            "title": "Vältä myrkyllisiä järviä",
+            "detail": "Pidä koirat poissa vedestä vihreillä hiutaleilla tai ruskealla vaahdolla."
+          },
+          {
+            "title": "Huuhtele välittömästi",
+            "detail": "Pese koira puhtaalla vedellä, jos se koskettaa leviä."
+          },
+          {
+            "title": "Varo romahtamista",
+            "detail": "Hakeudu välittömästi eläinlääkäriin, jos koira nykii, oksentaa tai romahtaa."
+          }
+        ],
+        "doNot": [
+          "ÄLÄ anna koirasi nuolla turkkiaan tai tassujaan kävellettyään syvän talven mudan läpi.",
+          "ÄLÄ anna koirasi juoda seisovasta vedestä tai järvistä, joissa on näkyvää vaahtoa."
+        ]
+      }
+    }
+  },
+  "vaccination": {
+    "reminderTitle": "Muistutukset rokotuksista",
+    "dueToday": "{{name}} erääntyy tänään",
+    "dueInDays": "{{name}} erääntyy {{days}} päivän kuluttua",
+    "overdue": "{{name}} on {{days}} päivää myöhässä",
+    "moreInSettings": "Hallinnoi rokotuksia asetuksissa"
+  },
+  "verdict": {
+    "safeToWalk": "Turvallista kävellä",
+    "useCaution": "Ole varovainen",
+    "notSafe": "Ei turvallista kävellä",
+    "householdSummary": "{{safe}} turvallinen · {{caution}} varoitus · {{unsafe}} ei ole turvallista"
+  }
+}

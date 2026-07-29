@@ -21,6 +21,7 @@ const baseSettings: AppSettings = {
   walkWindowAlertsEnabled: true,
   conditionChangeAlertsEnabled: true,
   morningSummaryEnabled: true,
+  languagePreference: 'auto',
   vaccinations: [],
 };
 

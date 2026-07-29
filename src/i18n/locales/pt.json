@@ -1,0 +1,617 @@
+{
+  "tabs": {
+    "home": "Página inicial",
+    "walkTimes": "Tempos de caminhada",
+    "log": "Registro",
+    "logHeader": "Registro de caminhada",
+    "dogs": "Cães",
+    "settings": "Configurações"
+  },
+  "common": {
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "delete": "Excluir",
+    "copy": "Copiar",
+    "today": "Hoje",
+    "remove": "Remover",
+    "add": "Adicionar"
+  },
+  "language": {
+    "title": "Idioma",
+    "auto": "Automático (idioma do dispositivo)",
+    "en": "Inglês",
+    "de": "Alemão",
+    "fr": "Francês",
+    "es": "Espanhol",
+    "it": "Italiano",
+    "pt": "Português",
+    "da": "Dinamarquês",
+    "fi": "Finlandês",
+    "sv": "Sueco"
+  },
+  "home": {
+    "title": "DogSafe",
+    "location": "Localização",
+    "detectingLocation": "Detectando sua localização…",
+    "useGps": "Usar localização GPS",
+    "searchCity": "Procure uma cidade",
+    "yourDogs": "Seus cães",
+    "addFirstDog": "Adicione seu primeiro cachorro",
+    "currentConditions": "Condições atuais",
+    "air": "Temperatura do ar",
+    "feelsLike": "Parece",
+    "humidity": "Umidade",
+    "wind": "Vento",
+    "updated": "Atualizado",
+    "updating": "Atualizando…",
+    "lastUpdatedRefreshing": "Última atualização {{time}} · Atualizando…",
+    "handTestTitle": "Teste manual de pavimento",
+    "handTestBody": "Coloque as costas da mão na calçada por 7 segundos. Se estiver quente demais para segurar, está quente demais para as patas."
+  },
+  "settings": {
+    "title": "Configurações",
+    "registeredVet": "Seu veterinário registrado",
+    "vetHint": "Salvo no seu dispositivo para discagem rápida durante emergências. Com base nas orientações do RVC para entrar em contato com seu consultório imediatamente em caso de emergência.",
+    "practiceName": "Nome da prática",
+    "practiceNamePlaceholder": "por exemplo Centro Veterinário Oak Tree",
+    "phoneNumber": "Número de telefone",
+    "phoneNumberPlaceholder": "por exemplo 01234 567890",
+    "address": "Endereço",
+    "addressPlaceholder": "Rua, cidade, código postal",
+    "vaccinations": "Vacinações",
+    "vaccinationsHint": "Registre a última e a próxima data de vencimento (AAAA-MM-DD). Os lembretes aparecem na página inicial no prazo de 7 dias.",
+    "vaccinationName": "Nome da vacinação",
+    "vaccinationNamePlaceholder": "por exemplo Tosse do canil, raiva",
+    "lastGiven": "Último fornecido (AAAA-MM-DD)",
+    "nextDue": "Próximo vencimento (AAAA-MM-DD)",
+    "notesOptional": "Notas (opcional)",
+    "notesPlaceholder": "Número do lote, nome do veterinário, etc.",
+    "addVaccination": "Adicionar vacinação",
+    "annualBooster": "Reforço anual",
+    "display": "Exibição",
+    "clock24": "Relógio de 24 horas",
+    "clock12": "Relógio de 12 horas",
+    "units": "Unidades",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "surfaces": "Superfícies de caminhada",
+    "surfacesHint": "Ligue todas as superfícies em que você pisar. As verificações de segurança usam o resultado mais rigoroso em todas as superfícies habilitadas.",
+    "notifications": "Notificações",
+    "notificationsWebNote": "Notificações push estão disponíveis em iOS e Android. Use o aplicativo móvel para alertas de caminhada e calor.",
+    "enableNotifications": "Habilitar notificações",
+    "heatAlerts": "Alertas de alta temperatura",
+    "walkReminders": "Lembretes de janela de caminhada",
+    "conditionAlerts": "Alertas de mudança de condição",
+    "morningSummary": "Resumo da manhã",
+    "privacy": "Privacidade",
+    "privacyBody": "Sua localização, detalhes do veterinário e perfis de cães permanecem neste dispositivo. Os dados meteorológicos são obtidos diretamente do Open-Meteo usando apenas coordenadas.",
+    "privacyDisclaimer": "DogSafe fornece estimativas de segurança e orientações gerais de primeiros socorros alinhadas com os conselhos públicos RVC e RSPCA. Não é um substituto para cuidados veterinários profissionais.",
+    "privacyPolicy": "Política de Privacidade",
+    "contactSupport": "Contate o suporte"
+  },
+  "emergency": {
+    "disclaimer": "🚨 AVISO LEGAL CRÍTICO: Este aplicativo fornece apenas etapas de primeiros socorros imediatas e temporárias. Não substitui o cuidado veterinário profissional. Você deve ligar e transportar seu cão para um veterinário de emergência imediatamente.",
+    "seekImmediateVet": "⚠️ PROCURE CUIDADOS VETERINÁRIOS IMEDIATOS - Não demore. Ligue agora para o seu veterinário ou clínica de emergência e transporte o seu cão.",
+    "cardTitle": "Primeiros socorros de emergência",
+    "searchPlaceholder": "Pesquise conselhos de emergência",
+    "callNearestVets": "Ligue para os veterinários de emergência mais próximos",
+    "callYourVet": "Ligue para o seu veterinário",
+    "noResults": "Nenhum tópico de emergência encontrado",
+    "callInstead": "Chame um veterinário imediatamente se estiver preocupado.",
+    "collapsedHint": "Selecione um tópico para etapas imediatas de primeiros socorros.",
+    "coreRule": "Regra central",
+    "emergencyActions": "Ações emergenciais",
+    "firstAidProtocol": "Protocolo de primeiros socorros",
+    "doNotHeading": "❌NÃO FAÇA ISSO",
+    "findVet": "📞 Encontre o veterinário de emergência mais próximo",
+    "backToEmergencies": "De volta às emergências",
+    "locationForVet": "Sua localização é usada para encontrar veterinários de emergência próximos.",
+    "openMaps": "Abrir no Mapas",
+    "share": "Compartilhar",
+    "locationUnavailable": "Local indisponível",
+    "shareMessage": "Emergência DogSafe: preciso de ajuda para encontrar um veterinário perto de {{location}}.",
+    "cpr": {
+      "bodyTypeGuide": "Guia de tipo de corpo",
+      "position": "Posição",
+      "compressions": "Compressões",
+      "cycle": "Ciclo",
+      "cycleSteps": [
+        "30 compressões (100–120 bpm)",
+        "2 respirações de resgate (boca-nariz)",
+        "Repita – troque a cada 2 minutos"
+      ]
+    },
+    "dehydration": {
+      "triageHeading": "Verificação de triagem em três etapas",
+      "step": "Etapa {{number}}",
+      "flagIf": "⚠️ Sinalize se:",
+      "tapHint": "Toque em cada etapa se o sinal de alerta estiver presente."
+    },
+    "topics": {
+      "severe-bleeding": {
+        "title": "Sangramento grave",
+        "summary": "Pressão direta primeiro – protocolo de tratamento de feridas RVC",
+        "coreRule": "Controle a perda de líquidos imediatamente através de pressão direta.",
+        "actions": [
+          {
+            "title": "Aplique pressão direta",
+            "detail": "Use um pano limpo, toalha ou gaze estéril. Pressione firme e continuamente por pelo menos 3 minutos completos."
+          },
+          {
+            "title": "Protocolo de camadas",
+            "detail": "Se o sangue penetrar, NÃO remova o pano. Adicione uma segunda camada limpa por cima e continue pressionando."
+          },
+          {
+            "title": "Eleve o membro",
+            "detail": "Se o sangramento ocorrer em uma pata ou perna, levante-o suavemente acima do nível do coração para diminuir o fluxo sanguíneo."
+          },
+          {
+            "title": "Bandagem ao desacelerar",
+            "detail": "Enrole firmemente quando o sangramento diminuir. Você deve colocar dois dedos sob o curativo."
+          },
+          {
+            "title": "Aviso de sangramento arterial",
+            "detail": "Se o sangue estiver jorrando ou vermelho brilhante, aplique pressão máxima e vá ao veterinário imediatamente."
+          }
+        ],
+        "doNot": [
+          "NÃO remova curativos encharcados (isso rasga formando coágulos).",
+          "NÃO use torniquete, a menos que um veterinário o instrua por telefone.",
+          "NÃO sonde ou cutuque feridas profundas."
+        ]
+      },
+      "burns-scalds": {
+        "title": "Queimaduras e escaldaduras",
+        "summary": "Deixe esfriar com água corrente – nunca use gelo ou manteiga",
+        "coreRule": "Resfrie a queimadura rapidamente, mas com segurança. Não aplique remédios caseiros.",
+        "actions": [
+          {
+            "title": "Descarga de água fria",
+            "detail": "Deixe correr água fria, limpa e lenta sobre a queimadura por pelo menos 10 minutos contínuos."
+          },
+          {
+            "title": "Cubra frouxamente",
+            "detail": "Proteja a área resfriada com um pano limpo e úmido ou filme plástico durante o transporte."
+          },
+          {
+            "title": "Ligue para o seu veterinário",
+            "detail": "Telefone com antecedência – as queimaduras precisam de avaliação profissional, mesmo que pareçam leves."
+          }
+        ],
+        "doNot": [
+          "NÃO use gelo ou banhos de gelo (causa danos nos tecidos e choque).",
+          "NÃO aplique manteiga, óleos ou pomadas (retém o calor no interior).",
+          "NÃO aplique bandagens apertadas ou adesivas diretamente na queimadura."
+        ]
+      },
+      "collapse-unconscious": {
+        "title": "Colapso e Inconsciência",
+        "summary": "Mantenha-se imóvel, aquecido e proteja a coluna vertebral – triagem RSPCA",
+        "coreRule": "Mantenha o cachorro quieto e aquecido. Proteja a coluna.",
+        "actions": [
+          {
+            "title": "Verifique a capacidade de resposta",
+            "detail": "Chame seu nome suavemente ou aperte um dedo do pé. Observe se eles respondem."
+          },
+          {
+            "title": "Segurança da coluna",
+            "detail": "Se houver suspeita de trauma, NÃO mova o cão, a menos que seja absolutamente necessário."
+          },
+          {
+            "title": "Transporte de bordo",
+            "detail": "Deslize uma placa plana por baixo se precisar movê-los para o carro."
+          },
+          {
+            "title": "Limpe as vias aéreas",
+            "detail": "Puxe suavemente a língua para frente. Limpe o vômito ou líquido visível da boca."
+          },
+          {
+            "title": "Posição de recuperação",
+            "detail": "Se estiver inconsciente, mas respirando, deite-o de lado com a cabeça ligeiramente levantada."
+          },
+          {
+            "title": "Evitar a perda de calor",
+            "detail": "Enrole em um cobertor leve. Não use bolsas térmicas externas."
+          }
+        ],
+        "doNot": [
+          "NÃO force a entrada de água em um cão inconsciente.",
+          "NÃO mova um cão após uma queda ou acidente de viação sem apoio para a coluna.",
+          "NÃO deixe o cachorro sozinho nem por um momento."
+        ]
+      },
+      "cpr": {
+        "title": "RCP (parada cardíaca)",
+        "summary": "30 compressões, 2 respirações — orientação de reanimação RVC",
+        "coreRule": "Alterne 30 compressões torácicas rápidas com 2 respirações de resgate.",
+        "actions": [
+          {
+            "title": "Taxa de compressão",
+            "detail": "Empurre 100–120 vezes por minuto – combine o ritmo de “Staying Alive”. Conte exatamente 30 compressões."
+          },
+          {
+            "title": "Respirações de resgate",
+            "detail": "Sele a boca sobre o nariz. Faça 2 respirações rápidas e observe a elevação do peito."
+          },
+          {
+            "title": "Ciclo",
+            "detail": "Repita: 30 compressões → 2 respirações. Troque de papéis a cada 2 minutos se alguém puder ajudar."
+          },
+          {
+            "title": "Transporte",
+            "detail": "Continue a RCP durante o transporte para o veterinário de emergência, se possível."
+          }
+        ],
+        "doNot": [
+          "NÃO interrompa a RCP até que um veterinário assuma o controle ou o cão comece a respirar por conta própria.",
+          "NÃO demore a ligar para a clínica de emergência ao iniciar as compressões."
+        ],
+        "cprBodyTypes": [
+          {
+            "id": "most-dogs",
+            "label": "A maioria dos cães",
+            "positioning": "Deite o cão sobre o lado direito sobre uma superfície firme e plana.",
+            "compressionTechnique": "Coloque as mãos na parte mais larga do peito. Comprima 1/3 a 1/2 da largura do peito profundamente."
+          },
+          {
+            "id": "barrel-chest",
+            "label": "Peito barril (Bulldogs)",
+            "positioning": "Deite o cachorro de costas.",
+            "compressionTechnique": "Coloque as mãos diretamente sobre o esterno. Comprima 1/3 a 1/2 da largura do peito."
+          },
+          {
+            "id": "deep-chest",
+            "label": "Peito profundo (Galgos)",
+            "positioning": "Deite-se do lado direito sobre uma superfície firme.",
+            "compressionTechnique": "Empilhe as mãos diretamente sobre o coração. Comprima 1/3 a 1/2 da largura do peito."
+          },
+          {
+            "id": "small-dogs",
+            "label": "Cães pequenos e filhotes",
+            "positioning": "Segure o peito com uma das mãos ou use dois dedos no esterno.",
+            "compressionTechnique": "Compressão envolvente com uma mão – aperte o peito entre o polegar e os dedos."
+          }
+        ]
+      },
+      "dehydration": {
+        "title": "Triagem de desidratação",
+        "summary": "Verificações de pele, gengivas e recarga capilar – orientação de hidratação da RSPCA",
+        "coreRule": "Avalie a hidratação antes de oferecer líquidos. Nunca force líquidos em um cão letárgico ou com vômito.",
+        "actions": [
+          {
+            "title": "Ofereça água aos poucos",
+            "detail": "Dê algumas colheres de sopa a cada 15 minutos. Alertar contra engolir rapidamente."
+          },
+          {
+            "title": "Eletrólitos seguros",
+            "detail": "Solução de reidratação oral sem sabor ou pó eletrolítico canino pode ajudar – pergunte primeiro ao seu veterinário."
+          },
+          {
+            "title": "Procure atendimento veterinário",
+            "detail": "A desidratação moderada ou grave requer fluidos intravenosos de um veterinário."
+          }
+        ],
+        "doNot": [
+          "NÃO force líquidos através da seringa se o cão estiver letárgico ou vomitando (risco de aspiração).",
+          "NÃO dê caldos salgados ou bebidas esportivas humanas sem orientação do veterinário."
+        ],
+        "dehydrationTriage": [
+          {
+            "id": "skin-turgor",
+            "step": "Teste de turgor cutâneo",
+            "howTo": "Aperte a nuca na nuca e solte.",
+            "flagIf": "A pele fica tensa ou afunda lentamente (mais de 2 segundos)."
+          },
+          {
+            "id": "crt",
+            "step": "Tempo de recarga capilar (CRT)",
+            "howTo": "Pressione um dedo nas gengivas até ficarem brancas e depois solte.",
+            "flagIf": "As gengivas demoram mais de 2 segundos para voltar ao rosa."
+          },
+          {
+            "id": "gums",
+            "step": "Verificação de gengivas pegajosas",
+            "howTo": "Passe um dedo limpo ao longo das gengivas.",
+            "flagIf": "As gengivas ficam secas, pegajosas ou pegajosas em vez de úmidas."
+          }
+        ]
+      },
+      "heatstroke": {
+        "title": "Insolação (superaquecimento)",
+        "summary": "Legal primeiro, transporte depois - protocolo RVC",
+        "coreRule": "Resfrie primeiro, transporte depois – o resfriamento rápido salva vidas.",
+        "actions": [
+          {
+            "title": "Vá para a sombra",
+            "detail": "Tire o cachorro do sol ou do carro quente imediatamente."
+          },
+          {
+            "title": "Legal primeiro, transporte depois",
+            "detail": "Priorize o resfriamento rápido antes de levar o cão para longe."
+          },
+          {
+            "title": "Mergulhe com água fria",
+            "detail": "Despeje água fria da torneira inteiramente sobre o corpo."
+          },
+          {
+            "title": "Crie fluxo de ar",
+            "detail": "Use um ventilador, ar condicionado ou ventilador manual no cachorro molhado."
+          },
+          {
+            "title": "Ofereça água fria",
+            "detail": "Forneça pequenos goles de água; não os force a beber."
+          },
+          {
+            "title": "Mantenha o resfriamento durante o transporte",
+            "detail": "Continue as medidas de resfriamento durante o transporte ao veterinário."
+          },
+          {
+            "title": "Ligue para o veterinário no caminho",
+            "detail": "Ligue com antecedência para que a clínica possa se preparar para a chegada."
+          }
+        ],
+        "doNot": [
+          "NÃO enrole o cachorro em toalhas molhadas (isso retém o calor).",
+          "NÃO use banhos de cubos de gelo (os vasos sanguíneos se contraem e o resfriamento interno lento).",
+          "NÃO force a água pela garganta de um cão inconsciente."
+        ]
+      },
+      "snake-bite": {
+        "title": "Mordida de Cobra (Adicionador)",
+        "summary": "Fique quieto, ligue para o veterinário no caminho – protocolo RSPCA / PDSA",
+        "coreRule": "Mantenha o cachorro imóvel para retardar a propagação do veneno.",
+        "actions": [
+          {
+            "title": "Fique perfeitamente imóvel",
+            "detail": "Leve seu cachorro até o carro para impedir a circulação do veneno."
+          },
+          {
+            "title": "Remover coleiras",
+            "detail": "Retire coleiras ou arneses se a mordida for no rosto ou pescoço."
+          },
+          {
+            "title": "Mantenha o ferimento baixo",
+            "detail": "Se possível, mantenha o local da picada abaixo do nível do coração."
+          },
+          {
+            "title": "Ligue para o veterinário no caminho",
+            "detail": "Telefone com antecedência para que a clínica possa preparar o antiveneno."
+          },
+          {
+            "title": "Tire uma foto",
+            "detail": "Se for seguro, fotografe a cobra à distância para o veterinário."
+          },
+          {
+            "title": "Observe a hora",
+            "detail": "Informe ao veterinário exatamente quando a mordida aconteceu."
+          }
+        ],
+        "doNot": [
+          "NÃO aplique torniquete ou curativo apertado.",
+          "NÃO corte a ferida nem aspire o veneno.",
+          "NÃO lave o local da picada (o veneno residual ajuda a identificar a cobra)."
+        ]
+      },
+      "insect-stings": {
+        "title": "Picadas/picadas de insetos",
+        "summary": "Raspe o ferrão, bolsa de gelo, monitore a respiração",
+        "coreRule": "Remova o ferrão sem colocar mais veneno.",
+        "actions": [
+          {
+            "title": "Mova-se para a segurança",
+            "detail": "Deixe a área para evitar novas picadas."
+          },
+          {
+            "title": "Raspe o ferrão",
+            "detail": "Use um cartão de crédito para raspar o ferrão de uma abelha; não aperte."
+          },
+          {
+            "title": "Aplicar bolsa de gelo",
+            "detail": "Enrole os vegetais congelados em uma toalha e aplique para aliviar o inchaço."
+          },
+          {
+            "title": "Monitore a respiração",
+            "detail": "Fique atento a inchaço facial repentino ou dificuldades respiratórias."
+          },
+          {
+            "title": "Ligue para o veterinário para obter remédios",
+            "detail": "Contate um veterinário para aconselhamento sobre o uso adequado de anti-histamínicos."
+          },
+          {
+            "title": "Vá imediatamente se o inchaço se espalhar",
+            "detail": "Inchaço facial ou chiado no peito precisam de cuidados veterinários urgentes."
+          }
+        ],
+        "doNot": [
+          "NÃO use pinças para puxar o ferrão (isso injeta mais veneno)."
+        ]
+      },
+      "tick-bites": {
+        "title": "Picadas de carrapato",
+        "summary": "Torça e remova, limpe, monitore doenças",
+        "coreRule": "Remova o carrapato de forma limpa, sem apertar seu corpo.",
+        "actions": [
+          {
+            "title": "Use uma ferramenta de marcação",
+            "detail": "Torça e puxe para cima usando uma ferramenta dedicada para remoção de carrapatos."
+          },
+          {
+            "title": "Puxe para cima",
+            "detail": "Se estiver usando uma pinça fina, segure perto da pele e puxe em linha reta."
+          },
+          {
+            "title": "Limpe a área",
+            "detail": "Lave o local da picada com anti-séptico próprio para animais de estimação ou sabão neutro."
+          },
+          {
+            "title": "Salve o carrapato",
+            "detail": "Coloque-o em um recipiente lacrado caso o veterinário precise testá-lo."
+          },
+          {
+            "title": "Monitorar doenças",
+            "detail": "Fique atento para letargia, claudicação ou febre nas próximas semanas."
+          },
+          {
+            "title": "Contate seu veterinário",
+            "detail": "Relate picadas de carrapato se seu cão parecer indisposto depois."
+          }
+        ],
+        "doNot": [
+          "NÃO esprema, queime ou cubra o carrapato com vaselina (isso força a entrada de toxinas no cão)."
+        ]
+      },
+      "dog-bite-wounds": {
+        "title": "Feridas por mordidas de cachorro",
+        "summary": "Pressão, calma, veterinário para feridas profundas",
+        "coreRule": "Aplique pressão firme para controlar o sangramento de feridas causadas por mordidas.",
+        "actions": [
+          {
+            "title": "Aplique pressão firme",
+            "detail": "Use uma toalha limpa para pressionar as feridas sangrando por 3 minutos."
+          },
+          {
+            "title": "Lave pequenos cortes",
+            "detail": "Limpe feridas superficiais com sabão neutro e água morna."
+          },
+          {
+            "title": "Mantenha a calma",
+            "detail": "Mantenha o cão parado para reduzir a pressão arterial e o sangramento."
+          },
+          {
+            "title": "Verifique a profundidade",
+            "detail": "Furos profundos e rasgos precisam de um veterinário – as bactérias são facilmente capturadas."
+          },
+          {
+            "title": "Ligue para o seu veterinário",
+            "detail": "As feridas causadas por mordidas geralmente precisam de antibióticos, mesmo que pareçam pequenas."
+          }
+        ],
+        "doNot": [
+          "NÃO cutuque ou investigue feridas profundas.",
+          "NÃO aplique cremes ou produtos químicos anti-sépticos humanos."
+        ]
+      },
+      "poisoning": {
+        "title": "Ingestão / Envenenamento",
+        "summary": "Identifique o veneno, ligue para o veterinário imediatamente",
+        "coreRule": "Identifique o que foi comido e ligue para o seu veterinário antes de fazer qualquer outra coisa.",
+        "actions": [
+          {
+            "title": "Identifique o veneno",
+            "detail": "Encontre o pacote, invólucro ou nome da planta imediatamente."
+          },
+          {
+            "title": "Estime o valor",
+            "detail": "Descubra quanto o cachorro comeu e quando isso aconteceu."
+          },
+          {
+            "title": "Ligue para o veterinário imediatamente",
+            "detail": "Forneça os detalhes ao veterinário antes de sair de casa."
+          },
+          {
+            "title": "Colete uma amostra",
+            "detail": "Leve qualquer embalagem ou material vegetal restante para a clínica."
+          },
+          {
+            "title": "Traga amostra de vômito",
+            "detail": "Colete uma amostra se o cão já tiver vomitado."
+          },
+          {
+            "title": "Não espere",
+            "detail": "Muitas toxinas precisam de tratamento antes que os sintomas apareçam."
+          }
+        ],
+        "doNot": [
+          "NÃO induza o vômito, a menos que um veterinário lhe diga especificamente para fazê-lo.",
+          "NÃO dê leite, água salgada ou remédios caseiros.",
+          "NÃO espere que os sintomas apareçam antes de agir."
+        ]
+      },
+      "choking": {
+        "title": "Sufocando",
+        "summary": "Boca aberta, estocadas no peito, vá ao veterinário",
+        "coreRule": "Desobstrua as vias aéreas somente se puder ver o objeto.",
+        "actions": [
+          {
+            "title": "Abra a boca",
+            "detail": "Separe as mandíbulas com segurança para verificar se há um objeto visível."
+          },
+          {
+            "title": "Passe o objeto",
+            "detail": "Use os dedos em movimentos de varredura somente se o objeto estiver solto."
+          },
+          {
+            "title": "Execute estocadas no peito",
+            "detail": "Coloque as mãos em ambos os lados da caixa torácica e aperte fortemente para dentro."
+          },
+          {
+            "title": "Use a gravidade (cães pequenos)",
+            "detail": "Levante os cães pequenos pelas patas traseiras para permitir que a gravidade ajude a desalojar os objetos."
+          },
+          {
+            "title": "Vá ao veterinário imediatamente",
+            "detail": "Viaje para a clínica de emergência mesmo que o objeto se desaloje."
+          },
+          {
+            "title": "Telefone no caminho",
+            "detail": "Ligue com antecedência para que o veterinário possa verificar se há danos nas vias aéreas."
+          }
+        ],
+        "doNot": [
+          "NÃO empurre os dedos diretamente na garganta (isso força o objeto mais fundo).",
+          "NÃO puxe um pedaço de pau se ele estiver empalado na garganta.",
+          "NÃO deixe o cachorro sozinho por um único segundo."
+        ]
+      },
+      "seasonal-risks": {
+        "title": "Podridão do Alabama e algas verde-azuladas",
+        "summary": "Lavar com lama, evitar água tóxica – prevenção sazonal",
+        "coreRule": "Lave a lama após caminhadas na floresta e evite água estagnada.",
+        "actions": [
+          {
+            "title": "Lave a lama",
+            "detail": "Lave toda a lama da floresta do seu cão imediatamente após as caminhadas."
+          },
+          {
+            "title": "Verifique se há feridas",
+            "detail": "Verifique regularmente as patas, pernas e barriga em busca de úlceras de pele inexplicáveis."
+          },
+          {
+            "title": "Monitore os rins",
+            "detail": "Fique atento a vômitos repentinos, letargia ou perda de apetite."
+          },
+          {
+            "title": "Evite lagos tóxicos",
+            "detail": "Mantenha os cães fora da água com flocos verdes ou espuma marrom."
+          },
+          {
+            "title": "Enxágue imediatamente",
+            "detail": "Lave o cachorro com água limpa se ele tocar em algas."
+          },
+          {
+            "title": "Cuidado com o colapso",
+            "detail": "Procure um veterinário imediatamente se o cão se contorcer, vomitar ou desmaiar."
+          }
+        ],
+        "doNot": [
+          "NÃO deixe seu cachorro lamber o pelo ou as patas depois de caminhar na lama profunda do inverno.",
+          "NÃO deixe seu cão beber água estagnada ou lagos com espuma visível."
+        ]
+      }
+    }
+  },
+  "vaccination": {
+    "reminderTitle": "Lembretes de vacinação",
+    "dueToday": "{{name}} vence hoje",
+    "dueInDays": "{{name}} vence em {{days}} dias",
+    "overdue": "{{name}} está atrasado há {{days}} dias",
+    "moreInSettings": "Gerencie vacinações em Configurações"
+  },
+  "verdict": {
+    "safeToWalk": "Seguro para caminhar",
+    "useCaution": "Tenha cuidado",
+    "notSafe": "Não é seguro caminhar",
+    "householdSummary": "{{safe}} seguro · {{caution}} cuidado · {{unsafe}} não seguro"
+  }
+}

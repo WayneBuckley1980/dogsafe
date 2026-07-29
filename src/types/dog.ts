@@ -37,6 +37,8 @@ export interface DogTraits extends BreedTraits {
 export type TemperatureUnit = 'celsius' | 'fahrenheit';
 export type TimeFormat = '12h' | '24h';
 
+import type { AppLanguagePreference } from '@/src/i18n/languages';
+
 export interface AppSettings {
   temperatureUnit: TemperatureUnit;
   timeFormat: TimeFormat;
@@ -49,6 +51,8 @@ export interface AppSettings {
   walkWindowAlertsEnabled: boolean;
   conditionChangeAlertsEnabled: boolean;
   morningSummaryEnabled: boolean;
+  /** Device locale or fixed app language. */
+  languagePreference: AppLanguagePreference;
   /** User's registered practice — used for quick dial in emergencies. */
   registeredVet?: RegisteredVet;
   /** Vaccination records for due-date reminders. */
@@ -80,5 +84,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   walkWindowAlertsEnabled: true,
   conditionChangeAlertsEnabled: true,
   morningSummaryEnabled: true,
+  languagePreference: 'auto',
   vaccinations: [],
 };

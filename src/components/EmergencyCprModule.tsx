@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { CprBodyTypeGuide } from '@/src/services/emergencyAdvice';
 
@@ -7,13 +8,15 @@ interface EmergencyCprModuleProps {
 }
 
 export function EmergencyCprModule({ bodyTypes }: EmergencyCprModuleProps) {
+  const { t } = useTranslation();
   const [activeId, setActiveId] = useState(bodyTypes[0]?.id ?? '');
 
   const active = bodyTypes.find((guide) => guide.id === activeId) ?? bodyTypes[0];
+  const cycleSteps = t('emergency.cpr.cycleSteps', { returnObjects: true }) as string[];
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Body type guide</Text>
+      <Text style={styles.heading}>{t('emergency.cpr.bodyTypeGuide')}</Text>
       <View style={styles.tabs}>
         {bodyTypes.map((guide) => (
           <Pressable
@@ -29,17 +32,21 @@ export function EmergencyCprModule({ bodyTypes }: EmergencyCprModuleProps) {
       </View>
       {active ? (
         <View style={styles.guidePanel}>
-          <Text style={styles.guideLabel}>Position</Text>
+          <Text style={styles.guideLabel}>{t('emergency.cpr.position')}</Text>
           <Text style={styles.guideText}>{active.positioning}</Text>
-          <Text style={styles.guideLabel}>Compressions</Text>
+          <Text style={styles.guideLabel}>{t('emergency.cpr.compressions')}</Text>
           <Text style={styles.guideText}>{active.compressionTechnique}</Text>
         </View>
       ) : null}
       <View style={styles.cycleBox}>
-        <Text style={styles.cycleTitle}>Cycle</Text>
-        <Text style={styles.cycleStep}>1. 30 compressions (100–120 bpm)</Text>
-        <Text style={styles.cycleStep}>2. 2 rescue breaths (mouth-to-nose)</Text>
-        <Text style={styles.cycleStep}>3. Repeat — swap every 2 minutes</Text>
+        <Text style={styles.cycleTitle}>{t('emergency.cpr.cycle')}</Text>
+        {Array.isArray(cycleSteps)
+          ? cycleSteps.map((step) => (
+              <Text key={step} style={styles.cycleStep}>
+                {step}
+              </Text>
+            ))
+          : null}
       </View>
     </View>
   );

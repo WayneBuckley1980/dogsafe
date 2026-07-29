@@ -1,0 +1,617 @@
+{
+  "tabs": {
+    "home": "Accueil",
+    "walkTimes": "Temps de marche",
+    "log": "Journal",
+    "logHeader": "Journal de marche",
+    "dogs": "Chiens",
+    "settings": "Paramètres"
+  },
+  "common": {
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "copy": "Copier",
+    "today": "Aujourd'hui",
+    "remove": "Supprimer",
+    "add": "Ajouter"
+  },
+  "language": {
+    "title": "Langue",
+    "auto": "Automatique (langue de l'appareil)",
+    "en": "Anglais",
+    "de": "Allemand",
+    "fr": "Français",
+    "es": "Espagnol",
+    "it": "Italien",
+    "pt": "Portugais",
+    "da": "Danois",
+    "fi": "Finnois",
+    "sv": "suédois"
+  },
+  "home": {
+    "title": "Sécurité des chiens",
+    "location": "Emplacement",
+    "detectingLocation": "Détection de votre position…",
+    "useGps": "Utiliser la localisation GPS",
+    "searchCity": "Rechercher une ville",
+    "yourDogs": "Vos chiens",
+    "addFirstDog": "Ajoutez votre premier chien",
+    "currentConditions": "Conditions actuelles",
+    "air": "Température de l'air",
+    "feelsLike": "On a l'impression",
+    "humidity": "Humidité",
+    "wind": "Vent",
+    "updated": "Mis à jour",
+    "updating": "Mise à jour…",
+    "lastUpdatedRefreshing": "Dernière mise à jour {{time}} · Actualisation…",
+    "handTestTitle": "Test manuel sur la chaussée",
+    "handTestBody": "Placez le dos de votre main sur le trottoir pendant 7 secondes. S'il fait trop chaud pour le tenir, il fait trop chaud pour les pattes."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "registeredVet": "Votre vétérinaire agréé",
+    "vetHint": "Enregistré sur votre appareil pour une numérotation rapide en cas d'urgence. Basé sur les conseils de RVC pour contacter votre cabinet immédiatement en cas d'urgence.",
+    "practiceName": "Nom du cabinet",
+    "practiceNamePlaceholder": "par ex. Centre Vétérinaire Oak Tree",
+    "phoneNumber": "Numéro de téléphone",
+    "phoneNumberPlaceholder": "par ex. 01234 567890",
+    "address": "Adresse",
+    "addressPlaceholder": "Rue, ville, code postal",
+    "vaccinations": "Vaccinations",
+    "vaccinationsHint": "Enregistrez les dernières et prochaines dates d'échéance (AAAA-MM-JJ). Les rappels apparaissent sur la page d'accueil lorsqu'ils sont dus dans les 7 jours.",
+    "vaccinationName": "Nom du vaccin",
+    "vaccinationNamePlaceholder": "par ex. Toux de chenil, Rage",
+    "lastGiven": "Dernier donné (AAAA-MM-JJ)",
+    "nextDue": "Prochaine échéance (AAAA-MM-JJ)",
+    "notesOptional": "Remarques (facultatif)",
+    "notesPlaceholder": "Numéro de lot, nom du vétérinaire, etc.",
+    "addVaccination": "Ajouter la vaccination",
+    "annualBooster": "Rappel annuel",
+    "display": "Affichage",
+    "clock24": "horloge de 24 heures",
+    "clock12": "horloge de 12 heures",
+    "units": "Unités",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "surfaces": "Surfaces de marche",
+    "surfacesHint": "Allumez toutes les surfaces sur lesquelles vous marchez. Les contrôles de sécurité utilisent le résultat le plus strict sur les surfaces activées.",
+    "notifications": "Notifications",
+    "notificationsWebNote": "Les notifications push sont disponibles sur iOS et Android. Utilisez l'application mobile pour les alertes de marche et de chaleur.",
+    "enableNotifications": "Activer les notifications",
+    "heatAlerts": "Alertes de température élevée",
+    "walkReminders": "Rappels de fenêtre de marche",
+    "conditionAlerts": "Alertes de changement de condition",
+    "morningSummary": "Résumé du matin",
+    "privacy": "Confidentialité",
+    "privacyBody": "Votre emplacement, les détails de votre vétérinaire et les profils de votre chien restent sur cet appareil. Les données météorologiques sont récupérées directement depuis Open-Meteo en utilisant uniquement les coordonnées.",
+    "privacyDisclaimer": "DogSafe fournit des estimations de sécurité et des conseils généraux de premiers secours alignés sur les conseils publics du RVC et de la RSPCA. Cela ne remplace pas les soins vétérinaires professionnels.",
+    "privacyPolicy": "Politique de confidentialité",
+    "contactSupport": "Contacter l'assistance"
+  },
+  "emergency": {
+    "disclaimer": "🚨 AVERTISSEMENT DE NON-RESPONSABILITÉ CRITIQUE : Cette application fournit uniquement des mesures de premiers secours immédiates et temporaires. Il ne remplace pas les soins vétérinaires professionnels. Vous devez appeler et transporter votre chien chez un vétérinaire d'urgence immédiatement.",
+    "seekImmediateVet": "⚠️ DEMANDER DES SOINS VÉTÉRINAIRES IMMÉDIATS — Ne tardez pas. Appelez votre vétérinaire ou votre clinique d'urgence dès maintenant et transportez votre chien.",
+    "cardTitle": "Premiers secours d'urgence",
+    "searchPlaceholder": "Rechercher des conseils d'urgence",
+    "callNearestVets": "Appelez les vétérinaires d'urgence les plus proches",
+    "callYourVet": "Appelez votre vétérinaire",
+    "noResults": "Aucun sujet d'urgence trouvé",
+    "callInstead": "Appelez immédiatement un vétérinaire si vous êtes inquiet.",
+    "collapsedHint": "Sélectionnez un sujet pour les mesures de premiers secours immédiates.",
+    "coreRule": "Règle de base",
+    "emergencyActions": "Actions d'urgence",
+    "firstAidProtocol": "Protocole de premiers secours",
+    "doNotHeading": "❌ NE FAITES PAS CELA",
+    "findVet": "📞 Trouvez le vétérinaire d'urgence le plus proche",
+    "backToEmergencies": "Retour aux urgences",
+    "locationForVet": "Votre position est utilisée pour trouver des vétérinaires d'urgence à proximité.",
+    "openMaps": "Ouvrir dans Maps",
+    "share": "Partager",
+    "locationUnavailable": "Emplacement indisponible",
+    "shareMessage": "Urgence DogSafe : j'ai besoin d'aide pour trouver un vétérinaire près de {{location}}.",
+    "cpr": {
+      "bodyTypeGuide": "Guide des types de carrosserie",
+      "position": "Poste",
+      "compressions": "Compressions",
+      "cycle": "Cycle",
+      "cycleSteps": [
+        "30 compressions (100-120 bpm)",
+        "2 insufflations (bouche à nez)",
+        "Répéter – échanger toutes les 2 minutes"
+      ]
+    },
+    "dehydration": {
+      "triageHeading": "Vérification de tri en 3 étapes",
+      "step": "Étape {{number}}",
+      "flagIf": "⚠️ Signaler si :",
+      "tapHint": "Appuyez sur chaque étape si le panneau d'avertissement est présent."
+    },
+    "topics": {
+      "severe-bleeding": {
+        "title": "Saignement sévère",
+        "summary": "La pression directe d’abord – Protocole de soins des plaies RVC",
+        "coreRule": "Contrôlez immédiatement la perte de liquide par pression directe.",
+        "actions": [
+          {
+            "title": "Appliquer une pression directe",
+            "detail": "Utilisez un chiffon propre, une serviette ou une gaze stérile. Appuyez fermement et continuellement pendant au moins 3 minutes complètes."
+          },
+          {
+            "title": "Protocole de superposition",
+            "detail": "Si du sang pénètre à travers, ne retirez PAS le chiffon. Ajoutez une deuxième couche propre sur le dessus et continuez à appuyer."
+          },
+          {
+            "title": "Élever le membre",
+            "detail": "Si le saignement concerne une patte ou une jambe, soulevez-la doucement au-dessus du niveau du cœur pour ralentir le flux sanguin."
+          },
+          {
+            "title": "Panser en ralentissant",
+            "detail": "Enveloppez fermement une fois que le saignement ralentit. Vous devez placer deux doigts sous le bandage."
+          },
+          {
+            "title": "Avertissement de saignement artériel",
+            "detail": "Si le sang jaillit ou est rouge vif, appliquez une pression maximale et rendez-vous immédiatement chez un vétérinaire."
+          }
+        ],
+        "doNot": [
+          "NE PAS retirer les pansements trempés (cela se déchire et forme des caillots).",
+          "N'utilisez PAS de garrot à moins qu'un vétérinaire ne vous le demande par téléphone.",
+          "NE PAS sonder ou piquer les plaies perforantes profondes."
+        ]
+      },
+      "burns-scalds": {
+        "title": "Brûlures et échaudures",
+        "summary": "Refroidir à l'eau courante – n'utiliser jamais de glace ou de beurre",
+        "coreRule": "Refroidissez la brûlure rapidement mais en toute sécurité. N'appliquez pas de remèdes maison.",
+        "actions": [
+          {
+            "title": "Rinçage à l'eau froide",
+            "detail": "Faites couler de l'eau fraîche, propre et lente sur la brûlure pendant au moins 10 minutes continues."
+          },
+          {
+            "title": "Couvrir légèrement",
+            "detail": "Protégez la zone refroidie avec un chiffon propre et humide ou un film alimentaire pendant le transport."
+          },
+          {
+            "title": "Appelez votre vétérinaire",
+            "detail": "Téléphonez à l’avance : les brûlures nécessitent une évaluation professionnelle, même si elles semblent légères."
+          }
+        ],
+        "doNot": [
+          "NE PAS utiliser de glace ou de bains de glace (cela provoque des dommages aux tissus et des chocs).",
+          "NE PAS appliquer de beurre, d’huiles ou de pommades (emprisonnant la chaleur à l’intérieur).",
+          "NE PAS appliquer de bandages serrés ou adhésifs directement sur la brûlure."
+        ]
+      },
+      "collapse-unconscious": {
+        "title": "Effondrement et inconscience",
+        "summary": "Restez immobile, au chaud et protégez la colonne vertébrale - Triage RSPCA",
+        "coreRule": "Gardez le chien immobile et au chaud. Protégez la colonne vertébrale.",
+        "actions": [
+          {
+            "title": "Vérifier la réactivité",
+            "detail": "Appelez-le doucement ou pincez-lui un orteil. Notez s’ils répondent du tout."
+          },
+          {
+            "title": "Sécurité de la colonne vertébrale",
+            "detail": "Si un traumatisme est suspecté, ne déplacez PAS le chien sauf en cas d'absolue nécessité."
+          },
+          {
+            "title": "Transport à bord",
+            "detail": "Faites glisser une planche plate en dessous si vous devez les déplacer vers la voiture."
+          },
+          {
+            "title": "Dégager les voies respiratoires",
+            "detail": "Tirez doucement la langue vers l'avant. Vomissement ou liquide clairement visible de la bouche."
+          },
+          {
+            "title": "Position de récupération",
+            "detail": "S’il est inconscient mais respire, allongez-le sur le côté, la tête légèrement relevée."
+          },
+          {
+            "title": "Prévenir les pertes de chaleur",
+            "detail": "Enveloppez-le dans une couverture légère. N'utilisez pas de blocs chauffants externes."
+          }
+        ],
+        "doNot": [
+          "NE forcez PAS l'eau à un chien inconscient.",
+          "NE PAS déplacer un chien après une chute ou un accident de la route sans soutien de la colonne vertébrale.",
+          "NE laissez PAS le chien seul, même pendant un instant."
+        ]
+      },
+      "cpr": {
+        "title": "RCR (arrêt cardiaque)",
+        "summary": "30 compressions, 2 respirations — Conseils de réanimation RVC",
+        "coreRule": "Alternez 30 compressions thoraciques rapides avec 2 insufflations.",
+        "actions": [
+          {
+            "title": "Taux de compression",
+            "detail": "Poussez 100 à 120 fois par minute – suivez le rythme de « Staying Alive ». Comptez exactement 30 compressions."
+          },
+          {
+            "title": "Insufflations de sauvetage",
+            "detail": "Fermez votre bouche sur votre nez. Donnez 2 respirations rapides et surveillez le soulèvement de la poitrine."
+          },
+          {
+            "title": "Cycle",
+            "detail": "Répétez : 30 compressions → 2 respirations. Échangez les rôles toutes les 2 minutes si quelqu'un peut vous aider."
+          },
+          {
+            "title": "Transports",
+            "detail": "Continuez la RCR pendant le transport chez le vétérinaire d'urgence si possible."
+          }
+        ],
+        "doNot": [
+          "N'arrêtez PAS la RCP jusqu'à ce qu'un vétérinaire prenne le relais ou que le chien commence à respirer tout seul.",
+          "NE tardez PAS à appeler la clinique d’urgence avant de commencer les compressions."
+        ],
+        "cprBodyTypes": [
+          {
+            "id": "most-dogs",
+            "label": "La plupart des chiens",
+            "positioning": "Allongez le chien sur le côté droit sur une surface ferme et plane.",
+            "compressionTechnique": "Placez les mains sur la partie la plus large de la poitrine. Comprimez profondément 1/3 à 1/2 de la largeur de la poitrine."
+          },
+          {
+            "id": "barrel-chest",
+            "label": "À poitrine en tonneau (Bulldogs)",
+            "positioning": "Allongez le chien à plat sur le dos.",
+            "compressionTechnique": "Placez les mains directement sur le sternum. Comprimez 1/3 à 1/2 de la largeur de la poitrine."
+          },
+          {
+            "id": "deep-chest",
+            "label": "Poitrine profonde (lévriers)",
+            "positioning": "Allongez-vous sur le côté droit sur une surface ferme.",
+            "compressionTechnique": "Empilez les mains directement sur le cœur. Comprimez 1/3 à 1/2 de la largeur de la poitrine."
+          },
+          {
+            "id": "small-dogs",
+            "label": "Petits chiens et chiots",
+            "positioning": "Prenez la poitrine dans une main ou utilisez deux doigts sur le sternum.",
+            "compressionTechnique": "Compression enveloppante à une main : serrez la poitrine entre le pouce et les doigts."
+          }
+        ]
+      },
+      "dehydration": {
+        "title": "Triage de déshydratation",
+        "summary": "Vérifications de la peau, des gencives et du remplissage capillaire — Conseils d'hydratation de la RSPCA",
+        "coreRule": "Évaluez l’hydratation avant de proposer des liquides. Ne forcez jamais de liquides sur un chien léthargique ou qui vomit.",
+        "actions": [
+          {
+            "title": "Offrez de l'eau lentement",
+            "detail": "Donnez quelques cuillères à soupe toutes les 15 minutes. Mettez en garde contre une déglutition rapide."
+          },
+          {
+            "title": "Électrolytes sûrs",
+            "detail": "Une solution de réhydratation orale sans saveur ou une poudre d’électrolyte canin peut aider – demandez d’abord à votre vétérinaire."
+          },
+          {
+            "title": "Rechercher des soins vétérinaires",
+            "detail": "Une déshydratation modérée ou sévère nécessite des liquides intraveineux provenant d'un vétérinaire."
+          }
+        ],
+        "doNot": [
+          "NE PAS forcer les liquides à l'aide d'une seringue si le chien est léthargique ou s'il vomit (risque d'aspiration).",
+          "NE PAS donner de bouillons salés ou de boissons pour sportifs humains sans l'avis d'un vétérinaire."
+        ],
+        "dehydrationTriage": [
+          {
+            "id": "skin-turgor",
+            "step": "Test de turgescence cutanée",
+            "howTo": "Pincez la peau sur la nuque et relâchez.",
+            "flagIf": "La peau reste tendue ou retombe lentement (plus de 2 secondes)."
+          },
+          {
+            "id": "crt",
+            "step": "Temps de remplissage capillaire (CRT)",
+            "howTo": "Appuyez un doigt sur les gencives jusqu'à ce qu'elles blanchissent, puis relâchez.",
+            "flagIf": "Les gencives mettent plus de 2 secondes à redevenir roses."
+          },
+          {
+            "id": "gums",
+            "step": "Vérification des gencives collantes",
+            "howTo": "Passez un doigt propre le long des gencives.",
+            "flagIf": "Les gencives sont sèches, collantes ou collantes au lieu d’être humides."
+          }
+        ]
+      },
+      "heatstroke": {
+        "title": "Coup de chaleur (surchauffe)",
+        "summary": "Le refroidissement d'abord, le transport ensuite - protocole RVC",
+        "coreRule": "La fraîcheur d'abord, le transport ensuite : un refroidissement rapide sauve des vies.",
+        "actions": [
+          {
+            "title": "Déplacer à l'ombre",
+            "detail": "Sortez immédiatement le chien du soleil ou de la voiture chaude."
+          },
+          {
+            "title": "La fraîcheur d'abord, le transport ensuite",
+            "detail": "Privilégiez un refroidissement rapide avant de déplacer le chien loin."
+          },
+          {
+            "title": "Arroser d'eau froide",
+            "detail": "Versez de l’eau froide du robinet entièrement sur son corps."
+          },
+          {
+            "title": "Créer un flux d'air",
+            "detail": "Utilisez un ventilateur, une climatisation ou un ventilateur manuel sur le chien mouillé."
+          },
+          {
+            "title": "Offrez de l'eau froide",
+            "detail": "Donnez de petites gorgées d’eau ; ne les forcez pas à boire."
+          },
+          {
+            "title": "Gardez le froid pendant le transport",
+            "detail": "Continuer les mesures de refroidissement pendant le transport chez le vétérinaire."
+          },
+          {
+            "title": "Téléphoner au vétérinaire en route",
+            "detail": "Appelez à l'avance pour que la clinique puisse préparer votre arrivée."
+          }
+        ],
+        "doNot": [
+          "N'enveloppez PAS le chien dans des serviettes mouillées (cela emprisonne la chaleur).",
+          "NE PAS utiliser de bains de glaçons (les vaisseaux sanguins se contractent et ralentissent le refroidissement interne).",
+          "NE forcez PAS l'eau dans la gorge d'un chien inconscient."
+        ]
+      },
+      "snake-bite": {
+        "title": "Morsure de serpent (Adder)",
+        "summary": "Restez immobile, appelez le vétérinaire en route — Protocole RSPCA/PDSA",
+        "coreRule": "Gardez le chien immobile pour ralentir la propagation du venin.",
+        "actions": [
+          {
+            "title": "Rester parfaitement immobile",
+            "detail": "Transportez votre chien jusqu'à la voiture pour arrêter la circulation du venin."
+          },
+          {
+            "title": "Retirer les colliers",
+            "detail": "Enlevez les colliers ou les harnais si la morsure se situe au visage ou au cou."
+          },
+          {
+            "title": "Gardez la plaie basse",
+            "detail": "Si possible, gardez le site de la morsure en dessous du niveau du cœur."
+          },
+          {
+            "title": "Appeler le vétérinaire en route",
+            "detail": "Téléphonez à l’avance pour que la clinique puisse préparer un sérum antivenin."
+          },
+          {
+            "title": "Prendre une photo",
+            "detail": "Si cela est sécuritaire, photographiez le serpent à distance pour le vétérinaire."
+          },
+          {
+            "title": "Notez l'heure",
+            "detail": "Dites au vétérinaire exactement quand la morsure s'est produite."
+          }
+        ],
+        "doNot": [
+          "NE PAS appliquer de garrot ou de bandage serré.",
+          "NE PAS couper la plaie ni aspirer le venin.",
+          "NE PAS laver le site de la morsure (le venin résiduel aide à identifier le serpent)."
+        ]
+      },
+      "insect-stings": {
+        "title": "Morsures/piqûres d'insectes",
+        "summary": "Grattez le dard, la banquise, surveillez la respiration",
+        "coreRule": "Retirez le dard sans y introduire davantage de venin.",
+        "actions": [
+          {
+            "title": "Se mettre en sécurité",
+            "detail": "Quittez la zone pour éviter d’autres piqûres."
+          },
+          {
+            "title": "Grattez le dard",
+            "detail": "Utilisez une carte de crédit pour gratter un dard d’abeille ; ne le serrez pas."
+          },
+          {
+            "title": "Appliquer un sac de glace",
+            "detail": "Enveloppez les légumes surgelés dans une serviette et appliquez-les pour soulager le gonflement."
+          },
+          {
+            "title": "Surveiller la respiration",
+            "detail": "Surveillez tout gonflement soudain du visage ou toute difficulté respiratoire."
+          },
+          {
+            "title": "Appeler le vétérinaire pour les médicaments",
+            "detail": "Contactez un vétérinaire pour obtenir des conseils sur l’utilisation appropriée des antihistaminiques."
+          },
+          {
+            "title": "Allez-y immédiatement si le gonflement se propage",
+            "detail": "Un gonflement du visage ou une respiration sifflante nécessite des soins vétérinaires urgents."
+          }
+        ],
+        "doNot": [
+          "N'utilisez PAS de pince à épiler pour tirer un dard (cela fait entrer plus de venin)."
+        ]
+      },
+      "tick-bites": {
+        "title": "Morsures de tiques",
+        "summary": "Tournez et retirez, nettoyez, surveillez les maladies.",
+        "coreRule": "Retirez la tique proprement sans presser son corps.",
+        "actions": [
+          {
+            "title": "Utiliser un outil de coche",
+            "detail": "Tournez et tirez vers le haut à l’aide d’un outil dédié pour retirer les tiques."
+          },
+          {
+            "title": "Tirez tout droit vers le haut",
+            "detail": "Si vous utilisez une pince à épiler fine, saisissez-la près de la peau et tirez tout droit."
+          },
+          {
+            "title": "Nettoyer la zone",
+            "detail": "Lavez le site de la morsure avec un antiseptique ou un savon doux sans danger pour les animaux."
+          },
+          {
+            "title": "Enregistrez la tique",
+            "detail": "Placez-le dans un récipient scellé au cas où le vétérinaire aurait besoin de le tester."
+          },
+          {
+            "title": "Surveiller les maladies",
+            "detail": "Surveillez la léthargie, la boiterie ou la fièvre au cours des prochaines semaines."
+          },
+          {
+            "title": "Contactez votre vétérinaire",
+            "detail": "Signalez les morsures de tiques si votre chien ne semble pas bien par la suite."
+          }
+        ],
+        "doNot": [
+          "NE PAS presser, brûler ou recouvrir la tique de vaseline (cela force les toxines à pénétrer dans le chien)."
+        ]
+      },
+      "dog-bite-wounds": {
+        "title": "Blessures par morsures de chien",
+        "summary": "Pression, calme, vétérinaire pour blessures profondes",
+        "coreRule": "Appliquez une pression ferme pour contrôler le saignement des morsures.",
+        "actions": [
+          {
+            "title": "Appliquer une pression ferme",
+            "detail": "Utilisez une serviette propre pour appuyer sur les plaies qui saignent pendant 3 minutes."
+          },
+          {
+            "title": "Laver les coupures mineures",
+            "detail": "Nettoyer les plaies peu profondes avec du savon doux et de l'eau tiède."
+          },
+          {
+            "title": "Reste calme",
+            "detail": "Gardez le chien immobile pour réduire la tension artérielle et les saignements."
+          },
+          {
+            "title": "Vérifier la profondeur",
+            "detail": "Les perforations et déchirures profondes nécessitent un vétérinaire : les bactéries sont facilement piégées."
+          },
+          {
+            "title": "Appelez votre vétérinaire",
+            "detail": "Les morsures nécessitent souvent des antibiotiques, même si elles semblent petites."
+          }
+        ],
+        "doNot": [
+          "NE PAS piquer ni sonder les plaies perforantes profondes.",
+          "NE PAS appliquer de crèmes ou de produits chimiques antiseptiques humains."
+        ]
+      },
+      "poisoning": {
+        "title": "Ingestion / Empoisonnement",
+        "summary": "Identifiez le poison, appelez le vétérinaire immédiatement",
+        "coreRule": "Identifiez ce qui a été mangé et appelez votre vétérinaire avant de faire quoi que ce soit d'autre.",
+        "actions": [
+          {
+            "title": "Identifiez le poison",
+            "detail": "Recherchez immédiatement le nom du package, de l'emballage ou de la plante."
+          },
+          {
+            "title": "Estimer le montant",
+            "detail": "Déterminez combien le chien a mangé et quand cela s'est produit."
+          },
+          {
+            "title": "Appelez le vétérinaire instantanément",
+            "detail": "Fournissez les détails au vétérinaire avant de quitter la maison."
+          },
+          {
+            "title": "Prélever un échantillon",
+            "detail": "Apportez tout emballage ou matériel végétal restant à la clinique."
+          },
+          {
+            "title": "Apportez un échantillon de vomi",
+            "detail": "Prélevez un échantillon si le chien a déjà vomi."
+          },
+          {
+            "title": "N'attendez pas",
+            "detail": "De nombreuses toxines nécessitent un traitement avant l’apparition des symptômes."
+          }
+        ],
+        "doNot": [
+          "NE PAS faire vomir à moins qu'un vétérinaire ne vous le demande spécifiquement.",
+          "NE PAS donner de lait, d'eau salée ou de remèdes maison.",
+          "N'attendez pas que les symptômes apparaissent avant d'agir."
+        ]
+      },
+      "choking": {
+        "title": "Étouffement",
+        "summary": "Bouche ouverte, poussées thoraciques, aller chez le vétérinaire",
+        "coreRule": "Dégagez les voies respiratoires uniquement si vous pouvez voir l'objet.",
+        "actions": [
+          {
+            "title": "Ouvre la bouche",
+            "detail": "Écartez les mâchoires en toute sécurité pour rechercher un objet visible."
+          },
+          {
+            "title": "Faites glisser l'objet",
+            "detail": "Utilisez vos doigts dans un mouvement de balayage uniquement si l'objet est lâche."
+          },
+          {
+            "title": "Effectuer des poussées thoraciques",
+            "detail": "Placez les mains des deux côtés de la cage thoracique et pressez-les fortement vers l'intérieur."
+          },
+          {
+            "title": "Utiliser la gravité (petits chiens)",
+            "detail": "Soulevez les petits chiens par leurs pattes arrière pour laisser la gravité aider à déloger les objets."
+          },
+          {
+            "title": "Allez immédiatement chez le vétérinaire",
+            "detail": "Rendez-vous à la clinique d’urgence même si l’objet se déloge."
+          },
+          {
+            "title": "Téléphone en route",
+            "detail": "Appelez à l'avance pour que le vétérinaire puisse vérifier les dommages aux voies respiratoires."
+          }
+        ],
+        "doNot": [
+          "NE PAS pousser vos doigts directement dans la gorge (cela force l'objet à s'enfoncer plus profondément).",
+          "NE retirez PAS un bâton s’il est empalé dans la gorge.",
+          "NE laissez PAS le chien seul pendant une seule seconde."
+        ]
+      },
+      "seasonal-risks": {
+        "title": "Pourriture de l'Alabama et algues bleu-vert",
+        "summary": "Lavage à la boue, éviter les eaux toxiques – prévention saisonnière",
+        "coreRule": "Lavez la boue après les promenades en forêt et évitez l’eau stagnante.",
+        "actions": [
+          {
+            "title": "Laver la boue",
+            "detail": "Lavez toute la boue des bois de votre chien immédiatement après les promenades."
+          },
+          {
+            "title": "Vérifiez les plaies",
+            "detail": "Vérifiez régulièrement les pattes, les jambes et le ventre pour déceler des ulcères cutanés inexpliqués."
+          },
+          {
+            "title": "Surveiller les reins",
+            "detail": "Faites attention aux vomissements soudains, à la léthargie ou à la perte d’appétit."
+          },
+          {
+            "title": "Avoid toxic lakes",
+            "detail": "Gardez les chiens hors de l'eau avec des flocons verts ou de la mousse brune."
+          },
+          {
+            "title": "Rincer immédiatement",
+            "detail": "Lavez le chien à l'eau claire s'il touche des algues."
+          },
+          {
+            "title": "Surveillez l'effondrement",
+            "detail": "Consultez immédiatement un vétérinaire si le chien tremble, vomit ou s'effondre."
+          }
+        ],
+        "doNot": [
+          "NE laissez PAS votre chien lécher sa fourrure ou ses pattes après avoir marché dans une boue hivernale profonde.",
+          "NE laissez PAS votre chien boire dans de l’eau stagnante ou dans des lacs avec de l’écume visible."
+        ]
+      }
+    }
+  },
+  "vaccination": {
+    "reminderTitle": "Rappels de vaccination",
+    "dueToday": "{{name}} doit arriver aujourd'hui",
+    "dueInDays": "{{name}} doit être rendu dans {{days}} jours",
+    "overdue": "{{name}} est en retard de {{days}} jours",
+    "moreInSettings": "Gérer les vaccinations dans Paramètres"
+  },
+  "verdict": {
+    "safeToWalk": "Marcher en toute sécurité",
+    "useCaution": "Soyez prudent",
+    "notSafe": "Pas sécuritaire de marcher",
+    "householdSummary": "{{safe}} sûr · {{caution}} attention · {{unsafe}} pas sûr"
+  }
+}

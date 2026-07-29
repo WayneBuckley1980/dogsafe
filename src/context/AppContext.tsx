@@ -12,6 +12,8 @@ import { AppState, type AppStateStatus } from 'react-native';
 import type { AppSettings, DogProfile, SurfaceType } from '@/src/types/dog';
 import { DEFAULT_SETTINGS } from '@/src/types/dog';
 import { syncVaccinationReminders } from '@/src/services/vaccinationReminders';
+import { changeAppLanguage, initI18n } from '@/src/i18n';
+import { trackAppOpen, maybeRequestAppReview } from '@/src/services/appReview';
 import type { GeoLocation, WeatherSnapshot } from '@/src/types/weather';
 import type { HouseholdSafetyResult, WalkWindow } from '@/src/types/safety';
 import type { SunPavementWarning } from '@/src/services/pavement';
@@ -144,6 +146,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setWelcomeStreakDays(updatedStreak.totalStreak);
       setShowPawBurst(true);
     }
+    if (updatedStreak.totalStreak >= 3) {
+      void maybeRequestAppReview('streak_3');
+    }
   }, []);
 
   useEffect(() => {
@@ -173,6 +178,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await refreshWalkLogs();
     setHappyDogMessage('Walk logged!');
     setShowHappyDog(true);
+    void maybeRequestAppReview('walk_logged');
   }, [refreshWalkLogs]);
 
   const logActivity = useCallback(async (title: string) => {
@@ -295,6 +301,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const next = { ...settings, ...partial };
     setSettings(next);
     await saveSettings(next);
+    if (partial.languagePreference !== undefined) {
+      changeAppLanguage(next.languagePreference);
+    }
     if (
       partial.vaccinations !== undefined ||
       partial.notificationsEnabled !== undefined
@@ -311,6 +320,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         getWeatherCache(),
       ]);
       setSettings(storedSettings);
+      initI18n(storedSettings.languagePreference);
+      void trackAppOpen();
       if (storedLocation) {
         setLocationState(storedLocation);
       }

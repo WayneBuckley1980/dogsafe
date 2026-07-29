@@ -36,7 +36,20 @@ function normalizeSettings(parsed: Partial<AppSettings>): AppSettings {
           address: parsed.registeredVet.address ?? '',
         }
       : undefined;
-  return { ...rest, enabledSurfaces, timeFormat, vaccinations, registeredVet };
+  const languagePreference =
+    parsed.languagePreference === 'auto' ||
+    parsed.languagePreference === 'en' ||
+    parsed.languagePreference === 'de' ||
+    parsed.languagePreference === 'fr' ||
+    parsed.languagePreference === 'es' ||
+    parsed.languagePreference === 'it' ||
+    parsed.languagePreference === 'pt' ||
+    parsed.languagePreference === 'da' ||
+    parsed.languagePreference === 'fi' ||
+    parsed.languagePreference === 'sv'
+      ? parsed.languagePreference
+      : 'auto';
+  return { ...rest, enabledSurfaces, timeFormat, vaccinations, registeredVet, languagePreference };
 }
 
 export async function getSettings(): Promise<AppSettings> {

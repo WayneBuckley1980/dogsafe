@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
@@ -7,6 +8,7 @@ import { useResponsiveLayout } from '@/src/hooks/useResponsiveLayout';
 import { TabIcon } from '@/src/components/TabIcon';
 
 export default function TabLayout() {
+  const { t } = useTranslation();
   const colorScheme = useColorScheme();
   const { isDesktopLike } = useResponsiveLayout();
 
@@ -27,29 +29,29 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: t('tabs.home'),
           tabBarIcon: ({ color }) => <TabIcon name="home" color={color} />,
         }}
       />
       <Tabs.Screen
         name="windows"
         options={{
-          title: 'Walk Times',
+          title: t('tabs.walkTimes'),
           tabBarIcon: ({ color }) => <TabIcon name="windows" color={color} />,
         }}
       />
       <Tabs.Screen
         name="log"
         options={{
-          title: 'Log',
-          headerTitle: 'Walk & Activity log',
+          title: t('tabs.log'),
+          headerTitle: t('tabs.logHeader'),
           tabBarIcon: ({ color }) => <TabIcon name="log" color={color} />,
         }}
       />
       <Tabs.Screen
         name="dogs"
         options={{
-          title: 'Dogs',
+          title: t('tabs.dogs'),
           headerShown: false,
           tabBarIcon: ({ color }) => <TabIcon name="dogs" color={color} />,
         }}
@@ -57,7 +59,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: 'Settings',
+          title: t('tabs.settings'),
           tabBarIcon: ({ color }) => <TabIcon name="settings" color={color} />,
         }}
       />

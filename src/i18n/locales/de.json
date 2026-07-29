@@ -1,0 +1,617 @@
+{
+  "tabs": {
+    "home": "Zuhause",
+    "walkTimes": "Gehzeiten",
+    "log": "Protokoll",
+    "logHeader": "Wanderprotokoll",
+    "dogs": "Hunde",
+    "settings": "Einstellungen"
+  },
+  "common": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "copy": "Kopieren",
+    "today": "Heute",
+    "remove": "Entfernen",
+    "add": "Hinzufügen"
+  },
+  "language": {
+    "title": "Sprache",
+    "auto": "Automatisch (Gerätesprache)",
+    "en": "Englisch",
+    "de": "Deutsch",
+    "fr": "Französisch",
+    "es": "Spanisch",
+    "it": "Italienisch",
+    "pt": "Portugiesisch",
+    "da": "Dänisch",
+    "fi": "Finnisch",
+    "sv": "Schwedisch"
+  },
+  "home": {
+    "title": "DogSafe",
+    "location": "Standort",
+    "detectingLocation": "Erkennen Ihres Standorts…",
+    "useGps": "Verwenden Sie den GPS-Standort",
+    "searchCity": "Suchen Sie nach einer Stadt",
+    "yourDogs": "Deine Hunde",
+    "addFirstDog": "Fügen Sie Ihren ersten Hund hinzu",
+    "currentConditions": "Aktuelle Bedingungen",
+    "air": "Lufttemperatur",
+    "feelsLike": "Fühlt sich an wie",
+    "humidity": "Luftfeuchtigkeit",
+    "wind": "Wind",
+    "updated": "Aktualisiert",
+    "updating": "Aktualisierung…",
+    "lastUpdatedRefreshing": "Zuletzt aktualisiert: {{time}} · Erfrischend…",
+    "handTestTitle": "Handtest auf dem Bürgersteig",
+    "handTestBody": "Legen Sie Ihren Handrücken 7 Sekunden lang auf den Bürgersteig. Wenn es zu heiß zum Halten ist, ist es zu heiß für die Pfoten."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "registeredVet": "Ihr registrierter Tierarzt",
+    "vetHint": "Wird auf Ihrem Gerät gespeichert, damit Sie in Notfällen schnell anrufen können. Basierend auf der RVC-Anleitung, sich im Notfall sofort an Ihre Praxis zu wenden.",
+    "practiceName": "Name der Praxis",
+    "practiceNamePlaceholder": "z.B. Oak Tree Veterinärzentrum",
+    "phoneNumber": "Telefonnummer",
+    "phoneNumberPlaceholder": "z.B. 01234 567890",
+    "address": "Adresse",
+    "addressPlaceholder": "Straße, Ort, Postleitzahl",
+    "vaccinations": "Impfungen",
+    "vaccinationsHint": "Notieren Sie das letzte und das nächste Fälligkeitsdatum (JJJJ-MM-TT). Erinnerungen werden auf der Startseite angezeigt, wenn sie innerhalb von 7 Tagen fällig sind.",
+    "vaccinationName": "Name der Impfung",
+    "vaccinationNamePlaceholder": "z.B. Zwingerhusten, Tollwut",
+    "lastGiven": "Zuletzt gegeben (JJJJ-MM-TT)",
+    "nextDue": "Nächste Fälligkeit (JJJJ-MM-TT)",
+    "notesOptional": "Notizen (optional)",
+    "notesPlaceholder": "Chargennummer, Name des Tierarztes usw.",
+    "addVaccination": "Impfung hinzufügen",
+    "annualBooster": "Jährlicher Booster",
+    "display": "Anzeige",
+    "clock24": "24-Stunden-Uhr",
+    "clock12": "12-Stunden-Uhr",
+    "units": "Einheiten",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "surfaces": "Laufflächen",
+    "surfacesHint": "Schalten Sie jede Oberfläche ein, auf der Sie gehen. Sicherheitsüberprüfungen verwenden das strengste Ergebnis auf allen aktivierten Oberflächen.",
+    "notifications": "Benachrichtigungen",
+    "notificationsWebNote": "Push-Benachrichtigungen sind für iOS und Android verfügbar. Nutzen Sie die mobile App für Geh- und Hitzewarnungen.",
+    "enableNotifications": "Benachrichtigungen aktivieren",
+    "heatAlerts": "Warnungen vor hohen Temperaturen",
+    "walkReminders": "Erinnerungen an Gehfenster",
+    "conditionAlerts": "Benachrichtigungen über Zustandsänderungen",
+    "morningSummary": "Zusammenfassung des Morgens",
+    "privacy": "Privatsphäre",
+    "privacyBody": "Ihr Standort, Tierarztdetails und Hundeprofile bleiben auf diesem Gerät. Wetterdaten werden direkt von Open-Meteo nur mithilfe von Koordinaten abgerufen.",
+    "privacyDisclaimer": "DogSafe bietet Sicherheitsschätzungen und allgemeine Erste-Hilfe-Anleitungen im Einklang mit den öffentlichen Ratschlägen von RVC und RSPCA. Es ist kein Ersatz für eine professionelle tierärztliche Betreuung.",
+    "privacyPolicy": "Datenschutzrichtlinie",
+    "contactSupport": "Kontaktieren Sie den Support"
+  },
+  "emergency": {
+    "disclaimer": "🚨 WICHTIGER HAFTUNGSAUSSCHLUSS: Diese App bietet nur sofortige, vorübergehende Erste-Hilfe-Maßnahmen. Es ersetzt nicht die professionelle tierärztliche Betreuung. Sie müssen Ihren Hund sofort anrufen und zu einem Notarzt bringen.",
+    "seekImmediateVet": "⚠️ SUCHEN SIE SOFORT EINEN TIERARZT – Zögern Sie nicht. Rufen Sie jetzt Ihren Tierarzt oder Ihre Notaufnahme an und transportieren Sie Ihren Hund.",
+    "cardTitle": "Erste Hilfe im Notfall",
+    "searchPlaceholder": "Suchen Sie nach Notfallratschlägen",
+    "callNearestVets": "Rufen Sie den nächsten Notarzt an",
+    "callYourVet": "Rufen Sie Ihren Tierarzt an",
+    "noResults": "Keine Notfallthemen gefunden",
+    "callInstead": "Rufen Sie sofort einen Tierarzt, wenn Sie sich Sorgen machen.",
+    "collapsedHint": "Wählen Sie ein Thema für sofortige Erste-Hilfe-Maßnahmen.",
+    "coreRule": "Kernregel",
+    "emergencyActions": "Notfallmaßnahmen",
+    "firstAidProtocol": "Erste-Hilfe-Protokoll",
+    "doNotHeading": "❌ TUN SIE DAS NICHT",
+    "findVet": "📞 Finden Sie den nächsten Notarzt",
+    "backToEmergencies": "Zurück zu den Notfällen",
+    "locationForVet": "Ihr Standort wird verwendet, um Notärzte in der Nähe zu finden.",
+    "openMaps": "In Karten öffnen",
+    "share": "Teilen",
+    "locationUnavailable": "Standort nicht verfügbar",
+    "shareMessage": "DogSafe-Notfall: Ich brauche Hilfe bei der Suche nach einem Tierarzt in der Nähe von {{location}}.",
+    "cpr": {
+      "bodyTypeGuide": "Leitfaden zum Körpertyp",
+      "position": "Position",
+      "compressions": "Kompressionen",
+      "cycle": "Zyklus",
+      "cycleSteps": [
+        "30 Kompressionen (100–120 Schläge pro Minute)",
+        "2 Atemspenden (Mund-zu-Nase)",
+        "Wiederholen – alle 2 Minuten wechseln"
+      ]
+    },
+    "dehydration": {
+      "triageHeading": "3-stufiger Triage-Check",
+      "step": "Schritt {{number}}",
+      "flagIf": "⚠️ Markieren Sie, wenn:",
+      "tapHint": "Tippen Sie auf jeden Schritt, wenn das Warnzeichen vorhanden ist."
+    },
+    "topics": {
+      "severe-bleeding": {
+        "title": "Starke Blutung",
+        "summary": "Direkter Druck zuerst – RVC-Wundversorgungsprotokoll",
+        "coreRule": "Kontrollieren Sie den Flüssigkeitsverlust sofort durch direkten Druck.",
+        "actions": [
+          {
+            "title": "Üben Sie direkten Druck aus",
+            "detail": "Verwenden Sie ein sauberes Tuch, Handtuch oder sterile Gaze. Drücken Sie fest und kontinuierlich für mindestens 3 volle Minuten."
+          },
+          {
+            "title": "Layering-Protokoll",
+            "detail": "Wenn Blut durchdringt, entfernen Sie das Tuch NICHT. Eine zweite saubere Schicht darüber geben und weiter andrücken."
+          },
+          {
+            "title": "Heben Sie das Glied an",
+            "detail": "Wenn eine Pfote oder ein Bein blutet, heben Sie es vorsichtig über Herzhöhe an, um den Blutfluss zu verlangsamen."
+          },
+          {
+            "title": "Verband beim Abbremsen",
+            "detail": "Sobald die Blutung nachlässt, fest einwickeln. Unter den Verband sollten zwei Finger passen."
+          },
+          {
+            "title": "Warnung vor arterieller Blutung",
+            "detail": "Wenn das Blut spritzt oder hellrot ist, üben Sie maximalen Druck aus und suchen Sie sofort einen Tierarzt auf."
+          }
+        ],
+        "doNot": [
+          "Entfernen Sie getränkte Verbände NICHT (diese reißen ab und bilden Klumpen).",
+          "Benutzen Sie KEINEN Tourniquet, es sei denn, ein Tierarzt weist Sie telefonisch an.",
+          "Untersuchen oder stechen Sie NICHT in tiefe Stichwunden."
+        ]
+      },
+      "burns-scalds": {
+        "title": "Verbrennungen und Verbrühungen",
+        "summary": "Mit fließendem Wasser abkühlen – niemals Eis oder Butter verwenden",
+        "coreRule": "Kühlen Sie die Verbrennung schnell, aber sicher ab. Wenden Sie keine Hausmittel an.",
+        "actions": [
+          {
+            "title": "Spülung mit kaltem Wasser",
+            "detail": "Lassen Sie mindestens 10 Minuten lang kühles, sauberes und langsames Wasser über die Verbrennung laufen."
+          },
+          {
+            "title": "Locker abdecken",
+            "detail": "Schützen Sie den gekühlten Bereich beim Transport mit einem sauberen, feuchten Tuch oder einer Frischhaltefolie."
+          },
+          {
+            "title": "Rufen Sie Ihren Tierarzt an",
+            "detail": "Rufen Sie vorher an – Verbrennungen müssen professionell beurteilt werden, auch wenn sie mild erscheinen."
+          }
+        ],
+        "doNot": [
+          "KEIN Eis oder Eisbäder verwenden (verursacht Gewebeschäden und Schock).",
+          "Tragen Sie KEINE Butter, Öle oder Salben auf (die Hitze wird im Inneren eingeschlossen).",
+          "Legen Sie KEINE festen oder klebenden Verbände direkt auf die Verbrennung an."
+        ]
+      },
+      "collapse-unconscious": {
+        "title": "Zusammenbruch und Bewusstlosigkeit",
+        "summary": "Halten Sie sich ruhig und warm und schützen Sie die Wirbelsäule – RSPCA-Triage",
+        "coreRule": "Halten Sie den Hund ruhig und warm. Schützen Sie die Wirbelsäule.",
+        "actions": [
+          {
+            "title": "Überprüfen Sie die Reaktionsfähigkeit",
+            "detail": "Rufen Sie sanft ihren Namen oder kneifen Sie einen Zeh. Beachten Sie, ob sie überhaupt antworten."
+          },
+          {
+            "title": "Wirbelsäulensicherheit",
+            "detail": "Bei Verdacht auf ein Trauma bewegen Sie den Hund NICHT, es sei denn, dies ist unbedingt erforderlich."
+          },
+          {
+            "title": "Bretttransport",
+            "detail": "Schieben Sie ein flaches Brett darunter, wenn Sie sie zum Auto transportieren müssen."
+          },
+          {
+            "title": "Machen Sie die Atemwege frei",
+            "detail": "Ziehen Sie die Zunge vorsichtig nach vorne. Entfernen Sie sichtbares Erbrochenes oder Flüssigkeit aus dem Mund."
+          },
+          {
+            "title": "Erholungsposition",
+            "detail": "Wenn Sie bewusstlos sind, aber atmen, legen Sie sie auf die Seite und heben Sie den Kopf leicht an."
+          },
+          {
+            "title": "Wärmeverlust verhindern",
+            "detail": "In eine leichte Decke einwickeln. Verwenden Sie keine externen Wärmepackungen."
+          }
+        ],
+        "doNot": [
+          "Drücken Sie einem bewusstlosen Hund KEIN Wasser auf.",
+          "Bewegen Sie einen Hund nach einem Sturz oder Verkehrsunfall NICHT ohne Unterstützung der Wirbelsäule.",
+          "Lassen Sie den Hund NICHT für einen Moment allein."
+        ]
+      },
+      "cpr": {
+        "title": "CPR (Herzstillstand)",
+        "summary": "30 Kompressionen, 2 Atemzüge – Anleitung zur RVC-Wiederbelebung",
+        "coreRule": "Abwechselnd 30 schnelle Herzdruckmassagen mit 2 Beatmungen.",
+        "actions": [
+          {
+            "title": "Komprimierungsrate",
+            "detail": "Drücken Sie 100–120 Mal pro Minute – passen Sie sich dem Rhythmus von „Staying Alive“ an. Zählen Sie genau 30 Kompressionen."
+          },
+          {
+            "title": "Rettungsbeatmung",
+            "detail": "Verschließen Sie Ihren Mund vor der Nase. Machen Sie zwei schnelle Atemzüge und achten Sie darauf, dass sich die Brust hebt."
+          },
+          {
+            "title": "Zyklus",
+            "detail": "Wiederholen: 30 Kompressionen → 2 Atemzüge. Tauschen Sie alle 2 Minuten die Rollen, wenn jemand helfen kann."
+          },
+          {
+            "title": "Transport",
+            "detail": "Setzen Sie die Herz-Lungen-Wiederbelebung wenn möglich während des Transports zum Notarzt fort."
+          }
+        ],
+        "doNot": [
+          "Unterbrechen Sie die Herz-Lungen-Wiederbelebung NICHT, bis ein Tierarzt die Arbeit übernimmt oder der Hund selbständig zu atmen beginnt.",
+          "Zögern Sie NICHT, die Notaufnahme anzurufen, während Sie mit der Kompression beginnen."
+        ],
+        "cprBodyTypes": [
+          {
+            "id": "most-dogs",
+            "label": "Die meisten Hunde",
+            "positioning": "Legen Sie den Hund auf die rechte Seite auf eine feste, ebene Fläche.",
+            "compressionTechnique": "Legen Sie die Hände auf die breiteste Stelle der Brust. Komprimieren Sie 1/3 bis 1/2 Brustbreite tief."
+          },
+          {
+            "id": "barrel-chest",
+            "label": "Tonnenbrust (Bulldoggen)",
+            "positioning": "Legen Sie den Hund flach auf den Rücken.",
+            "compressionTechnique": "Legen Sie die Hände direkt auf das Brustbein. Komprimieren Sie 1/3 bis 1/2 der Brustbreite."
+          },
+          {
+            "id": "deep-chest",
+            "label": "Tiefbrüstig (Windhunde)",
+            "positioning": "Legen Sie sich mit der rechten Seite auf eine feste Unterlage.",
+            "compressionTechnique": "Legen Sie die Hände direkt über das Herz. Komprimieren Sie 1/3 bis 1/2 der Brustbreite."
+          },
+          {
+            "id": "small-dogs",
+            "label": "Kleine Hunde und Welpen",
+            "positioning": "Umfassen Sie die Brust mit einer Hand oder verwenden Sie zwei Finger auf dem Brustbein.",
+            "compressionTechnique": "Einhändige Wickelkompression – drücken Sie die Brust zwischen Daumen und Fingern zusammen."
+          }
+        ]
+      },
+      "dehydration": {
+        "title": "Dehydrations-Triage",
+        "summary": "Überprüfung der Haut-, Zahnfleisch- und Kapillarfüllung – RSPCA-Leitfaden zur Flüssigkeitszufuhr",
+        "coreRule": "Beurteilen Sie die Flüssigkeitszufuhr, bevor Sie Flüssigkeit anbieten. Erzwingen Sie niemals die Einnahme von Flüssigkeiten bei einem lethargischen oder erbrechenden Hund.",
+        "actions": [
+          {
+            "title": "Bieten Sie langsam Wasser an",
+            "detail": "Geben Sie alle 15 Minuten ein paar Esslöffel. Vor schnellem Schlucken warnen."
+          },
+          {
+            "title": "Sichere Elektrolyte",
+            "detail": "Eine nicht aromatisierte orale Rehydrierungslösung oder ein Hunde-Elektrolytpulver können helfen – fragen Sie zuerst Ihren Tierarzt."
+          },
+          {
+            "title": "Suchen Sie einen Tierarzt auf",
+            "detail": "Bei mittelschwerer oder schwerer Dehydrierung sind intravenöse Flüssigkeitsgaben durch einen Tierarzt erforderlich."
+          }
+        ],
+        "doNot": [
+          "Drücken Sie KEINE Flüssigkeiten mit einer Spritze, wenn der Hund lethargisch ist oder erbricht (Aspirationsgefahr).",
+          "Geben Sie KEINE salzigen Brühen oder menschlichen Sportgetränke ohne den Rat Ihres Tierarztes."
+        ],
+        "dehydrationTriage": [
+          {
+            "id": "skin-turgor",
+            "step": "Hautturgortest",
+            "howTo": "Drücken Sie das Genick im Nacken zusammen und lassen Sie es los.",
+            "flagIf": "Die Haut bleibt gespannt oder sinkt langsam zurück (länger als 2 Sekunden)."
+          },
+          {
+            "id": "crt",
+            "step": "Kapillarnachfüllzeit (CRT)",
+            "howTo": "Drücken Sie mit einem Finger auf das Zahnfleisch, bis es weiß wird, und lassen Sie es dann los.",
+            "flagIf": "Es dauert mehr als 2 Sekunden, bis das Zahnfleisch wieder rosa wird."
+          },
+          {
+            "id": "gums",
+            "step": "Überprüfung auf klebriges Zahnfleisch",
+            "howTo": "Führen Sie einen sauberen Finger über das Zahnfleisch.",
+            "flagIf": "Das Zahnfleisch fühlt sich trocken, klebrig oder klebrig statt feucht an."
+          }
+        ]
+      },
+      "heatstroke": {
+        "title": "Hitzschlag (Überhitzung)",
+        "summary": "Zuerst kühlen, dann transportieren – RVC-Protokoll",
+        "coreRule": "Zuerst kühlen, dann transportieren – schnelles Abkühlen rettet Leben.",
+        "actions": [
+          {
+            "title": "Gehen Sie in den Schatten",
+            "detail": "Holen Sie den Hund sofort aus der Sonne oder dem heißen Auto."
+          },
+          {
+            "title": "Zuerst kühlen, dann transportieren",
+            "detail": "Priorisieren Sie eine schnelle Abkühlung, bevor Sie den Hund weit bewegen."
+          },
+          {
+            "title": "Mit kaltem Wasser abgießen",
+            "detail": "Gießen Sie kaltes Leitungswasser vollständig über ihren Körper."
+          },
+          {
+            "title": "Luftstrom erzeugen",
+            "detail": "Benutzen Sie einen Ventilator, eine Klimaanlage oder einen manuellen Ventilator für den nassen Hund."
+          },
+          {
+            "title": "Bieten Sie kaltes Wasser an",
+            "detail": "Geben Sie kleine Schlucke Wasser; Zwinge sie nicht zum Trinken."
+          },
+          {
+            "title": "Während des Transports weiter kühlen",
+            "detail": "Kühlmaßnahmen während des Transports zum Tierarzt fortsetzen."
+          },
+          {
+            "title": "Rufen Sie unterwegs den Tierarzt an",
+            "detail": "Rufen Sie vorher an, damit sich die Klinik auf Ihre Ankunft vorbereiten kann."
+          }
+        ],
+        "doNot": [
+          "Wickeln Sie den Hund NICHT in nasse Handtücher ein (dadurch wird Wärme gespeichert).",
+          "KEINE Eiswürfelbäder verwenden (die Blutgefäße verengen sich und die innere Abkühlung wird verlangsamt).",
+          "Drücken Sie KEIN Wasser in die Kehle eines bewusstlosen Hundes."
+        ]
+      },
+      "snake-bite": {
+        "title": "Schlangenbiss (Addierer)",
+        "summary": "Halten Sie sich ruhig und rufen Sie unterwegs den Tierarzt – RSPCA/PDSA-Protokoll",
+        "coreRule": "Halten Sie den Hund ruhig, um die Ausbreitung des Giftes zu verlangsamen.",
+        "actions": [
+          {
+            "title": "Bleiben Sie vollkommen ruhig",
+            "detail": "Tragen Sie Ihren Hund zum Auto, um die Giftzirkulation zu stoppen."
+          },
+          {
+            "title": "Kragen entfernen",
+            "detail": "Legen Sie Halsbänder oder Geschirre ab, wenn der Biss im Gesicht oder am Hals erfolgt."
+          },
+          {
+            "title": "Wunde niedrig halten",
+            "detail": "Halten Sie die Bissstelle möglichst unterhalb der Herzhöhe."
+          },
+          {
+            "title": "Rufen Sie unterwegs den Tierarzt an",
+            "detail": "Rufen Sie vorher an, damit die Klinik ein Gegengift vorbereiten kann."
+          },
+          {
+            "title": "Machen Sie ein Foto",
+            "detail": "Wenn es sicher ist, fotografieren Sie die Schlange für den Tierarzt aus der Ferne."
+          },
+          {
+            "title": "Beachten Sie die Uhrzeit",
+            "detail": "Sagen Sie dem Tierarzt genau, wann der Biss passiert ist."
+          }
+        ],
+        "doNot": [
+          "Legen Sie KEIN Tourniquet oder einen festen Verband an.",
+          "Schneiden Sie die Wunde NICHT auf und saugen Sie das Gift NICHT aus.",
+          "Waschen Sie die Bissstelle NICHT aus (Giftrückstände helfen bei der Identifizierung der Schlange)."
+        ]
+      },
+      "insect-stings": {
+        "title": "Insektenstiche/-bisse",
+        "summary": "Stachel und Eisbeutel abkratzen, Atmung überwachen",
+        "coreRule": "Entfernen Sie den Stachel, ohne noch mehr Gift hineinzuquetschen.",
+        "actions": [
+          {
+            "title": "Gehen Sie in Sicherheit",
+            "detail": "Verlassen Sie den Bereich, um weitere Stiche zu vermeiden."
+          },
+          {
+            "title": "Kratzen Sie den Stachel ab",
+            "detail": "Benutzen Sie eine Kreditkarte, um einen Bienenstachel herauszukratzen; quetschen Sie es nicht."
+          },
+          {
+            "title": "Tragen Sie einen Eisbeutel auf",
+            "detail": "Wickeln Sie gefrorenes Gemüse in ein Handtuch und tragen Sie es auf, um Schwellungen zu lindern."
+          },
+          {
+            "title": "Überwachen Sie die Atmung",
+            "detail": "Achten Sie auf plötzliche Schwellungen im Gesicht oder Atembeschwerden."
+          },
+          {
+            "title": "Rufen Sie den Tierarzt für Medikamente an",
+            "detail": "Wenden Sie sich an einen Tierarzt, um Ratschläge zur geeigneten Anwendung von Antihistaminika zu erhalten."
+          },
+          {
+            "title": "Gehen Sie sofort hin, wenn sich die Schwellung ausbreitet",
+            "detail": "Schwellungen oder pfeifende Atemgeräusche im Gesicht erfordern dringend tierärztliche Behandlung."
+          }
+        ],
+        "doNot": [
+          "Verwenden Sie KEINE Pinzette, um einen Stachel herauszuziehen (dadurch wird mehr Gift hineingedrückt)."
+        ]
+      },
+      "tick-bites": {
+        "title": "Zeckenstiche",
+        "summary": "Drehen und entfernen, reinigen, auf Krankheiten überwachen",
+        "coreRule": "Entfernen Sie die Zecke sauber, ohne ihren Körper zu quetschen.",
+        "actions": [
+          {
+            "title": "Verwenden Sie ein Zeckenwerkzeug",
+            "detail": "Mit einem speziellen Zeckenentfernungswerkzeug drehen und nach oben ziehen."
+          },
+          {
+            "title": "Gerade nach oben ziehen",
+            "detail": "Wenn Sie eine feine Pinzette verwenden, fassen Sie sie nah an der Haut an und ziehen Sie gerade heraus."
+          },
+          {
+            "title": "Reinigen Sie den Bereich",
+            "detail": "Waschen Sie die Bissstelle mit einem haustiersicheren Antiseptikum oder einer milden Seife."
+          },
+          {
+            "title": "Speichern Sie das Häkchen",
+            "detail": "Legen Sie es in einen verschlossenen Behälter, falls der Tierarzt es testen muss."
+          },
+          {
+            "title": "Auf Krankheit überwachen",
+            "detail": "Achten Sie in den nächsten Wochen auf Lethargie, Lahmheit oder Fieber."
+          },
+          {
+            "title": "Kontaktieren Sie Ihren Tierarzt",
+            "detail": "Melden Sie Zeckenstiche, wenn sich Ihr Hund danach unwohl fühlt."
+          }
+        ],
+        "doNot": [
+          "Drücken Sie die Zecke NICHT zusammen, verbrennen Sie sie nicht und bedecken Sie sie NICHT mit Vaseline (dadurch gelangen Giftstoffe in den Hund)."
+        ]
+      },
+      "dog-bite-wounds": {
+        "title": "Bisswunden bei Hunden",
+        "summary": "Druck, Ruhe, Tierarzt für tiefe Wunden",
+        "coreRule": "Üben Sie festen Druck aus, um Blutungen aus Bisswunden zu kontrollieren.",
+        "actions": [
+          {
+            "title": "Üben Sie festen Druck aus",
+            "detail": "Drücken Sie 3 Minuten lang mit einem sauberen Handtuch auf blutende Wunden."
+          },
+          {
+            "title": "Kleinere Schnittwunden waschen",
+            "detail": "Reinigen Sie flache Wunden mit milder Seife und warmem Wasser."
+          },
+          {
+            "title": "Bleib ruhig",
+            "detail": "Halten Sie den Hund ruhig, um den Blutdruck und die Blutung zu senken."
+          },
+          {
+            "title": "Tiefe prüfen",
+            "detail": "Tiefe Einstiche und Risse erfordern einen Tierarzt – Bakterien fangen sich leicht ein."
+          },
+          {
+            "title": "Rufen Sie Ihren Tierarzt an",
+            "detail": "Bisswunden benötigen oft Antibiotika, auch wenn sie klein erscheinen."
+          }
+        ],
+        "doNot": [
+          "Stechen oder sondieren Sie KEINE tiefen Stichwunden.",
+          "Tragen Sie KEINE menschlichen antiseptischen Cremes oder Chemikalien auf."
+        ]
+      },
+      "poisoning": {
+        "title": "Verschlucken/Vergiftung",
+        "summary": "Gift identifizieren, sofort Tierarzt rufen",
+        "coreRule": "Stellen Sie fest, was gefressen wurde, und rufen Sie Ihren Tierarzt an, bevor Sie etwas anderes unternehmen.",
+        "actions": [
+          {
+            "title": "Identifizieren Sie das Gift",
+            "detail": "Finden Sie sofort die Verpackung, Verpackung oder den Namen der Pflanze."
+          },
+          {
+            "title": "Schätzen Sie den Betrag",
+            "detail": "Finden Sie heraus, wie viel der Hund gefressen hat und wann es passiert ist."
+          },
+          {
+            "title": "Rufen Sie sofort den Tierarzt",
+            "detail": "Teilen Sie dem Tierarzt die Einzelheiten mit, bevor Sie das Haus verlassen."
+          },
+          {
+            "title": "Sammeln Sie eine Probe",
+            "detail": "Bringen Sie eventuelle Verpackungen oder restliches Pflanzenmaterial in die Klinik."
+          },
+          {
+            "title": "Bringen Sie eine Erbrocheneprobe mit",
+            "detail": "Entnehmen Sie eine Probe, wenn der Hund bereits erbrochen hat."
+          },
+          {
+            "title": "Warten Sie nicht",
+            "detail": "Viele Giftstoffe müssen behandelt werden, bevor Symptome auftreten."
+          }
+        ],
+        "doNot": [
+          "KEIN Erbrechen herbeiführen, es sei denn, ein Tierarzt fordert Sie ausdrücklich dazu auf.",
+          "Geben Sie KEINE Milch, Salzwasser oder Hausmittel.",
+          "Warten Sie NICHT, bis sich Symptome zeigen, bevor Sie handeln."
+        ]
+      },
+      "choking": {
+        "title": "Ersticken",
+        "summary": "Maul öffnen, Brustkorb schieben, zum Tierarzt gehen",
+        "coreRule": "Machen Sie die Atemwege nur frei, wenn Sie das Objekt sehen können.",
+        "actions": [
+          {
+            "title": "Öffne den Mund",
+            "detail": "Ziehen Sie die Backen vorsichtig auseinander, um zu prüfen, ob sich ein Gegenstand darin befindet."
+          },
+          {
+            "title": "Wischen Sie über das Objekt",
+            "detail": "Benutzen Sie Ihre Finger nur dann in streichenden Bewegungen, wenn der Gegenstand locker ist."
+          },
+          {
+            "title": "Führen Sie Bruststöße durch",
+            "detail": "Legen Sie die Hände auf beide Seiten des Brustkorbs und drücken Sie kräftig nach innen."
+          },
+          {
+            "title": "Die Schwerkraft nutzen (kleine Hunde)",
+            "detail": "Heben Sie kleine Hunde an den Hinterbeinen an, damit die Schwerkraft dabei hilft, Gegenstände zu lösen."
+          },
+          {
+            "title": "Gehen Sie sofort zum Tierarzt",
+            "detail": "Begeben Sie sich auch dann in die Notaufnahme, wenn sich das Objekt löst."
+          },
+          {
+            "title": "Telefon unterwegs",
+            "detail": "Rufen Sie vorher an, damit der Tierarzt nach Atemwegsschäden suchen kann."
+          }
+        ],
+        "doNot": [
+          "Schieben Sie Ihre Finger NICHT direkt in die Kehle (dadurch wird der Gegenstand tiefer gedrückt).",
+          "Ziehen Sie KEINEN Stock heraus, wenn dieser im Hals steckt.",
+          "Lassen Sie den Hund NICHT eine Sekunde allein."
+        ]
+      },
+      "seasonal-risks": {
+        "title": "Alabama-Fäule und Blaualgen",
+        "summary": "Schlammwäsche, giftiges Wasser vermeiden – saisonale Vorbeugung",
+        "coreRule": "Waschen Sie den Schlamm nach Waldspaziergängen ab und vermeiden Sie stehendes Wasser.",
+        "actions": [
+          {
+            "title": "Schlamm abwaschen",
+            "detail": "Waschen Sie Ihren Hund sofort nach dem Spaziergang vom Waldschlamm ab."
+          },
+          {
+            "title": "Suchen Sie nach Wunden",
+            "detail": "Überprüfen Sie regelmäßig Pfoten, Beine und Bauch auf unerklärliche Hautgeschwüre."
+          },
+          {
+            "title": "Überwachen Sie die Nieren",
+            "detail": "Achten Sie auf plötzliches Erbrechen, Lethargie oder Appetitlosigkeit."
+          },
+          {
+            "title": "Vermeiden Sie giftige Seen",
+            "detail": "Halten Sie Hunde mit grünen Flocken oder braunem Schaum vom Wasser fern."
+          },
+          {
+            "title": "Sofort ausspülen",
+            "detail": "Waschen Sie den Hund mit klarem Wasser, wenn er Algen berührt."
+          },
+          {
+            "title": "Achten Sie auf einen Zusammenbruch",
+            "detail": "Suchen Sie sofort einen Tierarzt auf, wenn der Hund zuckt, erbricht oder zusammenbricht."
+          }
+        ],
+        "doNot": [
+          "Lassen Sie Ihren Hund NICHT sein Fell oder seine Pfoten lecken, nachdem er durch tiefen Winterschlamm gelaufen ist.",
+          "Lassen Sie Ihren Hund NICHT aus stehenden Gewässern oder Seen mit sichtbarem Schaum trinken."
+        ]
+      }
+    }
+  },
+  "vaccination": {
+    "reminderTitle": "Impferinnerungen",
+    "dueToday": "{{name}} ist heute fällig",
+    "dueInDays": "{{name}} ist in {{days}} Tagen fällig",
+    "overdue": "{{name}} ist um {{days}} Tage überfällig",
+    "moreInSettings": "Verwalten Sie Impfungen in den Einstellungen"
+  },
+  "verdict": {
+    "safeToWalk": "Sicher zu Fuß",
+    "useCaution": "Seien Sie vorsichtig",
+    "notSafe": "Nicht sicher zu Fuß",
+    "householdSummary": "{{safe}} sicher · {{caution}} Vorsicht · {{unsafe}} nicht sicher"
+  }
+}

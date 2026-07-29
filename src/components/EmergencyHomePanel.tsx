@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Alert,
@@ -27,6 +28,7 @@ interface EmergencyHomePanelProps {
 }
 
 export function EmergencyHomePanel({ onExpandAdvice, afterAdvice, registeredVet }: EmergencyHomePanelProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [adviceExpanded, setAdviceExpanded] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<EmergencyTopic | null>(null);
@@ -78,7 +80,7 @@ export function EmergencyHomePanel({ onExpandAdvice, afterAdvice, registeredVet 
       return;
     }
 
-    const results = searchEmergencyTopics(trimmed);
+    const results = searchEmergencyTopics(trimmed, t);
     if (results.length === 1) {
       setSelectedTopic(results[0]);
     } else {
@@ -140,7 +142,7 @@ export function EmergencyHomePanel({ onExpandAdvice, afterAdvice, registeredVet 
       <View style={styles.searchRow}>
         <TextInput
           style={styles.searchInput}
-          placeholder="Search symptoms or emergencies (e.g., chocolate, bee sting)…"
+          placeholder={t('emergency.searchPlaceholder')}
           placeholderTextColor="#888"
           value={query}
           onChangeText={handleQueryChange}
@@ -171,7 +173,7 @@ export function EmergencyHomePanel({ onExpandAdvice, afterAdvice, registeredVet 
       {registeredVet?.phone?.trim() ? (
         <Pressable style={styles.registeredVetButton} onPress={handleCallRegisteredVet}>
           <Text style={styles.registeredVetButtonText}>
-            📞 Call {registeredVet.name?.trim() || 'your vet'}
+            📞 {registeredVet.name?.trim() || t('emergency.callYourVet')}
           </Text>
         </Pressable>
       ) : null}
@@ -180,17 +182,17 @@ export function EmergencyHomePanel({ onExpandAdvice, afterAdvice, registeredVet 
         {loadingVet ? (
           <ActivityIndicator color="#fff" />
         ) : (
-          <Text style={styles.callButtonText}>📞 Call nearest vets</Text>
+          <Text style={styles.callButtonText}>📞 {t('emergency.callNearestVets')}</Text>
         )}
       </Pressable>
 
       {locationInfo ? (
         <View style={styles.locationBox}>
           <View style={styles.locationHeader}>
-            <Text style={styles.locationLabel}>Your location for the vet</Text>
+            <Text style={styles.locationLabel}>{t('emergency.locationForVet')}</Text>
             {locationInfo.copyText ? (
               <Pressable onPress={handleCopyLocation} accessibilityLabel="Copy location">
-                <Text style={styles.copyButton}>{copied ? 'Copied!' : 'Copy'}</Text>
+                <Text style={styles.copyButton}>{copied ? t('common.copied', 'Copied!') : t('common.copy')}</Text>
               </Pressable>
             ) : null}
           </View>
@@ -201,17 +203,15 @@ export function EmergencyHomePanel({ onExpandAdvice, afterAdvice, registeredVet 
           <Text style={styles.locationDetail}>{locationInfo.detail}</Text>
           <View style={styles.locationActions}>
             <Pressable style={styles.locationActionButton} onPress={handleOpenInMaps}>
-              <Text style={styles.locationActionText}>Open in Maps</Text>
+              <Text style={styles.locationActionText}>{t('emergency.openMaps')}</Text>
             </Pressable>
             <Pressable style={styles.locationActionButton} onPress={handleShareLocation}>
-              <Text style={styles.locationActionText}>Share</Text>
+              <Text style={styles.locationActionText}>{t('emergency.share')}</Text>
             </Pressable>
           </View>
         </View>
       ) : (
-        <Text style={styles.locationUnavailable}>
-          Enable location to find the nearest vet and share where you are.
-        </Text>
+        <Text style={styles.locationUnavailable}>{t('emergency.locationUnavailable')}</Text>
       )}
     </View>
   );

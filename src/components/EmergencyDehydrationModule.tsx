@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { DehydrationTriageStep } from '@/src/services/emergencyAdvice';
 
@@ -8,6 +9,7 @@ interface EmergencyDehydrationModuleProps {
 }
 
 export function EmergencyDehydrationModule({ steps, onFlagsChange }: EmergencyDehydrationModuleProps) {
+  const { t } = useTranslation();
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
 
   function toggleFlag(id: string) {
@@ -20,7 +22,7 @@ export function EmergencyDehydrationModule({ steps, onFlagsChange }: EmergencyDe
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>3-step triage check</Text>
+      <Text style={styles.heading}>{t('emergency.dehydration.triageHeading')}</Text>
       {steps.map((step, index) => (
         <Pressable
           key={step.id}
@@ -33,13 +35,17 @@ export function EmergencyDehydrationModule({ steps, onFlagsChange }: EmergencyDe
             {flagged[step.id] ? <Text style={styles.checkmark}>✓</Text> : null}
           </View>
           <View style={styles.stepContent}>
-            <Text style={styles.stepNumber}>Step {index + 1}: {step.step}</Text>
+            <Text style={styles.stepNumber}>
+              {t('emergency.dehydration.step', { number: index + 1 })}: {step.step}
+            </Text>
             <Text style={styles.stepHow}>{step.howTo}</Text>
-            <Text style={styles.stepFlag}>⚠️ Flag if: {step.flagIf}</Text>
+            <Text style={styles.stepFlag}>
+              {t('emergency.dehydration.flagIf')} {step.flagIf}
+            </Text>
           </View>
         </Pressable>
       ))}
-      <Text style={styles.hint}>Tap each step if the warning sign is present.</Text>
+      <Text style={styles.hint}>{t('emergency.dehydration.tapHint')}</Text>
     </View>
   );
 }

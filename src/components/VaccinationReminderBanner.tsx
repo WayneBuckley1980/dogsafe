@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import type { VaccinationDueItem } from '@/src/services/vaccinationReminders';
 import { formatVaccinationDueMessage } from '@/src/services/vaccinationReminders';
 
@@ -7,18 +8,20 @@ interface VaccinationReminderBannerProps {
 }
 
 export function VaccinationReminderBanner({ items }: VaccinationReminderBannerProps) {
+  const { t } = useTranslation();
+
   if (items.length === 0) return null;
 
   return (
     <View style={styles.banner} accessibilityRole="alert">
-      <Text style={styles.title}>💉 Vaccination reminder</Text>
+      <Text style={styles.title}>💉 {t('vaccination.reminderTitle')}</Text>
       {items.slice(0, 3).map((item) => (
         <Text key={item.record.id} style={styles.line}>
           {formatVaccinationDueMessage(item)}
         </Text>
       ))}
       {items.length > 3 ? (
-        <Text style={styles.more}>+{items.length - 3} more in Settings</Text>
+        <Text style={styles.more}>{t('vaccination.moreInSettings')}</Text>
       ) : null}
     </View>
   );

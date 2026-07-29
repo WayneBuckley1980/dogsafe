@@ -1,16 +1,22 @@
 import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useApp } from '@/src/context/AppContext';
+import type { AppLanguagePreference } from '@/src/i18n/languages';
+import { SUPPORTED_LANGUAGES } from '@/src/i18n/languages';
 import type { SurfaceType, VaccinationRecord } from '@/src/types/dog';
 import { isNotificationsSupported } from '@/src/services/notifications';
 import { STORE_CONFIG } from '@/src/constants/store';
 import { ALL_SURFACE_TYPES, toggleEnabledSurface } from '@/src/utils/surfaces';
 import { formatVaccinationDueMessage, getVaccinationsDueSoon } from '@/src/services/vaccinationReminders';
 
+const LANGUAGE_OPTIONS: AppLanguagePreference[] = ['auto', ...SUPPORTED_LANGUAGES];
+
 function createVaccinationId(): string {
   return `vac-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 export default function SettingsScreen() {
+  const { t } = useTranslation();
   const { settings, updateSettings } = useApp();
   const notificationsAvailable = isNotificationsSupported();
   const vaccinationsDue = getVaccinationsDueSoon(settings.vaccinations);
@@ -39,7 +45,7 @@ export default function SettingsScreen() {
   function addVaccination() {
     const record: VaccinationRecord = {
       id: createVaccinationId(),
-      label: 'Annual booster',
+      label: t('settings.annualBooster'),
       lastGivenDate: '',
       nextDueDate: '',
     };
@@ -62,48 +68,61 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Settings</Text>
+      <Text style={styles.title}>{t('settings.title')}</Text>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Your registered vet</Text>
-        <Text style={styles.sectionHint}>
-          Saved on your device for quick dial during emergencies. Based on RVC guidance to contact
-          your practice immediately in an emergency.
-        </Text>
-        <Text style={styles.fieldLabel}>Practice name</Text>
+        <Text style={styles.sectionTitle}>{t('language.title')}</Text>
+        {LANGUAGE_OPTIONS.map((option) => {
+          const selected = settings.languagePreference === option;
+          return (
+            <Pressable
+              key={option}
+              style={[styles.languageRow, selected && styles.languageRowSelected]}
+              onPress={() => updateSettings({ languagePreference: option })}
+            >
+              <Text style={[styles.languageLabel, selected && styles.languageLabelSelected]}>
+                {t(`language.${option}`)}
+              </Text>
+              {selected ? <Text style={styles.languageCheck}>✓</Text> : null}
+            </Pressable>
+          );
+        })}
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{t('settings.registeredVet')}</Text>
+        <Text style={styles.sectionHint}>{t('settings.vetHint')}</Text>
+        <Text style={styles.fieldLabel}>{t('settings.practiceName')}</Text>
         <TextInput
           style={styles.input}
           value={vet.name}
           onChangeText={(name) => updateVet({ name })}
-          placeholder="e.g. Oak Tree Veterinary Centre"
+          placeholder={t('settings.practiceNamePlaceholder')}
           placeholderTextColor="#999"
         />
-        <Text style={styles.fieldLabel}>Phone number</Text>
+        <Text style={styles.fieldLabel}>{t('settings.phoneNumber')}</Text>
         <TextInput
           style={styles.input}
           value={vet.phone}
           onChangeText={(phone) => updateVet({ phone })}
-          placeholder="e.g. 01234 567890"
+          placeholder={t('settings.phoneNumberPlaceholder')}
           placeholderTextColor="#999"
           keyboardType="phone-pad"
         />
-        <Text style={styles.fieldLabel}>Address</Text>
+        <Text style={styles.fieldLabel}>{t('settings.address')}</Text>
         <TextInput
           style={[styles.input, styles.inputMultiline]}
           value={vet.address}
           onChangeText={(address) => updateVet({ address })}
-          placeholder="Street, town, postcode"
+          placeholder={t('settings.addressPlaceholder')}
           placeholderTextColor="#999"
           multiline
         />
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Vaccinations</Text>
-        <Text style={styles.sectionHint}>
-          Record last and next due dates (YYYY-MM-DD). Reminders appear on Home when due within 7
-          days.
-        </Text>
+        <Text style={styles.sectionTitle}>{t('settings.vaccinations')}</Text>
+        <Text style={styles.sectionHint}>{t('settings.vaccinationsHint')}</Text>
         {vaccinationsDue.length > 0 ? (
           <View style={styles.dueBanner}>
             {vaccinationsDue.map((item) => (
@@ -115,15 +134,15 @@ export default function SettingsScreen() {
         ) : null}
         {settings.vaccinations.map((record) => (
           <View key={record.id} style={styles.vaccinationCard}>
-            <Text style={styles.fieldLabel}>Vaccination name</Text>
+            <Text style={styles.fieldLabel}>{t('settings.vaccinationName')}</Text>
             <TextInput
               style={styles.input}
               value={record.label}
               onChangeText={(label) => updateVaccination(record.id, { label })}
-              placeholder="e.g. Kennel cough, Rabies"
+              placeholder={t('settings.vaccinationNamePlaceholder')}
               placeholderTextColor="#999"
             />
-            <Text style={styles.fieldLabel}>Last given (YYYY-MM-DD)</Text>
+            <Text style={styles.fieldLabel}>{t('settings.lastGiven')}</Text>
             <TextInput
               style={styles.input}
               value={record.lastGivenDate}
@@ -131,7 +150,7 @@ export default function SettingsScreen() {
               placeholder="2026-01-15"
               placeholderTextColor="#999"
             />
-            <Text style={styles.fieldLabel}>Next due (YYYY-MM-DD)</Text>
+            <Text style={styles.fieldLabel}>{t('settings.nextDue')}</Text>
             <TextInput
               style={styles.input}
               value={record.nextDueDate}
@@ -139,58 +158,55 @@ export default function SettingsScreen() {
               placeholder="2027-01-15"
               placeholderTextColor="#999"
             />
-            <Text style={styles.fieldLabel}>Notes (optional)</Text>
+            <Text style={styles.fieldLabel}>{t('settings.notesOptional')}</Text>
             <TextInput
               style={styles.input}
               value={record.notes ?? ''}
               onChangeText={(notes) => updateVaccination(record.id, { notes })}
-              placeholder="Batch number, vet name, etc."
+              placeholder={t('settings.notesPlaceholder')}
               placeholderTextColor="#999"
             />
             <Pressable style={styles.removeButton} onPress={() => removeVaccination(record.id)}>
-              <Text style={styles.removeButtonText}>Remove</Text>
+              <Text style={styles.removeButtonText}>{t('common.remove')}</Text>
             </Pressable>
           </View>
         ))}
         <Pressable style={styles.addButton} onPress={addVaccination}>
-          <Text style={styles.addButtonText}>+ Add vaccination</Text>
+          <Text style={styles.addButtonText}>+ {t('settings.addVaccination')}</Text>
         </Pressable>
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Display</Text>
+        <Text style={styles.sectionTitle}>{t('settings.display')}</Text>
         <View style={styles.row}>
-          <Text>24-hour clock</Text>
+          <Text>{t('settings.clock24')}</Text>
           <Switch
             value={settings.timeFormat === '12h'}
             onValueChange={(value) =>
               updateSettings({ timeFormat: value ? '12h' : '24h' })
             }
           />
-          <Text>12-hour clock</Text>
+          <Text>{t('settings.clock12')}</Text>
         </View>
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Units</Text>
+        <Text style={styles.sectionTitle}>{t('settings.units')}</Text>
         <View style={styles.row}>
-          <Text>Celsius (°C)</Text>
+          <Text>{t('settings.celsius')}</Text>
           <Switch
             value={settings.temperatureUnit === 'fahrenheit'}
             onValueChange={(value) =>
               updateSettings({ temperatureUnit: value ? 'fahrenheit' : 'celsius' })
             }
           />
-          <Text>Fahrenheit (°F)</Text>
+          <Text>{t('settings.fahrenheit')}</Text>
         </View>
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Walking surfaces</Text>
-        <Text style={styles.sectionHint}>
-          Turn on every surface you walk on. Safety checks use the strictest result across enabled
-          surfaces.
-        </Text>
+        <Text style={styles.sectionTitle}>{t('settings.surfaces')}</Text>
+        <Text style={styles.sectionHint}>{t('settings.surfacesHint')}</Text>
         {ALL_SURFACE_TYPES.map((surface) => (
           <View key={surface} style={styles.switchRow}>
             <Text style={styles.capitalize}>{surface}</Text>
@@ -203,39 +219,36 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Notifications</Text>
+        <Text style={styles.sectionTitle}>{t('settings.notifications')}</Text>
         {!notificationsAvailable && (
-          <Text style={styles.webNote}>
-            Push notifications are available on iOS and Android. Use the mobile app for walk and heat
-            alerts.
-          </Text>
+          <Text style={styles.webNote}>{t('settings.notificationsWebNote')}</Text>
         )}
         <SettingSwitch
-          label="Enable notifications"
+          label={t('settings.enableNotifications')}
           value={settings.notificationsEnabled}
           onChange={(value) => updateSettings({ notificationsEnabled: value })}
           disabled={!notificationsAvailable}
         />
         <SettingSwitch
-          label="High-temperature alerts"
+          label={t('settings.heatAlerts')}
           value={settings.heatAlertsEnabled}
           onChange={(value) => updateSettings({ heatAlertsEnabled: value })}
           disabled={!notificationsAvailable}
         />
         <SettingSwitch
-          label="Walk window reminders"
+          label={t('settings.walkReminders')}
           value={settings.walkWindowAlertsEnabled}
           onChange={(value) => updateSettings({ walkWindowAlertsEnabled: value })}
           disabled={!notificationsAvailable}
         />
         <SettingSwitch
-          label="Condition change alerts"
+          label={t('settings.conditionAlerts')}
           value={settings.conditionChangeAlertsEnabled}
           onChange={(value) => updateSettings({ conditionChangeAlertsEnabled: value })}
           disabled={!notificationsAvailable}
         />
         <SettingSwitch
-          label="Morning summary"
+          label={t('settings.morningSummary')}
           value={settings.morningSummaryEnabled}
           onChange={(value) => updateSettings({ morningSummaryEnabled: value })}
           disabled={!notificationsAvailable}
@@ -243,26 +256,20 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Privacy</Text>
-        <Text style={styles.body}>
-          Your location, vet details, and dog profiles stay on this device. Weather data is fetched
-          directly from Open-Meteo using coordinates only.
-        </Text>
-        <Text style={styles.disclaimer}>
-          DogSafe provides safety estimates and general first-aid guidance aligned with RVC and
-          RSPCA public advice. It is not a substitute for professional veterinary care.
-        </Text>
+        <Text style={styles.sectionTitle}>{t('settings.privacy')}</Text>
+        <Text style={styles.body}>{t('settings.privacyBody')}</Text>
+        <Text style={styles.disclaimer}>{t('settings.privacyDisclaimer')}</Text>
         <Pressable
           onPress={() => Linking.openURL(STORE_CONFIG.privacyPolicyUrl)}
           accessibilityRole="link"
         >
-          <Text style={styles.link}>Privacy Policy</Text>
+          <Text style={styles.link}>{t('settings.privacyPolicy')}</Text>
         </Pressable>
         <Pressable
           onPress={() => Linking.openURL(`mailto:${STORE_CONFIG.supportEmail}`)}
           accessibilityRole="link"
         >
-          <Text style={styles.link}>Contact support</Text>
+          <Text style={styles.link}>{t('settings.contactSupport')}</Text>
         </Pressable>
       </View>
     </ScrollView>
@@ -316,6 +323,33 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
     marginBottom: 10,
+  },
+  languageRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    marginBottom: 6,
+    backgroundColor: '#F7F9FC',
+  },
+  languageRowSelected: {
+    backgroundColor: '#E3F2FD',
+    borderWidth: 1,
+    borderColor: '#1565C0',
+  },
+  languageLabel: {
+    fontSize: 15,
+    color: '#333',
+  },
+  languageLabelSelected: {
+    fontWeight: '700',
+    color: '#1565C0',
+  },
+  languageCheck: {
+    color: '#1565C0',
+    fontWeight: '800',
   },
   fieldLabel: {
     fontSize: 12,

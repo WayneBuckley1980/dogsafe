@@ -1,10 +1,12 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import { SEEK_IMMEDIATE_VET_BANNER } from '@/src/services/emergencyAdvice';
 
 export function EmergencyCriticalBanner() {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.banner} accessibilityRole="alert">
-      <Text style={styles.text}>{SEEK_IMMEDIATE_VET_BANNER}</Text>
+      <Text style={styles.text}>{t('emergency.seekImmediateVet')}</Text>
     </View>
   );
 }

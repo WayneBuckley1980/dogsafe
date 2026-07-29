@@ -1,4 +1,5 @@
 import type { VaccinationRecord } from '@/src/types/dog';
+import i18n from '@/src/i18n';
 import { isNotificationsSupported } from '@/src/services/notifications';
 
 const REMINDER_DAYS_BEFORE = 7;
@@ -40,14 +41,15 @@ export function getVaccinationsDueSoon(
 }
 
 export function formatVaccinationDueMessage(item: VaccinationDueItem): string {
+  const name = item.record.label;
   if (item.isOverdue) {
     const days = Math.abs(item.daysUntilDue);
-    return `${item.record.label} was due ${days} day${days === 1 ? '' : 's'} ago. Contact your vet.`;
+    return i18n.t('vaccination.overdue', { name, days });
   }
   if (item.daysUntilDue === 0) {
-    return `${item.record.label} is due today. Contact your vet to book.`;
+    return i18n.t('vaccination.dueToday', { name });
   }
-  return `${item.record.label} is due in ${item.daysUntilDue} day${item.daysUntilDue === 1 ? '' : 's'}.`;
+  return i18n.t('vaccination.dueInDays', { name, days: item.daysUntilDue });
 }
 
 export async function syncVaccinationReminders(
@@ -81,7 +83,7 @@ export async function syncVaccinationReminders(
       await Notifications.scheduleNotificationAsync({
         identifier: `${VACCINATION_NOTIFICATION_PREFIX}${item.record.id}`,
         content: {
-          title: 'DogSafe — vaccination due soon',
+          title: i18n.t('vaccination.reminderTitle'),
           body: formatVaccinationDueMessage({ ...item, daysUntilDue: REMINDER_DAYS_BEFORE }),
           sound: 'default',
         },

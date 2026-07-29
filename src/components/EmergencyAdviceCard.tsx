@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
-  EMERGENCY_TOPICS,
+  getEmergencyTopics,
   searchEmergencyTopics,
   shouldShowCriticalVetBanner,
   type EmergencyTopic,
@@ -28,13 +29,15 @@ export function EmergencyAdviceCard({
   selectedTopic,
   onSelectedTopicChange,
 }: EmergencyAdviceCardProps) {
+  const { t } = useTranslation();
   const trimmedQuery = searchQuery.trim();
   const [dehydrationCritical, setDehydrationCritical] = useState(false);
+  const allTopics = useMemo(() => getEmergencyTopics(t), [t, searchQuery]);
 
   const visibleTopics = useMemo(() => {
-    if (trimmedQuery) return searchEmergencyTopics(trimmedQuery);
-    return EMERGENCY_TOPICS;
-  }, [trimmedQuery]);
+    if (trimmedQuery) return searchEmergencyTopics(searchQuery, t);
+    return allTopics;
+  }, [trimmedQuery, searchQuery, t, allTopics]);
 
   const showCriticalBanner = shouldShowCriticalVetBanner(
     searchQuery,
@@ -44,11 +47,11 @@ export function EmergencyAdviceCard({
 
   const headerSubtitle = trimmedQuery
     ? visibleTopics.length === 0
-      ? 'No match — try another term or call a vet'
+      ? t('emergency.noResults')
       : visibleTopics.length === 1
-        ? `Showing: ${visibleTopics[0].title}`
-        : `${visibleTopics.length} matches for “${trimmedQuery}”`
-    : `${EMERGENCY_TOPICS.length} emergencies — bleeding, CPR, poisoning, and more`;
+        ? visibleTopics[0].title
+        : `${visibleTopics.length} · ${trimmedQuery}`
+    : t('emergency.collapsedHint', { count: allTopics.length });
 
   return (
     <View style={styles.card}>
@@ -63,10 +66,10 @@ export function EmergencyAdviceCard({
         }}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
-        accessibilityLabel={`Dog first aid. ${expanded ? 'Collapse' : 'Expand'} emergency advice.`}
+        accessibilityLabel={t('emergency.cardTitle')}
       >
         <View style={styles.headerText}>
-          <Text style={styles.cardTitle}>🚨 Dog first aid & emergencies</Text>
+          <Text style={styles.cardTitle}>🚨 {t('emergency.cardTitle')}</Text>
           {!expanded ? <Text style={styles.collapsedHint}>{headerSubtitle}</Text> : null}
         </View>
         <Text style={styles.chevron}>{expanded ? '▾' : '▸'}</Text>
@@ -79,10 +82,10 @@ export function EmergencyAdviceCard({
           ) : null}
           {visibleTopics.length === 0 && trimmedQuery ? (
             <View style={styles.noResults}>
-              <Text style={styles.noResultsText}>No emergency guide matches that search.</Text>
+              <Text style={styles.noResultsText}>{t('emergency.noResults')}</Text>
               {onFindVet ? (
                 <Pressable style={styles.noResultsButton} onPress={onFindVet}>
-                  <Text style={styles.noResultsButtonText}>Call nearest vets instead</Text>
+                  <Text style={styles.noResultsButtonText}>{t('emergency.callNearestVets')}</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -92,7 +95,6 @@ export function EmergencyAdviceCard({
               selectedTopic={selectedTopic}
               onSelectTopic={onSelectedTopicChange}
               onFindVet={onFindVet}
-              searchQuery={searchQuery}
               onCriticalStateChange={setDehydrationCritical}
             />
           )}
