@@ -1,0 +1,504 @@
+{
+  "common": {
+    "edit": "Edit",
+    "copied": "Copied!",
+    "showToday": "Show today"
+  },
+  "home": {
+    "addDogHint": "Add your first dog",
+    "emptyDogsText": "Add a dog profile to get personalized safety advice.",
+    "refreshing": "Updating…",
+    "updatedAt": "Updated {{time}}",
+    "lastUpdatedStale": "Last updated {{time}} · Refreshing…",
+    "estSunnySurface": "Est. sunny {{surface}}:",
+    "estShadeGrass": "Est. shade/grass:",
+    "tapSurfaceEstimate": "Tap to see how surface temperatures are estimated",
+    "surfaceEstimateTitle": "Surface temperature estimates",
+    "surfaceEstimateSubtitle": "Screening tool — not a direct measurement",
+    "handTestTitle7": "7-second hand test",
+    "handTestBodyExtended": "Press the back of your hand on the pavement for 7 seconds. If it is too hot for you, it is too hot for paw pads. Estimates are screening tools — not veterinary advice.",
+    "windUv": "Wind: {{wind}} km/h · UV {{uv}}"
+  },
+  "surfaces": {
+    "asphalt": "asphalt",
+    "concrete": "concrete",
+    "grass": "grass"
+  },
+  "safety": {
+    "reasons": {
+      "hardSurfaceCaution": "Hard surfaces may be too hot — use grass and shade only",
+      "hardSurfaceUnsafe": "Hard surfaces are unsafe right now — avoid asphalt and concrete",
+      "conditionsGood": "Conditions look good for {{dogName}} right now.",
+      "conditionsGoodGrass": "Conditions look good for {{dogName}} on shaded grass only.",
+      "hardSurfacesPrefix": "Hard surfaces: {{reason}}",
+      "pavementTooHot": "Estimated {{surface}}: {{temp}} — too hot for {{dogName}} ({{breed}})",
+      "heatstrokeRisk": "Feels like {{temp}} — heatstroke risk; keep walks under 10 minutes",
+      "grassWarmSun": "Grass may be warm in direct sun ({{temp}}) — use shaded grass only",
+      "pavementWarm": "Estimated {{surface}}: {{temp}} — use grass/shade and keep walks short"
+    }
+  },
+  "heat": {
+    "level": {
+      "none": "No Heat Alert",
+      "watch": "Heat Watch",
+      "warning": "Heat Warning",
+      "danger": "Heat Danger"
+    },
+    "message": {
+      "comfortable": "Temperatures are comfortable for walking.",
+      "watch": "Short walks only; bring water and avoid midday sun.",
+      "warning": "Limit exercise and keep walks short. Brachycephalic, senior, and puppy dogs are at elevated risk.",
+      "danger": "Avoid outdoor exercise; heatstroke risk is high. Walk only if essential, in shade, with water."
+    },
+    "carWarning": "Never leave dogs in parked cars. Even on mild days, car interiors can become dangerously hot within minutes.",
+    "carSafetyReminder": "Car Safety Reminder",
+    "heatstroke": {
+      "signs": [
+        "Excessive panting or difficulty breathing",
+        "Drooling more than usual",
+        "Lethargy or weakness",
+        "Vomiting or diarrhea",
+        "Collapse or unresponsiveness"
+      ],
+      "actions": [
+        "Move your dog to shade or air conditioning immediately",
+        "Offer small amounts of cool (not ice-cold) water",
+        "Apply cool (not cold) water to paws, belly, and ears",
+        "Contact your vet if symptoms persist or worsen"
+      ]
+    },
+    "tapForDetails": "Tap for heat safety details",
+    "heatstrokeSignsTitle": "Heatstroke signs",
+    "whatToDoTitle": "What to do",
+    "indoorSkipWalkTitle": "Indoor activities if you skip the walk",
+    "indoorSkipWalkIntro": "Tap an activity for a step-by-step guide you can do at home.",
+    "indoorInsteadTitle": "Indoor activities instead of a walk",
+    "indoorInsteadIntro": "When it is too hot for safe walking, tap an activity below for ideas and instructions.",
+    "parkedCarTitle": "Parked car warning",
+    "statsLine": "Air {{air}} · Feels like {{feelsLike}}"
+  },
+  "winter": {
+    "title": "Winter Hazards",
+    "adviceTitle": "Winter hazard advice",
+    "tapForAdvice": "Tap for full advice",
+    "ice": {
+      "possible": "Icy surfaces possible — slip and paw injury risk.",
+      "tip": "Consider booties and keep walks on cleared paths."
+    },
+    "salt": {
+      "message": "Road salt and de-icers may be on pavements.",
+      "tip": "Rinse paws after walks and avoid licking treated surfaces."
+    },
+    "frostbite": {
+      "message": "Wind chill feels like {{temp}} — frostbite risk for exposed paws and ears.",
+      "tip": "Limit time outside; use booties and a coat for thin-coated or small dogs."
+    },
+    "freezingPrecip": {
+      "message": "Freezing precipitation — avoid hard surfaces.",
+      "tip": "Wait for conditions to improve or walk on indoor alternatives."
+    }
+  },
+  "walkWeather": {
+    "storm": {
+      "message": "Thunderstorm in the forecast",
+      "tip": "Avoid walking — seek shelter until the storm passes."
+    },
+    "heavyRain": {
+      "message": "Heavy rain expected",
+      "tip": "Short toilet breaks only; dry your dog thoroughly afterward."
+    },
+    "highWind": {
+      "message": "Strong winds ({{speed}} km/h)",
+      "tip": "Keep dogs on lead; watch for blowing debris and cold wind chill."
+    },
+    "snow": {
+      "message": "{{condition}} in the forecast",
+      "tip": "Salt and ice may be present — rinse paws after walks."
+    }
+  },
+  "pavement": {
+    "severity": {
+      "dangerouslyHot": "dangerously hot",
+      "tooHot": "too hot"
+    },
+    "sunWarning": "Air temperature is {{airTemp}}, but direct sun means {{surface}} may be {{severity}} for paws (~{{surfaceTemp}}).",
+    "bannerTitle": "Direct sun — hot pavement",
+    "bannerHint": "Stick to grass or shaded paths, or walk when UV is lower. Use the 7-second hand test before stepping on hard surfaces."
+  },
+  "walkWindows": {
+    "title": "Best Walk Windows",
+    "subtitle": "Recommended times for the next 12–24 hours",
+    "noDogsNotice": "Add dog profiles to get personalized walk windows.",
+    "peakHeatTitle": "Expected peak heat",
+    "noWindows": "No suitable walk windows found in the next 24 hours.",
+    "hourlyTitle": "Next 24 hours",
+    "hourlySubtitle": "Green = safe · Amber = caution · Red = not safe",
+    "period": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "night": "Night"
+    },
+    "reason": {
+      "safeCold": "{{period}} — safe to walk (~{{temp}})",
+      "safeCool": "{{period}} cool spell (~{{temp}}) — best conditions for your dogs",
+      "caution": "{{period}} cooler period (~{{temp}}) — shorter walks, shade and water",
+      "risky": "{{period}} window (~{{temp}}) — some risk remains, use extra care",
+      "allDaySafe": "Safe to walk anytime today (~{{temp}})"
+    }
+  },
+  "notifications": {
+    "banner": {
+      "safe": "Good conditions for walking",
+      "caution": "Use caution when walking your dog",
+      "unsafe": "Do not walk — heat warning"
+    },
+    "weatherLine": "{{temp}} · Feels like {{feelsLike}}",
+    "morningSummary": {
+      "title": "DogSafe morning summary",
+      "verdictNow": "{{verdict}} right now",
+      "bestWindow": "Best walk window: {{window}}",
+      "peakHeat": "Peak heat around {{time}}"
+    },
+    "afternoonCheck": {
+      "title": "DogSafe afternoon check",
+      "bestWindow": "Best walk window today: {{window}}",
+      "tapHourly": "Tap for hourly walk times"
+    },
+    "saferWindow": {
+      "title": "Safer walk window coming up",
+      "expected": "Good conditions expected {{window}}",
+      "tapWalkTimes": "Tap to view walk times"
+    },
+    "heatRising": {
+      "title": "Heat rising soon",
+      "expected": "High heat expected around {{time}}",
+      "planEarlier": "Plan an earlier walk if you can"
+    },
+    "conditionChanged": {
+      "title": "Walk conditions changed",
+      "now": "Now {{verdict}}",
+      "tapWalkTimes": "Tap for walk times today"
+    },
+    "heatAlert": {
+      "unsafeBody": "High heat — limit outdoor time and keep your dog cool.",
+      "tapSaferWindows": "Tap for safer walk windows"
+    }
+  },
+  "weather": {
+    "tomorrow": "Tomorrow",
+    "codes": {
+      "clear": "Clear",
+      "cloudy": "Cloudy",
+      "fog": "Fog",
+      "drizzle": "Drizzle",
+      "rain": "Rain",
+      "snow": "Snow",
+      "showers": "Showers",
+      "snowShowers": "Snow showers",
+      "thunderstorm": "Thunderstorm",
+      "unknown": "Unknown"
+    }
+  },
+  "advice": {
+    "whyThisRating": "Why this rating",
+    "whatYouShouldDo": "What you should do",
+    "indoorInsteadTitle": "Indoor activities instead of a walk",
+    "indoorInsteadColdBody": "When it is too cold or icy outside, tap an activity below for a step-by-step guide.",
+    "indoorInsteadHotBody": "When it is too hot for paw-safe walking, tap an activity below for a step-by-step guide.",
+    "indoorTitle": "Indoor activities",
+    "indoorDefaultBody": "Tap an activity below for step-by-step enrichment ideas you can do at home.",
+    "indoorRiskyBody": "When outdoor conditions are risky, tap an activity below for a step-by-step guide.",
+    "unsafeHotBody": "Conditions are not safe for normal walks. Protect your dog from heat and hot surfaces.",
+    "unsafeColdBody": "Conditions are not safe for normal walks. Protect your dog from cold, ice, and treated surfaces.",
+    "unsafeGenericBody": "Conditions are not safe for a normal walk right now.",
+    "surfaceEstimateTitle": "How we estimate surface temperature",
+    "pavementExplanation": "DogSafe does not measure pavement directly. We estimate surface temperature from live weather data — air temperature, UV index, cloud cover, wind speed, time of day, and your chosen surface type (asphalt, concrete, or grass). Sunny asphalt absorbs the most heat; grass and shade stay cooler. These figures are screening tools only. Always use the 7-second hand test on the actual surface before walking.",
+    "estimatedSurfaceTitle": "Estimated surface temperatures",
+    "beforeYouWalk": "Before you walk",
+    "beforeYouWalkItems": [
+      "Press the back of your hand on the pavement for 7 seconds",
+      "If it is uncomfortable for you, it is too hot for paw pads",
+      "Prefer grass, shade, and early morning or evening walks in warm weather",
+      "These estimates cannot replace checking the actual surface your dog will walk on"
+    ],
+    "aboutSurfaceTitle": "About {{surface}} surfaces",
+    "aboutSurface": {
+      "grass": "Grass stays cooler than hard surfaces but can still warm up in direct sun. Shaded grass is usually the safest option in hot weather.",
+      "concrete": "Concrete heats up less than asphalt but can still burn paws on hot, sunny days.",
+      "asphalt": "Asphalt absorbs the most heat and can reach temperatures far above air temperature in direct sun."
+    },
+    "cautionWalkTips": [
+      "Walk early morning or late evening when surfaces are cooler",
+      "Stay on grass, dirt paths, or shaded routes — avoid hot asphalt",
+      "Bring water and take frequent breaks in the shade",
+      "Keep walks short (5–15 minutes depending on your dog)",
+      "Check paw pads during and after the walk",
+      "Watch for heavy panting, slowing down, or seeking shade"
+    ],
+    "unsafeWalkTips": [
+      "Skip the walk unless it is essential (e.g. toilet break only)",
+      "If you must go out, stay on grass for 2–3 minutes maximum",
+      "Never walk on hot asphalt, concrete, or sand in these conditions",
+      "Keep your dog indoors in air conditioning or a cool, shaded room",
+      "Offer fresh water and monitor for signs of heat or cold stress",
+      "Check the Walk Times tab for safer windows later today"
+    ],
+    "coldWalkTips": [
+      "Use a well-fitted coat for thin-coated, small, or senior dogs",
+      "Consider booties to protect paws from ice, salt, and grit",
+      "Keep walks shorter and watch for lifting paws or shivering",
+      "Rinse and dry paws after walks if salt or de-icer may be present",
+      "Avoid icy paths — stick to cleared, gritted routes where possible",
+      "Dry your dog thoroughly when you come back inside"
+    ],
+    "tapForAdvice": "Tap for advice on what to do",
+    "tapForAdviceAndActivities": "Tap for advice and alternative activities",
+    "householdAdviceSubtitle": "Advice for your household",
+    "householdCautionSubtitle": "Check details — shaded grass only if hot; avoid tarmac, concrete, and direct sun",
+    "householdSummarySubtitle": "Household summary for all saved dogs"
+  },
+  "verdictCard": {
+    "accessibilityAdvice": "{{name}}: {{verdict}}. Tap for advice."
+  },
+  "indoorActivities": {
+    "sectionTitle": "Indoor activities",
+    "sectionHotTitle": "Indoor activities instead of a walk",
+    "sectionColdTitle": "Indoor activities instead of a walk",
+    "sectionDefaultTitle": "Indoor activities",
+    "tapIntro": "Tap an activity for a step-by-step guide you can do at home.",
+    "cardAccessibility": "{{title}}. {{summary}}. Tap for how-to guide.",
+    "scent-games": {
+      "title": "Scent games",
+      "summary": "Hide treats around a room for nose work",
+      "description": "Scent games use your dog's natural sniffing instinct to tire them out mentally. A few minutes of nose work can be as tiring as a short walk.",
+      "steps": [
+        "Start in one room with your dog in another area or on a stay.",
+        "Hide 5–10 small treats in easy spots — on a chair leg, behind a door, under a mug.",
+        "Say \"find it\" and let your dog search. Praise each find.",
+        "Make hides harder over time: under cushions, inside boxes, or on different levels.",
+        "Keep sessions to 5–10 minutes so your dog stays engaged and does not get frustrated."
+      ]
+    },
+    "training": {
+      "title": "Training session",
+      "summary": "Short trick or obedience practice in a cool room",
+      "description": "Training burns mental energy and strengthens your bond. Short, positive sessions work best — especially when outdoor exercise is limited.",
+      "steps": [
+        "Pick one or two cues to practice: sit, down, stay, leave it, or a fun trick like spin or paw.",
+        "Use small treats and keep sessions to 3–5 minutes.",
+        "Reward instantly when your dog gets it right — timing matters more than volume of treats.",
+        "End on a success so your dog wants to play again next time.",
+        "In hot weather, train in the coolest room with water nearby."
+      ]
+    },
+    "frozen-kong": {
+      "title": "Frozen Kong",
+      "summary": "Stuffed, frozen food toy for long-lasting enrichment",
+      "description": "A Kong or similar toy stuffed with wet food and frozen gives your dog a calming, cooling activity that keeps them occupied indoors.",
+      "steps": [
+        "Stuff a Kong with wet dog food, plain yoghurt, or mashed banana (check foods are safe for your dog).",
+        "Plug the small end with peanut butter (xylitol-free) or soft cheese if needed.",
+        "Freeze for 2–4 hours or overnight.",
+        "Give on a mat or towel in a cool spot — it can get messy as it melts.",
+        "Supervise the first few times to ensure your dog chews safely."
+      ]
+    },
+    "snuffle-mat": {
+      "title": "Snuffle mat",
+      "summary": "Fabric mat with hidden treats for foraging",
+      "description": "A snuffle mat is a rubber or fabric base with fleece strips where you hide kibble or treats. Dogs sniff and forage — great low-impact enrichment.",
+      "steps": [
+        "Sprinkle dry treats or kibble into the fleece folds of the mat.",
+        "Place the mat on the floor and let your dog sniff out every piece.",
+        "No mat? Use a towel folded in layers with treats tucked inside.",
+        "Start with easy hides, then bury treats deeper as your dog learns the game.",
+        "Wash the mat regularly and adjust portion size so you are not overfeeding."
+      ]
+    },
+    "indoor-fetch": {
+      "title": "Indoor fetch",
+      "summary": "Soft toy fetch on non-slip flooring",
+      "description": "A gentle game of fetch in a hallway or large room lets active dogs burn energy without going outside. Use soft toys to protect floors and furniture.",
+      "steps": [
+        "Clear breakables and choose a hallway or room with grip (avoid slippery tiles).",
+        "Use a soft ball or plush toy — not anything hard or bouncy off walls.",
+        "Keep throws low and short; 5–10 throws is often enough.",
+        "Stop if your dog gets too excited or panting heavily — especially in warm weather.",
+        "Mix with a sit or drop before each throw for extra mental work."
+      ]
+    },
+    "chew-time": {
+      "title": "Chew time",
+      "summary": "Safe, size-appropriate chew for calm enrichment",
+      "description": "Chewing is a natural stress reliever for dogs. An appropriate chew toy keeps them settled when walks are not an option.",
+      "steps": [
+        "Choose a chew sized for your dog — big enough that it cannot be swallowed whole.",
+        "Options include rubber chew toys, digestible dental chews, or filled bones (ask your vet what suits your dog).",
+        "Give the chew in a quiet spot on a bed or mat.",
+        "Supervise and remove the chew if pieces break off or it becomes small enough to swallow.",
+        "Limit time if your dog is an aggressive chewer to protect teeth."
+      ]
+    },
+    "grooming-bonding": {
+      "title": "Grooming & bonding",
+      "summary": "Brush, massage, or calm one-to-one time",
+      "description": "Quiet grooming and gentle massage lower stress and build trust. Ideal when your dog needs to stay cool or warm indoors.",
+      "steps": [
+        "Sit with your dog in a comfortable, calm space.",
+        "Brush in the direction of the coat using a brush suited to their fur type.",
+        "Check ears, paws, and coat for anything unusual while you groom.",
+        "Try slow strokes along the shoulders and chest — many dogs find this relaxing.",
+        "Keep sessions short and pair with soft praise; stop if your dog moves away."
+      ]
+    },
+    "dig-box": {
+      "title": "Dig box",
+      "summary": "Cardboard box filled with hidden treats",
+      "description": "A DIY dig box lets dogs scratch and forage safely indoors — useful for breeds that love to dig, without wrecking the garden.",
+      "steps": [
+        "Use a shallow cardboard box or plastic tray.",
+        "Fill with scrunched paper, old towels, or dry leaves (if safe and clean).",
+        "Hide treats throughout the layers.",
+        "Let your dog dig and sniff to find them — supervise to prevent eating paper.",
+        "Discard wet or shredded material and make a fresh box next time."
+      ]
+    },
+    "hide-and-seek": {
+      "title": "Hide and seek",
+      "summary": "Call your dog between rooms for a fun game",
+      "description": "Hide and seek encourages your dog to use their ears and nose to find you. It is simple, free, and works well in cold or wet weather.",
+      "steps": [
+        "Have someone hold your dog or ask for a stay if they know it.",
+        "Hide in another room, behind a door, or under a blanket.",
+        "Call their name once in an excited, happy voice.",
+        "Celebrate big when they find you with treats or praise.",
+        "Increase difficulty gradually — hide farther away or in less obvious spots."
+      ]
+    },
+    "food-puzzles": {
+      "title": "Food puzzles",
+      "summary": "Treat-dispensing balls and puzzle feeders",
+      "description": "Puzzle feeders make your dog work for their food, slowing eating and providing mental stimulation without needing outdoor space.",
+      "steps": [
+        "Fill a treat ball, puzzle feeder, or muffin tin (with tennis balls covering cups) with kibble.",
+        "Show your dog how it works — roll the ball or lift one cup so a treat falls out.",
+        "Let them problem-solve. Start easy so they do not give up.",
+        "Use part of their normal meal ration so you are not adding extra calories.",
+        "Supervise first use to ensure they do not chew the puzzle itself."
+      ]
+    },
+    "obstacle-course": {
+      "title": "Indoor obstacle course",
+      "summary": "Cushions, boxes, and tunnels for gentle exercise",
+      "description": "A homemade obstacle course gives physical and mental exercise indoors when icy paths or cold winds make walks risky.",
+      "steps": [
+        "Line up cushions to step over, a broom across two chairs to crawl under, and a box tunnel.",
+        "Lure your dog through with treats — go slowly at first.",
+        "Reward each obstacle separately before chaining them together.",
+        "Keep jumps low; avoid slippery surfaces and sharp corners.",
+        "Sessions of 5–10 minutes are plenty for most dogs."
+      ]
+    },
+    "tug-indoor": {
+      "title": "Indoor tug",
+      "summary": "Tug-of-war with rules in a safe space",
+      "description": "Tug is a high-energy indoor game when played with clear rules: your dog releases on cue and play stops if teeth touch skin.",
+      "steps": [
+        "Use a dedicated tug toy — not socks or clothing.",
+        "Play in a room with space and good footing.",
+        "Teach \"drop it\" before intense play — swap for a treat if needed.",
+        "Keep sessions short (2–3 minutes) and end while your dog still wants more.",
+        "Skip tug if your dog guards toys; try fetch or puzzles instead."
+      ]
+    }
+  },
+  "dogs": {
+    "title": "Your Dogs",
+    "emptyTitle": "No dogs yet",
+    "emptyText": "Add profiles for each dog in your household.",
+    "addDog": "+ Add dog",
+    "edit": "Edit",
+    "removeTitle": "Remove dog?",
+    "removeMessage": "Remove {{name}} from your household?",
+    "removeFailedTitle": "Could not remove dog",
+    "removeFailedMessage": "Please try again.",
+    "newDog": "New dog",
+    "editDog": "Edit dog",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Dog name",
+      "breed": "Breed",
+      "breedPlaceholder": "Search breeds",
+      "size": "Size",
+      "age": "Age",
+      "traits": "Custom traits",
+      "brachycephalic": "Flat-faced (brachycephalic)",
+      "doubleCoat": "Double coat",
+      "thinCoat": "Thin coat",
+      "photo": "Photo",
+      "addPhoto": "Add photo",
+      "removePhoto": "Remove photo",
+      "save": "Save Changes",
+      "deleteDog": "Remove Dog",
+      "mixedBreed": "Mixed breed"
+    }
+  },
+  "log": {
+    "subtitle": "Track walks, activities, and notes for your dogs.",
+    "logWalk": "Log a walk",
+    "walkLogged": "Walk logged",
+    "deleteTitle": "Delete entry?",
+    "deleteMessage": "This cannot be undone.",
+    "tapNotes": "Tap to add notes",
+    "emptyDay": "Nothing logged on {{day}}. Tap a highlighted day on the calendar or log a walk above.",
+    "emptyAll": "No walks or activities logged yet. Tap above after a good stroll.",
+    "walkNotes": "Walk notes",
+    "activityNotes": "Activity notes",
+    "notesPlaceholder": "How did it go? Route, behaviour, paw check…",
+    "deleteEntry": "Delete entry"
+  },
+  "streak": {
+    "niceOne": "Nice one!",
+    "walkLogged": "Walk logged!",
+    "activityLogged": "Activity logged!",
+    "dayStreak": "1 day streak",
+    "daysStreak": "{{count}} days streak",
+    "welcomeBack": "Welcome back!"
+  },
+  "breeds": {
+    "unknown": "Unknown breed",
+    "ageGroup": {
+      "puppy": "Puppy",
+      "adult": "Adult",
+      "senior": "Senior"
+    },
+    "size": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    }
+  },
+  "errors": {
+    "loadWeather": "Could not load weather data",
+    "locationPermission": "Location permission denied",
+    "detectLocation": "Could not detect your location",
+    "weatherApi": "Weather API error ({{status}})"
+  },
+  "location": {
+    "current": "Current location"
+  },
+  "widget": {
+    "loadingWeather": "Loading weather…",
+    "checkWalkTimes": "Check Walk Times",
+    "openToRefresh": "Open DogSafe to refresh",
+    "walkWindowAvailable": "Walk window available"
+  },
+  "calendar": {
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
+  "components": {
+    "expoCompat": "Running in browser (SDK {{sdk}}). Use Expo Go on your phone for GPS and notifications."
+  }
+}

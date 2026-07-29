@@ -15,7 +15,14 @@
     "copy": "Copiar",
     "today": "Hoje",
     "remove": "Remover",
-    "add": "Adicionar"
+    "add": "Adicionar",
+    "edit": "Editar",
+    "copied": "Copiado!",
+    "showToday": "Mostrar hoje",
+    "yes": "Sim",
+    "no": "Não",
+    "expand": "Expandir",
+    "collapse": "Recolher"
   },
   "language": {
     "title": "Idioma",
@@ -47,7 +54,21 @@
     "updating": "Atualizando…",
     "lastUpdatedRefreshing": "Última atualização {{time}} · Atualizando…",
     "handTestTitle": "Teste manual de pavimento",
-    "handTestBody": "Coloque as costas da mão na calçada por 7 segundos. Se estiver quente demais para segurar, está quente demais para as patas."
+    "handTestBody": "Coloque as costas da mão na calçada por 7 segundos. Se estiver quente demais para segurar, está quente demais para as patas.",
+    "addDogHint": "Adicione o seu primeiro cão",
+    "emptyDogsText": "Adicione um perfil de cão para conselhos de segurança personalizados.",
+    "refreshing": "A atualizar…",
+    "updatedAt": "Atualizado {{time}}",
+    "lastUpdatedStale": "Última atualização {{time}} · A atualizar…",
+    "estSunnySurface": "Est. {{surface}} ao sol:",
+    "estShadeGrass": "Est. sombra/relva:",
+    "tapSurfaceEstimate": "Toque para ver como estimamos as temperaturas de superfície",
+    "surfaceEstimateTitle": "Estimativas de temperatura de superfície",
+    "surfaceEstimateSubtitle": "Ferramenta de rastreio — não é medição direta",
+    "handTestTitle7": "Teste da mão de 7 segundos",
+    "handTestBodyExtended": "Pressione o dorso da mão no pavimento durante 7 segundos. Se estiver demasiado quente para si, está demasiado quente para as almofadas. As estimativas são ferramentas de rastreio — não aconselhamento veterinário.",
+    "windUv": "Vento: {{wind}} km/h · UV {{uv}}",
+    "forecastTitle": "Previsão de 5 dias"
   },
   "settings": {
     "title": "Configurações",
@@ -613,5 +634,497 @@
     "useCaution": "Tenha cuidado",
     "notSafe": "Não é seguro caminhar",
     "householdSummary": "{{safe}} seguro · {{caution}} cuidado · {{unsafe}} não seguro"
+  },
+  "surfaces": {
+    "asphalt": "asfalto",
+    "concrete": "betão",
+    "grass": "relva"
+  },
+  "safety": {
+    "reasons": {
+      "hardSurfaceCaution": "Superfícies duras podem estar demasiado quentes — use apenas relva e sombra",
+      "hardSurfaceUnsafe": "Superfícies duras não são seguras — evite asfalto e betão",
+      "conditionsGood": "As condições parecem boas para {{dogName}} agora.",
+      "conditionsGoodGrass": "Condições boas para {{dogName}} — apenas relva sombreada.",
+      "hardSurfacesPrefix": "Superfícies duras: {{reason}}",
+      "pavementTooHot": "{{surface}} estimado: {{temp}} — demasiado quente para {{dogName}} ({{breed}})",
+      "heatstrokeRisk": "Sensação {{temp}} — risco de golpe de calor; passeios abaixo de 10 minutos",
+      "grassWarmSun": "Relva pode estar quente ao sol direto ({{temp}}) — use apenas relva sombreada",
+      "pavementWarm": "{{surface}} estimado: {{temp}} — relva/sombra e passeios curtos"
+    }
+  },
+  "heat": {
+    "level": {
+      "none": "Sem alerta de calor",
+      "watch": "Vigilância de calor",
+      "warning": "Aviso de calor",
+      "danger": "Perigo de calor"
+    },
+    "message": {
+      "comfortable": "As temperaturas são confortáveis para passear.",
+      "watch": "Apenas passeios curtos; leve água e evite o sol do meio-dia.",
+      "warning": "Limite o exercício e mantenha passeios curtos. Cães braquicefálicos, idosos e filhotes têm maior risco.",
+      "danger": "Evite exercício ao ar livre; alto risco de golpe de calor. Passeie só se essencial, à sombra, com água."
+    },
+    "carWarning": "Nunca deixe cães em carros estacionados. Mesmo em dias amenos, o interior pode aquecer perigosamente em minutos.",
+    "carSafetyReminder": "Lembrete de segurança no carro",
+    "heatstroke": {
+      "signs": [
+        "Ofegação excessiva ou dificuldade respiratória",
+        "Baba mais do que o habitual",
+        "Letargia ou fraqueza",
+        "Vómitos ou diarreia",
+        "Colapso ou inconsciência"
+      ],
+      "actions": [
+        "Leve o cão para sombra ou ar condicionado imediatamente",
+        "Ofereça pequenas quantidades de água fresca (não gelada)",
+        "Aplique água fresca (não fria) nas almofadas, barriga e orelhas",
+        "Contacte o veterinário se os sintomas persistirem ou piorarem"
+      ]
+    },
+    "tapForDetails": "Toque para detalhes de segurança no calor",
+    "heatstrokeSignsTitle": "Sinais de golpe de calor",
+    "whatToDoTitle": "O que fazer",
+    "indoorSkipWalkTitle": "Atividades em casa se saltar o passeio",
+    "indoorSkipWalkIntro": "Toque numa atividade para um guia passo a passo em casa.",
+    "indoorInsteadTitle": "Atividades em casa em vez de passeio",
+    "indoorInsteadIntro": "Quando está demasiado quente para passear com segurança, toque abaixo para ideias e instruções.",
+    "parkedCarTitle": "Aviso de carro estacionado",
+    "statsLine": "Ar {{air}} · Sensação {{feelsLike}}"
+  },
+  "winter": {
+    "title": "Perigos de inverno",
+    "adviceTitle": "Conselhos sobre perigos de inverno",
+    "tapForAdvice": "Toque para conselho completo",
+    "ice": {
+      "possible": "Superfícies geladas possíveis — risco de escorregão e lesão nas almofadas.",
+      "tip": "Considere botas e mantenha-se em caminhos limpos."
+    },
+    "salt": {
+      "message": "Sal de estrada e descongelantes podem estar nos passeios.",
+      "tip": "Enxague as almofadas após passeios e evite lamber superfícies tratadas."
+    },
+    "frostbite": {
+      "message": "Sensação térmica {{temp}} — risco de congelamento para almofadas e orelhas expostas.",
+      "tip": "Limite o tempo fora; botas e casaco para cães de pelo fino ou pequenos."
+    },
+    "freezingPrecip": {
+      "message": "Precipitação gelada — evite superfícies duras.",
+      "tip": "Aguarde melhoria das condições ou use alternativas em casa."
+    }
+  },
+  "walkWeather": {
+    "storm": {
+      "message": "Trovoada prevista",
+      "tip": "Evite passear — abrigue-se até passar a trovoada."
+    },
+    "heavyRain": {
+      "message": "Chuva forte prevista",
+      "tip": "Apenas pausas curtas para necessidades; seque bem o cão depois."
+    },
+    "highWind": {
+      "message": "Ventos fortes ({{speed}} km/h)",
+      "tip": "Mantenha cães na trela; cuidado com detritos e vento frio."
+    },
+    "snow": {
+      "message": "{{condition}} previsto",
+      "tip": "Possível sal e gelo — enxague as almofadas após passear."
+    }
+  },
+  "pavement": {
+    "severity": {
+      "dangerouslyHot": "perigosamente quente",
+      "tooHot": "demasiado quente"
+    },
+    "sunWarning": "Temperatura do ar {{airTemp}}, mas sol direto significa que {{surface}} pode estar {{severity}} para almofadas (~{{surfaceTemp}}).",
+    "bannerTitle": "Sol direto — pavimento quente",
+    "bannerHint": "Fique na relva ou caminhos sombreados, ou passeie com UV mais baixo. Use o teste da mão de 7 segundos antes de superfícies duras."
+  },
+  "walkWindows": {
+    "title": "Melhores janelas de passeio",
+    "subtitle": "Horários recomendados para as próximas 12–24 horas",
+    "noDogsNotice": "Adicione perfis de cão para janelas personalizadas.",
+    "peakHeatTitle": "Pico de calor esperado",
+    "noWindows": "Nenhuma janela adequada nas próximas 24 horas.",
+    "hourlyTitle": "Próximas 24 horas",
+    "hourlySubtitle": "Verde = seguro · Âmbar = cautela · Vermelho = não seguro",
+    "period": {
+      "morning": "Manhã",
+      "afternoon": "Tarde",
+      "evening": "Noite",
+      "night": "Madrugada"
+    },
+    "reason": {
+      "safeCold": "{{period}} — seguro para passear (~{{temp}})",
+      "safeCool": "{{period}} período fresco (~{{temp}}) — melhores condições para os seus cães",
+      "caution": "{{period}} período mais fresco (~{{temp}}) — passeios curtos, sombra e água",
+      "risky": "{{period}} janela (~{{temp}}) — algum risco permanece, cuidado extra",
+      "allDaySafe": "Seguro passear a qualquer hora hoje (~{{temp}})"
+    }
+  },
+  "notifications": {
+    "banner": {
+      "safe": "Boas condições para passear",
+      "caution": "Tenha cautela ao passear com o seu cão",
+      "unsafe": "Não passeie — alerta de calor"
+    },
+    "weatherLine": "{{temp}} · Sensação {{feelsLike}}",
+    "morningSummary": {
+      "title": "Resumo matinal DogSafe",
+      "verdictNow": "{{verdict}} agora",
+      "bestWindow": "Melhor janela: {{window}}",
+      "peakHeat": "Pico de calor por volta das {{time}}"
+    },
+    "afternoonCheck": {
+      "title": "Verificação da tarde DogSafe",
+      "bestWindow": "Melhor janela hoje: {{window}}",
+      "tapHourly": "Toque para horários por hora"
+    },
+    "saferWindow": {
+      "title": "Janela mais segura a chegar",
+      "expected": "Boas condições esperadas {{window}}",
+      "tapWalkTimes": "Toque para ver horários"
+    },
+    "heatRising": {
+      "title": "Calor a subir em breve",
+      "expected": "Calor elevado esperado por volta das {{time}}",
+      "planEarlier": "Planeie um passeio mais cedo se puder"
+    },
+    "conditionChanged": {
+      "title": "Condições de passeio alteradas",
+      "now": "Agora {{verdict}}",
+      "tapWalkTimes": "Toque para horários de hoje"
+    },
+    "heatAlert": {
+      "unsafeBody": "Calor elevado — limite tempo fora e mantenha o cão fresco.",
+      "tapSaferWindows": "Toque para janelas mais seguras"
+    }
+  },
+  "weather": {
+    "tomorrow": "Amanhã",
+    "codes": {
+      "clear": "Limpo",
+      "cloudy": "Nublado",
+      "fog": "Nevoeiro",
+      "drizzle": "Chuvisco",
+      "rain": "Chuva",
+      "snow": "Neve",
+      "showers": "Aguaceiros",
+      "snowShowers": "Aguaceiros de neve",
+      "thunderstorm": "Trovoada",
+      "unknown": "Desconhecido"
+    }
+  },
+  "advice": {
+    "whyThisRating": "Porque esta classificação",
+    "whatYouShouldDo": "O que deve fazer",
+    "indoorInsteadTitle": "Atividades em casa em vez de passeio",
+    "indoorInsteadColdBody": "Quando está demasiado frio ou gelado lá fora, toque abaixo para um guia passo a passo.",
+    "indoorInsteadHotBody": "Quando está demasiado quente para passeios seguros nas almofadas, toque abaixo para um guia.",
+    "indoorTitle": "Atividades em casa",
+    "indoorDefaultBody": "Toque abaixo para ideias de enriquecimento passo a passo em casa.",
+    "indoorRiskyBody": "Quando as condições exteriores são arriscadas, toque abaixo para um guia passo a passo.",
+    "unsafeHotBody": "Condições não seguras para passeios normais. Proteja o cão do calor e superfícies quentes.",
+    "unsafeColdBody": "Condições não seguras para passeios normais. Proteja o cão do frio, gelo e superfícies tratadas.",
+    "unsafeGenericBody": "Condições não seguras para um passeio normal agora.",
+    "surfaceEstimateTitle": "Como estimamos a temperatura de superfície",
+    "pavementExplanation": "O DogSafe não mede o pavimento diretamente. Estimamos a temperatura de superfície com dados meteorológicos em tempo real — temperatura do ar, índice UV, nebulosidade, vento, hora do dia e tipo de superfície escolhido (asfalto, betão ou relva). O asfalto ao sol absorve mais calor; relva e sombra mantêm-se mais frescas. Estes valores são apenas ferramentas de rastreio. Use sempre o teste da mão de 7 segundos na superfície real antes de passear.",
+    "estimatedSurfaceTitle": "Temperaturas de superfície estimadas",
+    "beforeYouWalk": "Antes de passear",
+    "beforeYouWalkItems": [
+      "Pressione o dorso da mão no pavimento durante 7 segundos",
+      "Se for desconfortável para si, é demasiado quente para as almofadas",
+      "Prefira relva, sombra e passeios de manhã cedo ou ao entardecer com calor",
+      "Estas estimativas não substituem verificar a superfície real"
+    ],
+    "aboutSurfaceTitle": "Sobre superfícies de {{surface}}",
+    "aboutSurface": {
+      "grass": "A relva mantém-se mais fresca que superfícies duras mas pode aquecer ao sol direto. Relva sombreada é geralmente a opção mais segura com calor.",
+      "concrete": "O betão aquece menos que o asfalto mas pode queimar almofadas em dias quentes e ensolarados.",
+      "asphalt": "O asfalto absorve mais calor e pode exceder muito a temperatura do ar ao sol direto."
+    },
+    "cautionWalkTips": [
+      "Passeie de manhã cedo ou ao fim da tarde quando as superfícies estão mais frescas",
+      "Fique na relva, caminhos de terra ou rotas sombreadas — evite asfalto quente",
+      "Leve água e faça pausas frequentes à sombra",
+      "Mantenha passeios curtos (5–15 minutos consoante o cão)",
+      "Verifique almofadas durante e após o passeio",
+      "Observe ofegação intensa, abrandamento ou procura de sombra"
+    ],
+    "unsafeWalkTips": [
+      "Salte o passeio salvo se essencial (ex. só pausa de necessidades)",
+      "Se tiver de sair, fique na relva no máximo 2–3 minutos",
+      "Nunca caminhe sobre asfalto, betão ou areia quente nestas condições",
+      "Mantenha o cão em casa com ar condicionado ou divisão fresca e sombreada",
+      "Ofereça água fresca e vigie sinais de stress por calor ou frio",
+      "Consulte o separador Horários para janelas mais seguras mais tarde"
+    ],
+    "coldWalkTips": [
+      "Casaco bem ajustado para cães de pelo fino, pequenos ou idosos",
+      "Considere botas contra gelo, sal e gravilha",
+      "Passeios mais curtos; observe patas levantadas ou tremores",
+      "Enxague e seque almofadas se houver sal ou descongelante",
+      "Evite caminhos gelados — prefira rotas limpas e tratadas",
+      "Seque bem o cão ao entrar"
+    ],
+    "tapForAdvice": "Toque para conselho sobre o que fazer",
+    "tapForAdviceAndActivities": "Toque para conselho e atividades alternativas",
+    "householdAdviceSubtitle": "Conselho para o seu agregado",
+    "householdCautionSubtitle": "Verifique detalhes — apenas relva sombreada se calor; evite alcatrão, betão e sol direto",
+    "householdSummarySubtitle": "Resumo do agregado para todos os cães guardados"
+  },
+  "verdictCard": {
+    "accessibilityAdvice": "{{name}}: {{verdict}}. Toque para conselho."
+  },
+  "indoorActivities": {
+    "sectionTitle": "Atividades em casa",
+    "sectionHotTitle": "Atividades em casa em vez de passeio",
+    "sectionColdTitle": "Atividades em casa em vez de passeio",
+    "sectionDefaultTitle": "Atividades em casa",
+    "tapIntro": "Toque numa atividade para um guia passo a passo em casa.",
+    "cardAccessibility": "{{title}}. {{summary}}. Toque para o guia.",
+    "scent-games": {
+      "title": "Jogos olfativos",
+      "summary": "Esconda petiscos numa divisão para trabalho de olfato",
+      "description": "Os jogos olfativos usam o instinto natural de farejar do seu cão para cansá-lo mentalmente. Alguns minutos de trabalho olfativo podem ser tão cansativos como um passeio curto.",
+      "steps": [
+        "Comece numa divisão com o cão noutra área ou em espera.",
+        "Esconda 5–10 petiscos pequenos em locais fáceis — perna de cadeira, atrás de uma porta, debaixo de uma chávena.",
+        "Diga «procura» e deixe-o procurar. Elogie cada descoberta.",
+        "Torne os esconderijos mais difíceis: debaixo de almofadas, em caixas ou a níveis diferentes.",
+        "Limite as sessões a 5–10 minutos para manter o interesse sem frustração."
+      ]
+    },
+    "training": {
+      "title": "Sessão de treino",
+      "summary": "Prática curta de truques ou obediência numa divisão fresca",
+      "description": "O treino gasta energia mental e fortalece o vínculo. Sessões curtas e positivas funcionam melhor — especialmente quando o exercício exterior é limitado.",
+      "steps": [
+        "Escolha um ou dois comandos: sentar, deitar, espera, larga ou um truque como rodar ou dar a pata.",
+        "Use petiscos pequenos e sessões de 3–5 minutos.",
+        "Recompense de imediato quando acertar — o timing importa mais que a quantidade.",
+        "Termine com sucesso para que queira brincar outra vez.",
+        "Com calor, treine na divisão mais fresca com água por perto."
+      ]
+    },
+    "frozen-kong": {
+      "title": "Kong congelado",
+      "summary": "Brinquedo alimentar recheado e congelado",
+      "description": "Um Kong ou similar recheado com comida húmida e congelado oferece uma atividade calmante e refrescante em casa.",
+      "steps": [
+        "Encha um Kong com comida húmida, iogurte natural ou banana amassada (verifique se são seguros).",
+        "Tampe a extremidade pequena com manteiga de amendoim (sem xilitol) ou queijo mole se necessário.",
+        "Congele 2–4 horas ou durante a noite.",
+        "Dê num tapete ou toalha num local fresco — pode ser messy ao derreter.",
+        "Supervisione as primeiras vezes para garantir mastigação segura."
+      ]
+    },
+    "snuffle-mat": {
+      "title": "Tapete olfativo",
+      "summary": "Tapete de tecido com petiscos escondidos",
+      "description": "Um tapete olfativo tem tiras de polar onde esconde ração ou petiscos. Os cães farejam e procuram — ótimo enriquecimento de baixo impacto.",
+      "steps": [
+        "Espalhe petiscos secos ou ração nas dobras do tapete.",
+        "Coloque no chão e deixe-o encontrar cada peça.",
+        "Sem tapete? Use uma toalha dobrada em camadas com petiscos dentro.",
+        "Comece fácil e enterre petiscos mais profundamente à medida que aprende.",
+        "Lave o tapete regularmente e ajuste porções para não sobrealimentar."
+      ]
+    },
+    "indoor-fetch": {
+      "title": "Buscar em casa",
+      "summary": "Jogo suave de buscar em piso antiderrapante",
+      "description": "Um jogo suave de buscar num corredor ou divisão grande permite gastar energia sem sair. Use brinquedos macios para proteger pisos e móveis.",
+      "steps": [
+        "Retire objetos frágeis e escolha corredor ou divisão com aderência (evite azulejos escorregadios).",
+        "Use bola macia ou peluche — nada duro ou que rebote nas paredes.",
+        "Lançamentos baixos e curtos; 5–10 bastam muitas vezes.",
+        "Pare se ficar demasiado excitado ou a arfar muito — especialmente com calor.",
+        "Combine sentar ou largar antes de cada lançamento para mais trabalho mental."
+      ]
+    },
+    "chew-time": {
+      "title": "Tempo de mastigar",
+      "summary": "Mordedor seguro e do tamanho certo",
+      "description": "Mastigar alivia o stress naturalmente. Um mordedor adequado acalma quando não é possível passear.",
+      "steps": [
+        "Escolha um mordedor do tamanho do cão — grande o suficiente para não engolir inteiro.",
+        "Opções: borracha, snacks dentais ou ossos recheados (consulte o veterinário).",
+        "Dê num local calmo sobre cama ou tapete.",
+        "Supervisione e retire se partir ou ficar pequeno para engolir.",
+        "Limite o tempo se mastigar agressivamente para proteger os dentes."
+      ]
+    },
+    "grooming-bonding": {
+      "title": "Toilette e vínculo",
+      "summary": "Escovagem, massagem ou tempo calmo juntos",
+      "description": "Toilette calma e massagem suave reduzem stress e reforçam confiança. Ideal quando precisa de ficar fresco ou quente em casa.",
+      "steps": [
+        "Sente-se com o cão num espaço confortável e calmo.",
+        "Escove no sentido do pelo com escova adequada.",
+        "Verifique orelhas, patas e pelo enquanto cuida.",
+        "Carícias lentas nos ombros e peito — muitos cães relaxam.",
+        "Sessões curtas com elogios suaves; pare se se afastar."
+      ]
+    },
+    "dig-box": {
+      "title": "Caixa para cavar",
+      "summary": "Caixa de cartão com petiscos escondidos",
+      "description": "Uma caixa DIY permite cavar e procurar em segurança em casa — útil para raças que adoram cavar sem estragar o jardim.",
+      "steps": [
+        "Use caixa de cartão rasa ou tabuleiro de plástico.",
+        "Encha com papel amassado, toalhas velhas ou folhas secas (se seguras).",
+        "Esconda petiscos entre camadas.",
+        "Deixe cavar e farejar — supervisione para não comer papel.",
+        "Descarte material molhado ou rasgado e faça uma nova caixa depois."
+      ]
+    },
+    "hide-and-seek": {
+      "title": "Escondidas",
+      "summary": "Chame o cão entre divisões",
+      "description": "Escondidas estimula ouvidos e nariz para o encontrar. Simples, grátis e funciona bem com frio ou chuva.",
+      "steps": [
+        "Peça a alguém para segurar o cão ou peça espera se souber.",
+        "Esconda-se noutra divisão, atrás de porta ou debaixo de manta.",
+        "Chame o nome uma vez com voz alegre.",
+        "Celebre quando o encontrar com petiscos ou elogios.",
+        "Aumente a dificuldade gradualmente — mais longe ou menos óbvio."
+      ]
+    },
+    "food-puzzles": {
+      "title": "Puzzles alimentares",
+      "summary": "Bolas dispensadoras e comedouros puzzle",
+      "description": "Puzzles fazem trabalhar pela comida, abrandam a refeição e estimulam mentalmente sem espaço exterior.",
+      "steps": [
+        "Encha bola, puzzle ou tabuleiro de muffins (com bolas de ténis nos copos) com ração.",
+        "Mostre como funciona — role a bola ou levante um copo.",
+        "Deixe resolver. Comece fácil para não desistir.",
+        "Use parte da ração normal para não adicionar calorias.",
+        "Supervisione a primeira utilização para não mastigar o puzzle."
+      ]
+    },
+    "obstacle-course": {
+      "title": "Percurso de obstáculos em casa",
+      "summary": "Almofadas, caixas e túneis para exercício suave",
+      "description": "Um percurso caseiro dá exercício físico e mental em casa quando gelo ou vento frio tornam os passeios arriscados.",
+      "steps": [
+        "Alinhe almofadas para saltar, vassoura entre cadeiras para passar por baixo e túnel de caixas.",
+        "Guie com petiscos — vá devagar no início.",
+        "Recompense cada obstáculo separadamente antes de encadear.",
+        "Saltos baixos; evite superfícies escorregadias e cantos.",
+        "5–10 minutos bastam para a maioria."
+      ]
+    },
+    "tug-indoor": {
+      "title": "Puxar em casa",
+      "summary": "Jogo de puxar com regras em espaço seguro",
+      "description": "Puxar é um jogo energético em casa com regras claras: larga ao comando e para se os dentes tocarem a pele.",
+      "steps": [
+        "Use brinquedo de puxar dedicado — não meias ou roupa.",
+        "Brinque numa divisão com espaço e bom agarre.",
+        "Ensine «larga» antes do jogo intenso — troque por petisco se necessário.",
+        "Sessões curtas (2–3 min) e termine enquanto ainda quer mais.",
+        "Evite puxar se guarda brinquedos; tente buscar ou puzzles."
+      ]
+    },
+    "collapsedHint": "{{count}} ideias — toque para ver atividades indoor"
+  },
+  "dogs": {
+    "title": "Os seus cães",
+    "emptyTitle": "Ainda sem cães",
+    "emptyText": "Adicione perfis para cada cão do agregado.",
+    "addDog": "+ Adicionar cão",
+    "edit": "Editar",
+    "removeTitle": "Remover cão?",
+    "removeMessage": "Remover {{name}} do agregado?",
+    "removeFailedTitle": "Não foi possível remover o cão",
+    "removeFailedMessage": "Tente novamente.",
+    "newDog": "Novo cão",
+    "editDog": "Editar cão",
+    "form": {
+      "name": "Nome",
+      "namePlaceholder": "Nome do cão",
+      "breed": "Raça",
+      "breedPlaceholder": "Pesquisar raças",
+      "size": "Tamanho",
+      "age": "Idade",
+      "traits": "Características personalizadas",
+      "brachycephalic": "Focinho curto (braquicefálico)",
+      "doubleCoat": "Pelagem dupla",
+      "thinCoat": "Pelagem fina",
+      "photo": "Foto",
+      "addPhoto": "Adicionar foto",
+      "removePhoto": "Remover foto",
+      "save": "Guardar alterações",
+      "deleteDog": "Remover cão",
+      "mixedBreed": "Raça mista",
+      "changePhoto": "Alterar foto",
+      "breedTraits": "Características da raça",
+      "flatFace": "Focinho achatado",
+      "customTraits": "Características personalizadas",
+      "doubleCoatTrait": "Pelagem dupla",
+      "thinCoatTrait": "Pelagem fina",
+      "saveChanges": "Guardar alterações",
+      "addDogSubmit": "Adicionar cão"
+    }
+  },
+  "log": {
+    "subtitle": "Registe passeios, atividades e notas dos seus cães.",
+    "logWalk": "Registar passeio",
+    "walkLogged": "Passeio registado",
+    "deleteTitle": "Eliminar entrada?",
+    "deleteMessage": "Isto não pode ser desfeito.",
+    "tapNotes": "Toque para adicionar notas",
+    "emptyDay": "Nada registado em {{day}}. Toque num dia destacado ou registe um passeio acima.",
+    "emptyAll": "Ainda sem passeios ou atividades. Toque acima após um bom passeio.",
+    "walkNotes": "Notas do passeio",
+    "activityNotes": "Notas da atividade",
+    "notesPlaceholder": "Como correu? Rota, comportamento, verificação das almofadas…",
+    "deleteEntry": "Eliminar entrada"
+  },
+  "streak": {
+    "niceOne": "Muito bem!",
+    "walkLogged": "Passeio registado!",
+    "activityLogged": "Atividade registada!",
+    "dayStreak": "Sequência de 1 dia",
+    "daysStreak": "Sequência de {{count}} dias",
+    "welcomeBack": "Bem-vindo de volta!"
+  },
+  "breeds": {
+    "unknown": "Raça desconhecida",
+    "ageGroup": {
+      "puppy": "Filhote",
+      "adult": "Adulto",
+      "senior": "Sénior"
+    },
+    "size": {
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande"
+    }
+  },
+  "errors": {
+    "loadWeather": "Não foi possível carregar dados meteorológicos",
+    "locationPermission": "Permissão de localização negada",
+    "detectLocation": "Não foi possível detetar a localização",
+    "weatherApi": "Erro da API meteorológica ({{status}})"
+  },
+  "location": {
+    "current": "Localização atual"
+  },
+  "widget": {
+    "loadingWeather": "A carregar meteorologia…",
+    "checkWalkTimes": "Ver horários de passeio",
+    "openToRefresh": "Abra o DogSafe para atualizar",
+    "walkWindowAvailable": "Janela de passeio disponível",
+    "yourArea": "A sua área"
+  },
+  "calendar": {
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Mês seguinte"
+  },
+  "components": {
+    "expoCompat": "A executar no browser (SDK {{sdk}}). Use Expo Go no telemóvel para GPS e notificações."
   }
 }

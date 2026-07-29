@@ -15,7 +15,14 @@
     "copy": "Kopioi",
     "today": "Tänään",
     "remove": "Poista",
-    "add": "Lisää"
+    "add": "Lisää",
+    "edit": "Muokkaa",
+    "copied": "Kopioitu!",
+    "showToday": "Näytä tänään",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "expand": "Laajenna",
+    "collapse": "Supista"
   },
   "language": {
     "title": "Kieli",
@@ -47,7 +54,21 @@
     "updating": "Päivitetään…",
     "lastUpdatedRefreshing": "Viimeksi päivitetty {{time}} · Päivitetään…",
     "handTestTitle": "Jalkakäytävän käsitesti",
-    "handTestBody": "Aseta kätesi jalkakäytävälle 7 sekunniksi. Jos se on liian kuuma pitää, se on liian kuuma tassuille."
+    "handTestBody": "Aseta kätesi jalkakäytävälle 7 sekunniksi. Jos se on liian kuuma pitää, se on liian kuuma tassuille.",
+    "addDogHint": "Lisää ensimmäinen koirasi",
+    "emptyDogsText": "Lisää koiran profiili saadaksesi henkilökohtaisia turvallisuusneuvoja.",
+    "refreshing": "Päivitetään…",
+    "updatedAt": "Päivitetty {{time}}",
+    "lastUpdatedStale": "Viimeksi päivitetty {{time}} · Päivitetään…",
+    "estSunnySurface": "Arvio aurinkoinen {{surface}}:",
+    "estShadeGrass": "Arvio varjo/nurmi:",
+    "tapSurfaceEstimate": "Napauta nähdäksesi miten pintalämpötilat arvioidaan",
+    "surfaceEstimateTitle": "Pintalämpötila-arviot",
+    "surfaceEstimateSubtitle": "Seulontatyökalu — ei suora mittaus",
+    "handTestTitle7": "7 sekunnin käsitesti",
+    "handTestBodyExtended": "Painda kämmenen selkäpuoli jalkakäytävää vasten 7 sekuntia. Jos se on liian kuuma sinulle, se on liian kuuma tassuille. Arviot ovat seulontatyökaluja — eivät eläinlääkärin neuvoja.",
+    "windUv": "Tuuli: {{wind}} km/h · UV {{uv}}",
+    "forecastTitle": "5 päivän ennuste"
   },
   "settings": {
     "title": "Asetukset",
@@ -613,5 +634,497 @@
     "useCaution": "Ole varovainen",
     "notSafe": "Ei turvallista kävellä",
     "householdSummary": "{{safe}} turvallinen · {{caution}} varoitus · {{unsafe}} ei ole turvallista"
+  },
+  "surfaces": {
+    "asphalt": "asfaltti",
+    "concrete": "betoni",
+    "grass": "nurmi"
+  },
+  "safety": {
+    "reasons": {
+      "hardSurfaceCaution": "Kovat pinnat voivat olla liian kuumia — käytä vain nurmea ja varjoa",
+      "hardSurfaceUnsafe": "Kovat pinnat eivät ole turvallisia — vältä asfalttia ja betonia",
+      "conditionsGood": "Olosuhteet näyttävät hyviltä koiralle {{dogName}} juuri nyt.",
+      "conditionsGoodGrass": "Olosuhteet näyttävät hyviltä koiralle {{dogName}} — vain varjoisaa nurmea.",
+      "hardSurfacesPrefix": "Kovat pinnat: {{reason}}",
+      "pavementTooHot": "Arvioitu {{surface}}: {{temp}} — liian kuuma koiralle {{dogName}} ({{breed}})",
+      "heatstrokeRisk": "Tuntuu {{temp}} — lämpöhalvausvaara; pidä lenkit alle 10 minuutin",
+      "grassWarmSun": "Nurmi voi olla lämmintä suorassa auringossa ({{temp}}) — käytä vain varjoisaa nurmea",
+      "pavementWarm": "Arvioitu {{surface}}: {{temp}} — nurmi/varjo ja lyhyet lenkit"
+    }
+  },
+  "heat": {
+    "level": {
+      "none": "Ei kuumuushälytystä",
+      "watch": "Kuumuuden seuranta",
+      "warning": "Kuumuusvaroitus",
+      "danger": "Kuumuusvaara"
+    },
+    "message": {
+      "comfortable": "Lämpötilat ovat mukavat lenkkeilyyn.",
+      "watch": "Vain lyhyet lenkit; ota vettä mukaan ja vältä keskipäivän aurinkoa.",
+      "warning": "Rajoita liikuntaa ja pidä lenkit lyhyinä. Brachycephalic-, seniori- ja pentukoirat ovat korkeammassa riskissä.",
+      "danger": "Vältä ulkoilua; korkea lämpöhalvausvaara. Lenkkeile vain välttämättömyydessä, varjossa, veden kanssa."
+    },
+    "carWarning": "Älä jätä koiria pysäköityihin autoihin. Mietoillakin päivillä auton sisätila voi kuumentua vaarallisesti minuuteissa.",
+    "carSafetyReminder": "Autoturvallisuusmuistutus",
+    "heatstroke": {
+      "signs": [
+        "Liiallinen läähätys tai hengitysvaikeudet",
+        "Enemmän kuolaamista kuin tavallisesti",
+        "Letargia tai heikkous",
+        "Oksentelu tai ripuli",
+        "Romahdus tai tajuttomuus"
+      ],
+      "actions": [
+        "Siirrä koira varjoon tai ilmastointiin heti",
+        "Tarjoa pieniä määriä viileää (ei jääkylmää) vettä",
+        "Levitä viileää (ei kylmää) vettä tassuihin, vatsaan ja korviin",
+        "Ota yhteyttä eläinlääkäriin jos oireet jatkuvat tai pahenevat"
+      ]
+    },
+    "tapForDetails": "Napauta kuumuusturvallisuustiedot",
+    "heatstrokeSignsTitle": "Lämpöhalvauksen merkit",
+    "whatToDoTitle": "Mitä tehdä",
+    "indoorSkipWalkTitle": "Sisäaktiviteetit jos jätät lenkin väliin",
+    "indoorSkipWalkIntro": "Napauta aktiviteettia vaiheittaiseen oppaaseen kotona.",
+    "indoorInsteadTitle": "Sisäaktiviteetit lenkin sijaan",
+    "indoorInsteadIntro": "Kun on liian kuuma turvalliseen lenkkeilyyn, napauta alta ideoita ja ohjeita.",
+    "parkedCarTitle": "Pysäköidyn auton varoitus",
+    "statsLine": "Ilma {{air}} · Tuntuu {{feelsLike}}"
+  },
+  "winter": {
+    "title": "Talvivarot",
+    "adviceTitle": "Talvivaroitusneuvot",
+    "tapForAdvice": "Napauta täydet neuvot",
+    "ice": {
+      "possible": "Jäisiä pintoja mahdollisesti — liukastumis- ja tassuvammariski.",
+      "tip": "Harkitse tassusuojia ja pysy auratuilla poluilla."
+    },
+    "salt": {
+      "message": "Tiensuola ja sulatusaineet voivat olla jalkakäytävillä.",
+      "tip": "Huuhdo tassut lenkin jälkeen ja vältä nuolemasta käsiteltyjä pintoja."
+    },
+    "frostbite": {
+      "message": "Tuuli tuntuu {{temp}} — paleltumariski paljaille tassuille ja korville.",
+      "tip": "Rajoita aikaa ulkona; tassusuojat ja takki ohutkarvaisille tai pienille koirille."
+    },
+    "freezingPrecip": {
+      "message": "Jäätävä sade — vältä kovia pintoja.",
+      "tip": "Odota parempia olosuhteita tai käytä sisävaihtoehtoja."
+    }
+  },
+  "walkWeather": {
+    "storm": {
+      "message": "Ukkosta ennustettu",
+      "tip": "Vältä lenkkeilyä — etsi suojaa kunnes ukkonen menee ohi."
+    },
+    "heavyRain": {
+      "message": "Voimakasta sadetta ennustettu",
+      "tip": "Vain lyhyet ulosmenot; kuivaa koira perusteellisesti jälkeen."
+    },
+    "highWind": {
+      "message": "Voimakas tuuli ({{speed}} km/h)",
+      "tip": "Pidä koirat talutettuna; varo roskia ja tuuli-indeksiä."
+    },
+    "snow": {
+      "message": "{{condition}} ennustettu",
+      "tip": "Suolaa ja jäätä mahdollisesti — huuhdo tassut lenkin jälkeen."
+    }
+  },
+  "pavement": {
+    "severity": {
+      "dangerouslyHot": "vaarallisen kuuma",
+      "tooHot": "liian kuuma"
+    },
+    "sunWarning": "Ilman lämpötila on {{airTemp}}, mutta suora aurinko tarkoittaa että {{surface}} voi olla {{severity}} tassuille (~{{surfaceTemp}}).",
+    "bannerTitle": "Suora aurinko — kuuma jalkakäytävä",
+    "bannerHint": "Pysy nurmella tai varjoisilla poluilla, tai lenkkeile kun UV on alempi. Käytä 7 sekunnin käsitestiä ennen kovia pintoja."
+  },
+  "walkWindows": {
+    "title": "Parhaat lenkkiikkunat",
+    "subtitle": "Suositellut ajat seuraaville 12–24 tunnille",
+    "noDogsNotice": "Lisää koiraprofiileja henkilökohtaisia lenkkiikkunoita varten.",
+    "peakHeatTitle": "Odotettu lämpöhuippu",
+    "noWindows": "Sopivia lenkkiikkunoita ei löytynyt seuraavalle 24 tunnille.",
+    "hourlyTitle": "Seuraavat 24 tuntia",
+    "hourlySubtitle": "Vihreä = turvallinen · Keltainen = varovaisuus · Punainen = ei turvallinen",
+    "period": {
+      "morning": "Aamu",
+      "afternoon": "Iltapäivä",
+      "evening": "Ilta",
+      "night": "Yö"
+    },
+    "reason": {
+      "safeCold": "{{period}} — turvallista lenkkeillä (~{{temp}})",
+      "safeCool": "{{period}} viileä jakso (~{{temp}}) — parhaat olosuhteet koirillesi",
+      "caution": "{{period}} viileämpi jakso (~{{temp}}) — lyhyemmät lenkit, varjo ja vesi",
+      "risky": "{{period}} ikkuna (~{{temp}}) — riskiä jäljellä, ole erityisen varovainen",
+      "allDaySafe": "Turvallista lenkkeillä milloin tahansa tänään (~{{temp}})"
+    }
+  },
+  "notifications": {
+    "banner": {
+      "safe": "Hyvät olosuhteet lenkkeilyyn",
+      "caution": "Ole varovainen lenkkeillessäsi koirasi kanssa",
+      "unsafe": "Älä lenkkeile — kuumuusvaroitus"
+    },
+    "weatherLine": "{{temp}} · Tuntuu {{feelsLike}}",
+    "morningSummary": {
+      "title": "DogSafe aamuyhteenveto",
+      "verdictNow": "{{verdict}} juuri nyt",
+      "bestWindow": "Paras lenkkiikkuna: {{window}}",
+      "peakHeat": "Lämpöhuippu noin {{time}}"
+    },
+    "afternoonCheck": {
+      "title": "DogSafe iltapäivätarkistus",
+      "bestWindow": "Paras lenkkiikkuna tänään: {{window}}",
+      "tapHourly": "Napauta tuntiaikataulua"
+    },
+    "saferWindow": {
+      "title": "Turvallisempi lenkkiikkuna tulossa",
+      "expected": "Hyvät olosuhteet odotettu {{window}}",
+      "tapWalkTimes": "Napauta nähdäksesi ajat"
+    },
+    "heatRising": {
+      "title": "Kuumuus nousee pian",
+      "expected": "Korkea kuumuus odotettu noin {{time}}",
+      "planEarlier": "Suunnittele aiempi lenkki jos voit"
+    },
+    "conditionChanged": {
+      "title": "Lenkkiolosuhteet muuttuivat",
+      "now": "Nyt {{verdict}}",
+      "tapWalkTimes": "Napauta tämän päivän ajat"
+    },
+    "heatAlert": {
+      "unsafeBody": "Korkea kuumuus — rajoita ulkoilua ja pidä koira viileänä.",
+      "tapSaferWindows": "Napauta turvallisempia ikkunoita"
+    }
+  },
+  "weather": {
+    "tomorrow": "Huomenna",
+    "codes": {
+      "clear": "Selkeää",
+      "cloudy": "Pilvistä",
+      "fog": "Sumu",
+      "drizzle": "Tihkusade",
+      "rain": "Sade",
+      "snow": "Lumi",
+      "showers": "Sadekuuroja",
+      "snowShowers": "Lumikuuroja",
+      "thunderstorm": "Ukkosta",
+      "unknown": "Tuntematon"
+    }
+  },
+  "advice": {
+    "whyThisRating": "Miksi tämä arvio",
+    "whatYouShouldDo": "Mitä sinun tulisi tehdä",
+    "indoorInsteadTitle": "Sisäaktiviteetit lenkin sijaan",
+    "indoorInsteadColdBody": "Kun ulkona on liian kylmä tai jäistä, napauta alta vaiheittainen opas.",
+    "indoorInsteadHotBody": "Kun on liian kuuma turvallisiin tassulenkkeihin, napauta alta opas.",
+    "indoorTitle": "Sisäaktiviteetit",
+    "indoorDefaultBody": "Napauta alta vaiheittaisia aktivointiideoita kotiin.",
+    "indoorRiskyBody": "Kun ulko-olosuhteet ovat riskialttiit, napauta alta vaiheittainen opas.",
+    "unsafeHotBody": "Olosuhteet eivät ole turvallisia normaaleille lenkeille. Suojaa koira kuumuudelta ja kuumilta pinnoilta.",
+    "unsafeColdBody": "Olosuhteet eivät ole turvallisia normaaleille lenkeille. Suojaa koira kylmältä, jäältä ja käsitellyiltä pinnoilta.",
+    "unsafeGenericBody": "Olosuhteet eivät ole turvallisia normaalille lenkille juuri nyt.",
+    "surfaceEstimateTitle": "Miten arvioimme pintalämpötilan",
+    "pavementExplanation": "DogSafe ei mittaa jalkakäytävää suoraan. Arvioimme pintalämpötilan live-säädatasta — ilman lämpötila, UV-indeksi, pilvisyys, tuuli, vuorokaudenaika ja valittu pintatyyppi (asfaltti, betoni tai nurmi). Aurinkoinen asfaltti absorboi eniten lämpöä; nurmi ja varjo pysyvät viileämpinä. Nämä luvut ovat vain seulontatyökaluja. Käytä aina 7 sekunnin käsitestiä todellisella pinnalla ennen lenkkiä.",
+    "estimatedSurfaceTitle": "Arvioidut pintalämpötilat",
+    "beforeYouWalk": "Ennen lenkkiä",
+    "beforeYouWalkItems": [
+      "Painda kämmenen selkäpuoli jalkakäytävää vasten 7 sekuntia",
+      "Jos se on epämukava sinulle, se on liian kuuma tassuille",
+      "Suosi nurmea, varjoa ja aamu- tai iltalenkkejä lämpimällä säällä",
+      "Nämä arviot eivät korvaa todellisen pinnan tarkistusta"
+    ],
+    "aboutSurfaceTitle": "Tietoa {{surface}}-pinnoista",
+    "aboutSurface": {
+      "grass": "Nurmi pysyy viileämpänä kuin kovat pinnat mutta voi lämmetä suorassa auringossa. Varjoinen nurmi on yleensä turvallisin vaihtoehto kuumalla.",
+      "concrete": "Betoni lämpenee vähemmän kuin asfaltti mutta voi silti polttaa tassuja kuumina aurinkoisina päivinä.",
+      "asphalt": "Asfaltti absorboi eniten lämpöä ja voi ylittää ilman lämpötilan merkittävästi suorassa auringossa."
+    },
+    "cautionWalkTips": [
+      "Lenkkeile aikaisin aamulla tai myöhään illalla kun pinnat ovat viileämpiä",
+      "Pysy nurmella, maapoluilla tai varjoisilla reiteillä — vältä kuumaa asfalttia",
+      "Ota vettä mukaan ja pidä taukoja varjossa",
+      "Pidä lenkit lyhyinä (5–15 minuuttia koirasta riippuen)",
+      "Tarkista tassut lenkin aikana ja jälkeen",
+      "Tarkkaile voimakasta läähätystä, hidastumista tai varjon etsimistä"
+    ],
+    "unsafeWalkTips": [
+      "Jätä lenkki väliin ellei välttämätöntä (esim. vain ulosmeno)",
+      "Jos täytyy mennä ulos, pysy nurmella enintään 2–3 minuuttia",
+      "Älä koskaan kävele kuumalla asfaltilla, betonilla tai hiekalla näissä olosuhteissa",
+      "Pidä koira sisällä ilmastoinnissa tai viileässä varjoisessa huoneessa",
+      "Tarjoa raikasta vettä ja seuraa kuumuus- tai kylmästressin merkkejä",
+      "Tarkista Lenkkiajat-välilehti turvallisempia ikkunoita varten"
+    ],
+    "coldWalkTips": [
+      "Hyvin istuva takki ohutkarvaisille, pienille tai seniorikoirille",
+      "Harkitse tassusuojia jäätä, suolaa ja soraa vastaan",
+      "Pidä lenkit lyhyempinä; tarkkaile nostettuja tassuja tai vapinaa",
+      "Huuhdo ja kuivaa tassut jos suolaa tai sulatetta mahdollisesti",
+      "Vältä jäisiä polkuja — pysy auratuilla reiteillä",
+      "Kuivaa koira perusteellisesti sisään tullessa"
+    ],
+    "tapForAdvice": "Napauta neuvoja mitä tehdä",
+    "tapForAdviceAndActivities": "Napauta neuvoja ja vaihtoehtoisia aktiviteetteja",
+    "householdAdviceSubtitle": "Neuvoja taloudellesi",
+    "householdCautionSubtitle": "Tarkista yksityiskohdat — vain varjoinen nurmi jos kuuma; vältä asfalttia, betonia ja suoraa aurinkoa",
+    "householdSummarySubtitle": "Talouden yhteenveto kaikille tallennetuille koirille"
+  },
+  "verdictCard": {
+    "accessibilityAdvice": "{{name}}: {{verdict}}. Napauta neuvoja."
+  },
+  "indoorActivities": {
+    "sectionTitle": "Sisäaktiviteetit",
+    "sectionHotTitle": "Sisäaktiviteetit lenkin sijaan",
+    "sectionColdTitle": "Sisäaktiviteetit lenkin sijaan",
+    "sectionDefaultTitle": "Sisäaktiviteetit",
+    "tapIntro": "Napauta aktiviteettia vaiheittaiseen oppaaseen kotona.",
+    "cardAccessibility": "{{title}}. {{summary}}. Napauta opasta.",
+    "scent-games": {
+      "title": "Hajupelit",
+      "summary": "Piilota herkkuja huoneeseen nenätyöhön",
+      "description": "Hajupelit käyttävät koirasi luonnollista nuuskimisvaistoa väsyttääkseen sitä henkisesti. Muutama minuutti nenätyötä voi olla yhtä uuvuttavaa kuin lyhyt lenkki.",
+      "steps": [
+        "Aloita yhdessä huoneessa, kun koira on toisessa paikassa tai odottaa.",
+        "Piilota 5–10 pientä herkkua helppoihin paikkoihin — tuolin jalka, oven taakse, mukin alle.",
+        "Sano «etsi» ja anna koiran etsiä. Kehu jokaisesta löydöstä.",
+        "Tee piilopaikoista vaikeampia: tyynyjen alle, laatikoihin tai eri korkeuksille.",
+        "Pidä sessiot 5–10 minuutissa, jotta koira pysyy mukana ilman turhautumista."
+      ]
+    },
+    "training": {
+      "title": "Harjoitushetki",
+      "summary": "Lyhyt temppu- tai tottelevaisuusharjoitus viileässä huoneessa",
+      "description": "Harjoittelu kuluttaa henkistä energiaa ja vahvistaa sidettänne. Lyhyet, positiiviset sessiot toimivat parhaiten — erityisesti kun ulkoilu on rajallista.",
+      "steps": [
+        "Valitse yksi tai kaksi komentoa: istu, maata, odota, jätä tai hauska temppu kuten pyörähdys tai tassu.",
+        "Käytä pieniä herkkuja ja pidä sessiot 3–5 minuutissa.",
+        "Palkitse heti kun koira onnistuu — ajoitus on tärkeämpää kuin herkkujen määrä.",
+        "Lopeta onnistumiseen, jotta koira haluaa pelata uudelleen.",
+        "Kuumalla säällä harjoittele viileimmässä huoneessa veden lähellä."
+      ]
+    },
+    "frozen-kong": {
+      "title": "Pakastettu Kong",
+      "summary": "Täytetty, pakastettu ruokalelu pitkäkestoiseen aktivointiin",
+      "description": "Kong tai vastaava täytetty märällä ruoalla ja pakastettuna tarjoaa rauhoittavan, viilentävän aktiviteetin sisällä.",
+      "steps": [
+        "Täytä Kong märällä ruoalla, luonnollisella jogurtilla tai muusatulla banaanilla (varmista turvallisuus).",
+        "Tukki pieni pää maapähkinävoilla (ksylititon) tai pehmeällä juustolla tarvittaessa.",
+        "Pakasta 2–4 tuntia tai yön yli.",
+        "Anna matolla tai pyyhkeellä viileässä paikassa — voi olla sotkuista sulatessaan.",
+        "Valvo ensimmäiset kerrat varmistaaksesi turvallisen pureskelun."
+      ]
+    },
+    "snuffle-mat": {
+      "title": "Nuuskimatto",
+      "summary": "Kangasmatto piilotetuilla herkuilla",
+      "description": "Nuuskimatossa on fleece-nauhoja, joihin piilotat nappuloita tai herkkuja. Koirat nuuskivat ja etsivät — loistava matalan kuormituksen aktivointi.",
+      "steps": [
+        "Ripottele kuivia herkkuja tai nappuloita maton laskoksiin.",
+        "Aseta matto lattialle ja anna koiran löytää jokainen pala.",
+        "Ei mattoa? Käytä pyyhettä kerroksittain piilotettujen herkkujen kanssa.",
+        "Aloita helposti ja kätkä herkut syvemmälle oppiessaan.",
+        "Pese matto säännöllisesti ja säädä annos ettei ylisyötetä."
+      ]
+    },
+    "indoor-fetch": {
+      "title": "Sisäinen nouto",
+      "summary": "Pehmeä noutoleikki liukumatonta lattiaa vasten",
+      "description": "Lempeä noutoleikki käytävässä tai suuressa huoneessa antaa aktiivisille koirille purkaa energiaa ilman ulos menoa. Käytä pehmeitä leluja suojataksesi lattioita ja kalusteita.",
+      "steps": [
+        "Poista helposti särkyvät ja valitse käytävä tai huone hyvällä pidolla (vältä liukkaita laattoja).",
+        "Käytä pehmeää palloa tai pehmolelua — ei kovaa tai seinistä kimpoilevaa.",
+        "Pidä heitot matalina ja lyhyinä; 5–10 heittoa riittää usein.",
+        "Lopeta jos koira ylikiihtyy tai hengittää raskaasti — erityisesti kuumalla.",
+        "Yhdistä istu- tai jätä-komento ennen jokaista heittoa lisätyöhön."
+      ]
+    },
+    "chew-time": {
+      "title": "Pureskeluaika",
+      "summary": "Turvallinen, kokoon sopiva purulelu",
+      "description": "Pureskelu on luonnollinen stressin lievitys. Sopiva purulelu rauhoittaa kun lenkkeily ei ole mahdollista.",
+      "steps": [
+        "Valitse koiran kokoinen purulelu — tarpeeksi suuri ettei nielaise kokonaan.",
+        "Vaihtoehdot: kumilelu, sulavat hammasherkut tai täytetyt luut (kysy eläinlääkäriltä).",
+        "Anna rauhallisessa paikassa pedillä tai matolla.",
+        "Valvo ja poista jos palasia irtoaa tai se muuttuu nielaisevaksi.",
+        "Rajoita aikaa jos koira pureskelee aggressiivisesti hampaiden suojaksi."
+      ]
+    },
+    "grooming-bonding": {
+      "title": "Hoito ja side",
+      "summary": "Harjaus, hieronta tai rauhallinen aika yhdessä",
+      "description": "Hiljainen hoito ja lempeä hieronta vähentävät stressiä ja rakentavat luottamusta. Ihanteellinen kun koiran täytyy pysyä viileänä tai lämpimänä sisällä.",
+      "steps": [
+        "Istu koiran kanssa mukavassa, rauhallisessa tilassa.",
+        "Harjaa karvan suuntaan sopivalla harjalla.",
+        "Tarkista korvat, tassut ja karva hoitosi ohessa.",
+        "Kokeile hitaita silauksia olkapäillä ja rinnalla — moni koira rentoutuu.",
+        "Pidä sessiot lyhyinä ja kehu lempeästi; lopeta jos koira poistuu."
+      ]
+    },
+    "dig-box": {
+      "title": "Kaivolaatikko",
+      "summary": "Pahvilaatikko piilotetuilla herkuilla",
+      "description": "Itse tehty kaivolaatikko antaa koiran kaivaa ja etsiä turvallisesti sisällä — hyödyllinen kaivurrotuille ilman puutarhan tuhoamista.",
+      "steps": [
+        "Käytä matalaa pahvilaatikkoa tai muovitarjotinta.",
+        "Täytä rypistetyllä paperilla, vanhoilla pyyhkeillä tai kuivilla lehdillä (jos turvallisia).",
+        "Piilota herkkuja kerroksiin.",
+        "Anna koiran kaivaa ja nuuskia — valvo ettei syö paperia.",
+        "Hävitä märkä tai repaleinen materiaali ja tee uusi seuraavalla kerralla."
+      ]
+    },
+    "hide-and-seek": {
+      "title": "Piilosilla",
+      "summary": "Kutsu koira huoneiden välillä hauskaan leikkiin",
+      "description": "Piilosilla kannustaa koira käyttämään korviaan ja nenäänsä löytääkseen sinut. Yksinkertainen, ilmainen ja toimii kylmällä tai sateisella säällä.",
+      "steps": [
+        "Pyydä joku pitämään koiraa tai odota-komentoa jos se osaa.",
+        "Piiloudu toiseen huoneeseen, oven taakse tai peiton alle.",
+        "Kutsu nimeä kerran iloisella äänellä.",
+        "Juhli löydön herkuilla tai kehuilla.",
+        "Lisää vaikeutta vähitellen — piiloudu kauemmas tai vähemmän ilmeisesti."
+      ]
+    },
+    "food-puzzles": {
+      "title": "Ruokapalapelit",
+      "summary": "Herkkupallot ja pulma-automaatit",
+      "description": "Palapelit saavat koiran työskentelemään ruoasta, hidastavat syömistä ja stimuloivat henkisesti ilman ulkotilaa.",
+      "steps": [
+        "Täytä herkkupallo, palapeli tai muffinipelti (tennispallojen peittämillä lokerolla) nappuloilla.",
+        "Näytä miten se toimii — pyöritä palloa tai nosta lokero.",
+        "Anna ratkaista. Aloita helposti ettei luovuta.",
+        "Käytä osaa normaalista annoksesta ettei tule ylimääräisiä kaloreita.",
+        "Valvo ensimmäinen kerta ettei pureskele itse palapeliä."
+      ]
+    },
+    "obstacle-course": {
+      "title": "Sisäinen esterata",
+      "summary": "Tyynyt, laatikot ja tunnelit kevyelle liikunnalle",
+      "description": "Kotitekoinen esterata antaa fyysistä ja henkistä liikuntaa sisällä kun jäiset polut tai kylmä tuuli tekevät lenkeistä riskialttiita.",
+      "steps": [
+        "Järjestä tyynyjä ylitettäväksi, luuta kahden tuolin väliin alitse mentäväksi ja laatikotunneli.",
+        "Houkuttele herkuilla — mene aluksi hitaasti.",
+        "Palkitse jokainen este erikseen ennen ketjuttamista.",
+        "Pidä hypyt matalina; vältä liukkaita pintoja ja teräviä kulmia.",
+        "5–10 minuuttia riittää useimmille."
+      ]
+    },
+    "tug-indoor": {
+      "title": "Sisäinen vetoleikki",
+      "summary": "Vetoleikki säännöillä turvallisessa tilassa",
+      "description": "Vetoleikki on energinen sisäleikki selkeillä säännöillä: koira päästää irti käskystä ja leikki loppuu jos hampaat koskettavat ihoa.",
+      "steps": [
+        "Käytä omaa vetolelua — ei sukkia tai vaatteita.",
+        "Leiki tilavassa huoneessa hyvällä pidolla.",
+        "Opeta «jätä» ennen intensiivistä leikkiä — vaihda herkkuun tarvittaessa.",
+        "Pidä sessiot lyhyinä (2–3 min) ja lopeta kun koira vielä haluaisi.",
+        "Vältä vetoa jos koira vartioi leluja; kokeile noutoa tai palapelejä."
+      ]
+    },
+    "collapsedHint": "{{count}} ideaa — napauta selataksesi sisäaktiviteetteja"
+  },
+  "dogs": {
+    "title": "Koirasi",
+    "emptyTitle": "Ei vielä koiria",
+    "emptyText": "Lisää profiili jokaiselle talouden koiralle.",
+    "addDog": "+ Lisää koira",
+    "edit": "Muokkaa",
+    "removeTitle": "Poistetaanko koira?",
+    "removeMessage": "Poistetaanko {{name}} taloudestasi?",
+    "removeFailedTitle": "Koiraa ei voitu poistaa",
+    "removeFailedMessage": "Yritä uudelleen.",
+    "newDog": "Uusi koira",
+    "editDog": "Muokkaa koiraa",
+    "form": {
+      "name": "Nimi",
+      "namePlaceholder": "Koiran nimi",
+      "breed": "Rotu",
+      "breedPlaceholder": "Etsi rotuja",
+      "size": "Koko",
+      "age": "Ikä",
+      "traits": "Mukautetut piirteet",
+      "brachycephalic": "Litteä naama (brachycephalic)",
+      "doubleCoat": "Kaksinkertainen karva",
+      "thinCoat": "Ohut karva",
+      "photo": "Kuva",
+      "addPhoto": "Lisää kuva",
+      "removePhoto": "Poista kuva",
+      "save": "Tallenna muutokset",
+      "deleteDog": "Poista koira",
+      "mixedBreed": "Sekarotuinen",
+      "changePhoto": "Vaihda kuva",
+      "breedTraits": "Rodun piirteet",
+      "flatFace": "Litteä kuono",
+      "customTraits": "Omat piirteet",
+      "doubleCoatTrait": "Kaksinkertainen turkki",
+      "thinCoatTrait": "Ohut turkki",
+      "saveChanges": "Tallenna muutokset",
+      "addDogSubmit": "Lisää koira"
+    }
+  },
+  "log": {
+    "subtitle": "Seuraa lenkkejä, aktiviteetteja ja muistiinpanoja.",
+    "logWalk": "Kirjaa lenkki",
+    "walkLogged": "Lenkki kirjattu",
+    "deleteTitle": "Poistetaanko merkintä?",
+    "deleteMessage": "Tätä ei voi perua.",
+    "tapNotes": "Napauta lisätäksesi muistiinpanoja",
+    "emptyDay": "Ei merkintöjä päivänä {{day}}. Napauta korostettua päivää tai kirjaa lenkki yllä.",
+    "emptyAll": "Ei vielä lenkkejä tai aktiviteetteja. Napauta yllä hyvän lenkin jälkeen.",
+    "walkNotes": "Lenkkimuistiinpanot",
+    "activityNotes": "Aktiviteettimuistiinpanot",
+    "notesPlaceholder": "Miten meni? Reitti, käytös, tassutarkistus…",
+    "deleteEntry": "Poista merkintä"
+  },
+  "streak": {
+    "niceOne": "Hyvä!",
+    "walkLogged": "Lenkki kirjattu!",
+    "activityLogged": "Aktiviteetti kirjattu!",
+    "dayStreak": "1 päivän putki",
+    "daysStreak": "{{count}} päivän putki",
+    "welcomeBack": "Tervetuloa takaisin!"
+  },
+  "breeds": {
+    "unknown": "Tuntematon rotu",
+    "ageGroup": {
+      "puppy": "Pentu",
+      "adult": "Aikuinen",
+      "senior": "Seniori"
+    },
+    "size": {
+      "small": "Pieni",
+      "medium": "Keskikokoinen",
+      "large": "Suuri"
+    }
+  },
+  "errors": {
+    "loadWeather": "Säätietoja ei voitu ladata",
+    "locationPermission": "Sijaintioikeus evätty",
+    "detectLocation": "Sijaintia ei voitu tunnistaa",
+    "weatherApi": "Sää-API-virhe ({{status}})"
+  },
+  "location": {
+    "current": "Nykyinen sijainti"
+  },
+  "widget": {
+    "loadingWeather": "Ladataan säätä…",
+    "checkWalkTimes": "Tarkista lenkkiajat",
+    "openToRefresh": "Avaa DogSafe päivittääksesi",
+    "walkWindowAvailable": "Lenkkiikkuna saatavilla",
+    "yourArea": "Alueesi"
+  },
+  "calendar": {
+    "prevMonth": "Edellinen kuukausi",
+    "nextMonth": "Seuraava kuukausi"
+  },
+  "components": {
+    "expoCompat": "Toimii selaimessa (SDK {{sdk}}). Käytä Expo Goa puhelimessa GPS:ää ja ilmoituksia varten."
   }
 }

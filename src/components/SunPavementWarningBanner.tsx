@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import type { SunPavementWarning } from '@/src/services/pavement';
 
@@ -6,17 +7,15 @@ interface SunPavementWarningBannerProps {
 }
 
 export function SunPavementWarningBanner({ warning }: SunPavementWarningBannerProps) {
+  const { t } = useTranslation();
   const backgroundColor = warning.severity === 'unsafe' ? '#FFEBEE' : '#FFF8E1';
   const titleColor = warning.severity === 'unsafe' ? '#C62828' : '#F57F17';
 
   return (
     <View style={[styles.banner, { backgroundColor }]}>
-      <Text style={[styles.title, { color: titleColor }]}>Direct sun — hot pavement</Text>
+      <Text style={[styles.title, { color: titleColor }]}>{t('pavement.bannerTitle')}</Text>
       <Text style={styles.message}>{warning.message}</Text>
-      <Text style={styles.hint}>
-        Stick to grass or shaded paths, or walk when UV is lower. Use the 7-second hand test before
-        stepping on hard surfaces.
-      </Text>
+      <Text style={styles.hint}>{t('pavement.bannerHint')}</Text>
     </View>
   );
 }

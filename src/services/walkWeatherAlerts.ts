@@ -1,6 +1,7 @@
 import type { CurrentWeather, HourlyForecast } from '@/src/types/weather';
 import type { Verdict } from '@/src/types/safety';
 import { weatherCodeLabel } from '@/src/utils/weatherCodes';
+import { tr } from '@/src/i18n/translate';
 
 export type WalkWeatherAlertType = 'heavy_rain' | 'storm' | 'high_wind' | 'snow';
 
@@ -42,15 +43,15 @@ export function evaluateWalkWeatherAlerts(input: {
     alerts.push({
       type: 'storm',
       severity: 'unsafe',
-      message: 'Thunderstorms in the forecast',
-      tip: 'Avoid walks during storms — lightning, sudden downpours, and flying debris are dangerous for dogs and owners.',
+      message: tr('walkWeather.storm.message'),
+      tip: tr('walkWeather.storm.tip'),
     });
   } else if (isHeavyRain(weatherCode, precipitation)) {
     alerts.push({
       type: 'heavy_rain',
       severity: 'caution',
-      message: 'Heavy rain expected',
-      tip: 'Short toilet breaks only, or wait for a drier window. Wet dogs chill quickly and slippery paths increase injury risk.',
+      message: tr('walkWeather.heavyRain.message'),
+      tip: tr('walkWeather.heavyRain.tip'),
     });
   }
 
@@ -58,8 +59,8 @@ export function evaluateWalkWeatherAlerts(input: {
     alerts.push({
       type: 'high_wind',
       severity: windSpeed >= 55 ? 'unsafe' : 'caution',
-      message: `Strong winds (${Math.round(windSpeed)} km/h)`,
-      tip: 'Small, senior, and nervous dogs struggle in gusts. Watch for debris and keep walks short on exposed routes.',
+      message: tr('walkWeather.highWind.message', { speed: Math.round(windSpeed) }),
+      tip: tr('walkWeather.highWind.tip'),
     });
   }
 
@@ -67,8 +68,8 @@ export function evaluateWalkWeatherAlerts(input: {
     alerts.push({
       type: 'snow',
       severity: 'caution',
-      message: `${weatherCodeLabel(weatherCode)} in the forecast`,
-      tip: 'Salt and ice may be present — rinse paws after walks and keep sessions shorter.',
+      message: tr('walkWeather.snow.message', { condition: weatherCodeLabel(weatherCode) }),
+      tip: tr('walkWeather.snow.tip'),
     });
   }
 

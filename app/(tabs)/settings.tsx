@@ -209,7 +209,7 @@ export default function SettingsScreen() {
         <Text style={styles.sectionHint}>{t('settings.surfacesHint')}</Text>
         {ALL_SURFACE_TYPES.map((surface) => (
           <View key={surface} style={styles.switchRow}>
-            <Text style={styles.capitalize}>{surface}</Text>
+            <Text style={styles.surfaceLabel}>{t(`surfaces.${surface}`)}</Text>
             <Switch
               value={settings.enabledSurfaces.includes(surface)}
               onValueChange={(enabled) => handleSurfaceToggle(surface, enabled)}
@@ -428,6 +428,9 @@ const styles = StyleSheet.create({
   },
   capitalize: {
     textTransform: 'capitalize',
+  },
+  surfaceLabel: {
+    fontSize: 15,
   },
   body: {
     color: '#444',

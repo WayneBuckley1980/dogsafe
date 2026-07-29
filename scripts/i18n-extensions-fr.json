@@ -1,0 +1,504 @@
+{
+  "common": {
+    "edit": "Modifier",
+    "copied": "Copié !",
+    "showToday": "Afficher aujourd'hui"
+  },
+  "home": {
+    "addDogHint": "Ajoutez votre premier chien",
+    "emptyDogsText": "Ajoutez un profil chien pour des conseils de sécurité personnalisés.",
+    "refreshing": "Mise à jour…",
+    "updatedAt": "Mis à jour {{time}}",
+    "lastUpdatedStale": "Dernière mise à jour {{time}} · Actualisation…",
+    "estSunnySurface": "Est. {{surface}} au soleil :",
+    "estShadeGrass": "Est. ombre/herbe :",
+    "tapSurfaceEstimate": "Appuyez pour voir comment les températures de surface sont estimées",
+    "surfaceEstimateTitle": "Estimations de température de surface",
+    "surfaceEstimateSubtitle": "Outil de dépistage — pas une mesure directe",
+    "handTestTitle7": "Test de la main de 7 secondes",
+    "handTestBodyExtended": "Appuyez le dos de la main sur le trottoir pendant 7 secondes. Si c'est trop chaud pour vous, c'est trop chaud pour les coussinets. Les estimations sont des outils de dépistage — pas un avis vétérinaire.",
+    "windUv": "Vent : {{wind}} km/h · UV {{uv}}"
+  },
+  "surfaces": {
+    "asphalt": "asphalte",
+    "concrete": "béton",
+    "grass": "herbe"
+  },
+  "safety": {
+    "reasons": {
+      "hardSurfaceCaution": "Les surfaces dures peuvent être trop chaudes — utilisez uniquement l'herbe et l'ombre",
+      "hardSurfaceUnsafe": "Les surfaces dures sont dangereuses — évitez asphalte et béton",
+      "conditionsGood": "Les conditions semblent bonnes pour {{dogName}} en ce moment.",
+      "conditionsGoodGrass": "Les conditions semblent bonnes pour {{dogName}} — herbe ombragée uniquement.",
+      "hardSurfacesPrefix": "Surfaces dures : {{reason}}",
+      "pavementTooHot": "{{surface}} estimé : {{temp}} — trop chaud pour {{dogName}} ({{breed}})",
+      "heatstrokeRisk": "Ressenti {{temp}} — risque de coup de chaleur ; promenades de moins de 10 minutes",
+      "grassWarmSun": "Herbe peut être chaude au soleil direct ({{temp}}) — herbe ombragée uniquement",
+      "pavementWarm": "{{surface}} estimé : {{temp}} — herbe/ombre et promenades courtes"
+    }
+  },
+  "heat": {
+    "level": {
+      "none": "Pas d'alerte chaleur",
+      "watch": "Surveillance chaleur",
+      "warning": "Avertissement chaleur",
+      "danger": "Danger chaleur"
+    },
+    "message": {
+      "comfortable": "Les températures sont confortables pour se promener.",
+      "watch": "Promenades courtes uniquement ; apportez de l'eau et évitez le soleil de midi.",
+      "warning": "Limitez l'exercice et gardez les promenades courtes. Les chiens brachycéphales, seniors et chiots sont plus à risque.",
+      "danger": "Évitez l'exercice dehors ; risque élevé de coup de chaleur. Promenez seulement si essentiel, à l'ombre, avec de l'eau."
+    },
+    "carWarning": "Ne laissez jamais un chien dans une voiture garée. Même par temps doux, l'intérieur peut devenir dangereusement chaud en quelques minutes.",
+    "carSafetyReminder": "Rappel sécurité voiture",
+    "heatstroke": {
+      "signs": [
+        "Halètement excessif ou difficulté respiratoire",
+        "Bave plus que d'habitude",
+        "Léthargie ou faiblesse",
+        "Vomissements ou diarrhée",
+        "Effondrement ou inconscience"
+      ],
+      "actions": [
+        "Déplacez votre chien à l'ombre ou en climatisation immédiatement",
+        "Offrez de petites quantités d'eau fraîche (pas glacée)",
+        "Appliquez de l'eau fraîche (pas froide) sur les coussinets, le ventre et les oreilles",
+        "Contactez votre vétérinaire si les symptômes persistent ou s'aggravent"
+      ]
+    },
+    "tapForDetails": "Appuyez pour les détails sécurité chaleur",
+    "heatstrokeSignsTitle": "Signes de coup de chaleur",
+    "whatToDoTitle": "Que faire",
+    "indoorSkipWalkTitle": "Activités intérieures si vous sautez la promenade",
+    "indoorSkipWalkIntro": "Appuyez sur une activité pour un guide étape par étape à faire à la maison.",
+    "indoorInsteadTitle": "Activités intérieures au lieu d'une promenade",
+    "indoorInsteadIntro": "Quand il fait trop chaud pour marcher en sécurité, appuyez ci-dessous pour des idées et instructions.",
+    "parkedCarTitle": "Avertissement voiture garée",
+    "statsLine": "Air {{air}} · Ressenti {{feelsLike}}"
+  },
+  "winter": {
+    "title": "Risques hivernaux",
+    "adviceTitle": "Conseils risques hivernaux",
+    "tapForAdvice": "Appuyez pour conseils complets",
+    "ice": {
+      "possible": "Surfaces verglacées possibles — risque de glissade et blessure des pattes.",
+      "tip": "Envisagez des bottines et restez sur les chemins dégagés."
+    },
+    "salt": {
+      "message": "Sel de voirie et déneigeants possibles sur les trottoirs.",
+      "tip": "Rincez les pattes après les promenades et évitez de lécher les surfaces traitées."
+    },
+    "frostbite": {
+      "message": "Refroidissement éolien ressenti {{temp}} — risque de gelure pour pattes et oreilles exposées.",
+      "tip": "Limitez le temps dehors ; bottines et manteau pour chiens à poil fin ou petits."
+    },
+    "freezingPrecip": {
+      "message": "Précipitations verglaçantes — évitez les surfaces dures.",
+      "tip": "Attendez l'amélioration ou optez pour des alternatives intérieures."
+    }
+  },
+  "walkWeather": {
+    "storm": {
+      "message": "Orage prévu",
+      "tip": "Évitez de sortir — abritez-vous jusqu'à la fin de l'orage."
+    },
+    "heavyRain": {
+      "message": "Forte pluie prévue",
+      "tip": "Courtes pauses toilette uniquement ; séchez bien votre chien après."
+    },
+    "highWind": {
+      "message": "Vents forts ({{speed}} km/h)",
+      "tip": "Tenez les chiens en laisse ; attention aux débris et au refroidissement éolien."
+    },
+    "snow": {
+      "message": "{{condition}} prévu",
+      "tip": "Sel et glace possibles — rincez les pattes après les promenades."
+    }
+  },
+  "pavement": {
+    "severity": {
+      "dangerouslyHot": "dangereusement chaud",
+      "tooHot": "trop chaud"
+    },
+    "sunWarning": "La température de l'air est {{airTemp}}, mais le soleil direct signifie que {{surface}} peut être {{severity}} pour les coussinets (~{{surfaceTemp}}).",
+    "bannerTitle": "Soleil direct — trottoir chaud",
+    "bannerHint": "Restez sur l'herbe ou les chemins ombragés, ou promenez quand l'UV est plus bas. Utilisez le test de la main de 7 secondes avant les surfaces dures."
+  },
+  "walkWindows": {
+    "title": "Meilleures fenêtres de promenade",
+    "subtitle": "Heures recommandées pour les 12–24 prochaines heures",
+    "noDogsNotice": "Ajoutez des profils chiens pour des fenêtres personnalisées.",
+    "peakHeatTitle": "Pic de chaleur attendu",
+    "noWindows": "Aucune fenêtre de promenade adaptée dans les 24 prochaines heures.",
+    "hourlyTitle": "24 prochaines heures",
+    "hourlySubtitle": "Vert = sûr · Orange = prudence · Rouge = dangereux",
+    "period": {
+      "morning": "Matin",
+      "afternoon": "Après-midi",
+      "evening": "Soir",
+      "night": "Nuit"
+    },
+    "reason": {
+      "safeCold": "{{period}} — sûr pour marcher (~{{temp}})",
+      "safeCool": "{{period}} période fraîche (~{{temp}}) — meilleures conditions pour vos chiens",
+      "caution": "{{period}} période plus fraîche (~{{temp}}) — promenades courtes, ombre et eau",
+      "risky": "{{period}} fenêtre (~{{temp}}) — risque résiduel, soyez prudent",
+      "allDaySafe": "Sûr de marcher à tout moment aujourd'hui (~{{temp}})"
+    }
+  },
+  "notifications": {
+    "banner": {
+      "safe": "Bonnes conditions pour se promener",
+      "caution": "Soyez prudent en promenant votre chien",
+      "unsafe": "Ne pas sortir — alerte chaleur"
+    },
+    "weatherLine": "{{temp}} · Ressenti {{feelsLike}}",
+    "morningSummary": {
+      "title": "Résumé matinal DogSafe",
+      "verdictNow": "{{verdict}} en ce moment",
+      "bestWindow": "Meilleure fenêtre : {{window}}",
+      "peakHeat": "Pic de chaleur vers {{time}}"
+    },
+    "afternoonCheck": {
+      "title": "Contrôle après-midi DogSafe",
+      "bestWindow": "Meilleure fenêtre aujourd'hui : {{window}}",
+      "tapHourly": "Appuyez pour les horaires horaires"
+    },
+    "saferWindow": {
+      "title": "Fenêtre plus sûre à venir",
+      "expected": "Bonnes conditions attendues {{window}}",
+      "tapWalkTimes": "Appuyez pour voir les horaires"
+    },
+    "heatRising": {
+      "title": "Chaleur en hausse bientôt",
+      "expected": "Forte chaleur attendue vers {{time}}",
+      "planEarlier": "Planifiez une promenade plus tôt si possible"
+    },
+    "conditionChanged": {
+      "title": "Conditions de promenade changées",
+      "now": "Maintenant {{verdict}}",
+      "tapWalkTimes": "Appuyez pour les horaires du jour"
+    },
+    "heatAlert": {
+      "unsafeBody": "Forte chaleur — limitez le temps dehors et gardez votre chien au frais.",
+      "tapSaferWindows": "Appuyez pour des fenêtres plus sûres"
+    }
+  },
+  "weather": {
+    "tomorrow": "Demain",
+    "codes": {
+      "clear": "Clair",
+      "cloudy": "Nuageux",
+      "fog": "Brouillard",
+      "drizzle": "Bruine",
+      "rain": "Pluie",
+      "snow": "Neige",
+      "showers": "Averses",
+      "snowShowers": "Averses de neige",
+      "thunderstorm": "Orage",
+      "unknown": "Inconnu"
+    }
+  },
+  "advice": {
+    "whyThisRating": "Pourquoi cette note",
+    "whatYouShouldDo": "Ce que vous devriez faire",
+    "indoorInsteadTitle": "Activités intérieures au lieu d'une promenade",
+    "indoorInsteadColdBody": "Quand il fait trop froid ou verglacé dehors, appuyez ci-dessous pour un guide étape par étape.",
+    "indoorInsteadHotBody": "Quand il fait trop chaud pour des promenades sûres pour les coussinets, appuyez ci-dessous pour un guide.",
+    "indoorTitle": "Activités intérieures",
+    "indoorDefaultBody": "Appuyez ci-dessous pour des idées d'enrichissement étape par étape à la maison.",
+    "indoorRiskyBody": "Quand les conditions extérieures sont risquées, appuyez ci-dessous pour un guide étape par étape.",
+    "unsafeHotBody": "Les conditions ne sont pas sûres pour des promenades normales. Protégez votre chien de la chaleur et des surfaces chaudes.",
+    "unsafeColdBody": "Les conditions ne sont pas sûres pour des promenades normales. Protégez votre chien du froid, de la glace et des surfaces traitées.",
+    "unsafeGenericBody": "Les conditions ne sont pas sûres pour une promenade normale en ce moment.",
+    "surfaceEstimateTitle": "Comment nous estimons la température de surface",
+    "pavementExplanation": "DogSafe ne mesure pas directement le trottoir. Nous estimons la température de surface à partir des données météo en direct — température de l'air, indice UV, couverture nuageuse, vent, heure et type de surface choisi (asphalte, béton ou herbe). L'asphalte ensoleillé absorbe le plus de chaleur ; l'herbe et l'ombre restent plus fraîches. Ces chiffres sont des outils de dépistage. Utilisez toujours le test de la main de 7 secondes sur la surface réelle avant de marcher.",
+    "estimatedSurfaceTitle": "Températures de surface estimées",
+    "beforeYouWalk": "Avant de sortir",
+    "beforeYouWalkItems": [
+      "Appuyez le dos de la main sur le trottoir pendant 7 secondes",
+      "Si c'est inconfortable pour vous, c'est trop chaud pour les coussinets",
+      "Préférez herbe, ombre et promenades tôt le matin ou le soir par temps chaud",
+      "Ces estimations ne remplacent pas la vérification de la surface réelle"
+    ],
+    "aboutSurfaceTitle": "À propos des surfaces {{surface}}",
+    "aboutSurface": {
+      "grass": "L'herbe reste plus fraîche que les surfaces dures mais peut chauffer au soleil direct. L'herbe ombragée est généralement la plus sûre par forte chaleur.",
+      "concrete": "Le béton chauffe moins que l'asphalte mais peut brûler les coussinets par forte chaleur ensoleillée.",
+      "asphalt": "L'asphalte absorbe le plus de chaleur et peut dépasser largement la température de l'air au soleil direct."
+    },
+    "cautionWalkTips": [
+      "Promenez tôt le matin ou tard le soir quand les surfaces sont plus fraîches",
+      "Restez sur herbe, chemins de terre ou routes ombragées — évitez l'asphalte chaud",
+      "Apportez de l'eau et faites des pauses à l'ombre",
+      "Gardez les promenades courtes (5–15 minutes selon votre chien)",
+      "Vérifiez les coussinets pendant et après la promenade",
+      "Surveillez halètement, ralentissement ou recherche d'ombre"
+    ],
+    "unsafeWalkTips": [
+      "Sautez la promenade sauf si essentiel (ex. pause toilette uniquement)",
+      "Si vous devez sortir, restez sur l'herbe 2–3 minutes maximum",
+      "Ne marchez jamais sur asphalte, béton ou sable chaud dans ces conditions",
+      "Gardez votre chien à l'intérieur en climatisation ou pièce fraîche ombragée",
+      "Offrez de l'eau fraîche et surveillez signes de stress thermique ou froid",
+      "Consultez l'onglet Horaires pour des fenêtres plus sûres plus tard"
+    ],
+    "coldWalkTips": [
+      "Manteau bien ajusté pour chiens à poil fin, petits ou seniors",
+      "Envisagez des bottines contre glace, sel et gravier",
+      "Promenades plus courtes ; surveillez pattes levées ou frissons",
+      "Rincez et séchez les pattes si sel ou déneigeant possible",
+      "Évitez les chemins verglacés — routes dégagées et salées de préférence",
+      "Séchez bien votre chien en rentrant"
+    ],
+    "tapForAdvice": "Appuyez pour des conseils sur quoi faire",
+    "tapForAdviceAndActivities": "Appuyez pour conseils et activités alternatives",
+    "householdAdviceSubtitle": "Conseils pour votre foyer",
+    "householdCautionSubtitle": "Vérifiez les détails — herbe ombragée seulement si chaud ; évitez bitume, béton et soleil direct",
+    "householdSummarySubtitle": "Résumé du foyer pour tous les chiens enregistrés"
+  },
+  "verdictCard": {
+    "accessibilityAdvice": "{{name}} : {{verdict}}. Appuyez pour des conseils."
+  },
+  "indoorActivities": {
+    "sectionTitle": "Activités intérieures",
+    "sectionHotTitle": "Activités intérieures au lieu d'une promenade",
+    "sectionColdTitle": "Activités intérieures au lieu d'une promenade",
+    "sectionDefaultTitle": "Activités intérieures",
+    "tapIntro": "Appuyez sur une activité pour un guide étape par étape à faire à la maison.",
+    "cardAccessibility": "{{title}}. {{summary}}. Appuyez pour le guide.",
+    "scent-games": {
+      "title": "Jeux olfactifs",
+      "summary": "Cachez des friandises dans une pièce pour le flair",
+      "description": "Les jeux olfactifs utilisent l'instinct naturel de sniffage de votre chien pour le fatiguer mentalement. Quelques minutes de travail olfactif peuvent être aussi épuisantes qu'une courte promenade.",
+      "steps": [
+        "Commencez dans une pièce avec votre chien dans un autre endroit ou en position « reste ».",
+        "Cachez 5 à 10 petites friandises dans des endroits faciles — pied de chaise, derrière une porte, sous une tasse.",
+        "Dites « cherche » et laissez votre chien fouiller. Félicitez chaque trouvaille.",
+        "Rendez les caches plus difficiles : sous les coussins, dans des boîtes ou à différents niveaux.",
+        "Limitez les sessions à 5–10 minutes pour que votre chien reste engagé sans frustration."
+      ]
+    },
+    "training": {
+      "title": "Séance d'éducation",
+      "summary": "Courts exercices de tricks ou obéissance dans une pièce fraîche",
+      "description": "L'éducation brûle de l'énergie mentale et renforce votre lien. Des sessions courtes et positives fonctionnent mieux — surtout quand l'exercice extérieur est limité.",
+      "steps": [
+        "Choisissez une ou deux consignes : assis, couché, reste, laisse ou un trick amusant comme tourner ou donner la patte.",
+        "Utilisez de petites friandises et limitez les sessions à 3–5 minutes.",
+        "Récompensez instantanément quand votre chien réussit — le timing compte plus que la quantité de friandises.",
+        "Terminez sur une réussite pour que votre chien veuille rejouer la prochaine fois.",
+        "Par forte chaleur, éduquez dans la pièce la plus fraîche avec de l'eau à proximité."
+      ]
+    },
+    "frozen-kong": {
+      "title": "Kong congelé",
+      "summary": "Jouet alimentaire farci et congelé pour une occupation durable",
+      "description": "Un Kong ou jouet similaire farci de nourriture humide et congelé offre une activité apaisante et rafraîchissante qui occupe votre chien à l'intérieur.",
+      "steps": [
+        "Farcez un Kong avec de la pâtée humide, du yaourt nature ou de la banane écrasée (vérifiez que les aliments conviennent à votre chien).",
+        "Bouchez la petite ouverture avec du beurre de cacahuète (sans xylitol) ou du fromage frais si nécessaire.",
+        "Congelez 2 à 4 heures ou toute la nuit.",
+        "Donnez-le sur un tapis ou une serviette dans un endroit frais — ça peut être salissant en fondant.",
+        "Surveillez les premières fois pour vous assurer que votre chien mâche en sécurité."
+      ]
+    },
+    "snuffle-mat": {
+      "title": "Tapis de fouille",
+      "summary": "Tapis en tissu avec friandises cachées pour le fouillage",
+      "description": "Un tapis de fouille est une base en caoutchouc ou tissu avec des bandes de polaire où vous cachez croquettes ou friandises. Les chiens sniffent et fouillent — excellent enrichissement à faible impact.",
+      "steps": [
+        "Parsemez des friandises sèches ou croquettes dans les plis du tapis.",
+        "Posez le tapis au sol et laissez votre chien tout renifler.",
+        "Pas de tapis ? Utilisez une serviette pliée en couches avec des friandises cachées.",
+        "Commencez facile, puis enterrez les friandises plus profondément au fur et à mesure.",
+        "Lavez le tapis régulièrement et ajustez les portions pour ne pas suralimenter."
+      ]
+    },
+    "indoor-fetch": {
+      "title": "Rapporter en intérieur",
+      "summary": "Jeu de rapporter avec jouet mou sur sol antidérapant",
+      "description": "Un jeu doux de rapporter dans un couloir ou une grande pièce permet aux chiens actifs de dépenser de l'énergie sans sortir. Utilisez des jouets mous pour protéger sols et meubles.",
+      "steps": [
+        "Dégagez les objets fragiles et choisissez un couloir ou une pièce avec adhérence (évitez le carrelage glissant).",
+        "Utilisez une balle molle ou un peluche — rien de dur ou qui rebondit sur les murs.",
+        "Lancez bas et court ; 5–10 lancers suffisent souvent.",
+        "Arrêtez si votre chien s'excite trop ou halète fortement — surtout par chaleur.",
+        "Alternez avec un assis ou lâcher avant chaque lancer pour plus de travail mental."
+      ]
+    },
+    "chew-time": {
+      "title": "Temps de mâchouillage",
+      "summary": "Os ou jouet à mâcher sûr et adapté à la taille",
+      "description": "Mâcher est un moyen naturel de réduire le stress chez les chiens. Un jouet à mâcher approprié les calme quand les promenades ne sont pas possibles.",
+      "steps": [
+        "Choisissesez un jouet à mâcher adapté à la taille — assez grand pour ne pas être avalé entier.",
+        "Options : jouets en caoutchouc, os digestibles ou os fourrés (demandez conseil à votre vétérinaire).",
+        "Donnez-le dans un endroit calme sur un lit ou un tapis.",
+        "Surveillez et retirez si des morceaux se détachent ou s'il devient assez petit pour être avalé.",
+        "Limitez le temps si votre chien mâche agressivement pour protéger les dents."
+      ]
+    },
+    "grooming-bonding": {
+      "title": "Toilettage et complicité",
+      "summary": "Brossage, massage ou moment calme en tête-à-tête",
+      "description": "Un toilettage tranquille et un massage doux réduisent le stress et renforcent la confiance. Idéal quand votre chien doit rester au frais ou au chaud à l'intérieur.",
+      "steps": [
+        "Asseyez-vous avec votre chien dans un espace confortable et calme.",
+        "Brossez dans le sens du poil avec une brosse adaptée à son type de pelage.",
+        "Vérifiez oreilles, pattes et pelage pour toute anomalie pendant le toilettage.",
+        "Essayez des caresses lentes sur les épaules et la poitrine — beaucoup de chiens trouvent cela relaxant.",
+        "Gardez les sessions courtes avec des félicitations douces ; arrêtez si votre chien s'éloigne."
+      ]
+    },
+    "dig-box": {
+      "title": "Bac à creuser",
+      "summary": "Boîte en carton remplie de friandises cachées",
+      "description": "Un bac à creuser DIY permet aux chiens de gratter et fouiller en sécurité à l'intérieur — utile pour les races qui aiment creuser sans abîmer le jardin.",
+      "steps": [
+        "Utilisez une boîte en carton peu profonde ou un bac en plastique.",
+        "Remplissez de papier froissé, vieilles serviettes ou feuilles sèches (si sûres et propres).",
+        "Cachez des friandises dans les couches.",
+        "Laissez votre chien creuser et renifler — surveillez pour éviter qu'il mange le papier.",
+        "Jetez le matériel mouillé ou déchiré et refaites une boîte la prochaine fois."
+      ]
+    },
+    "hide-and-seek": {
+      "title": "Cache-cache",
+      "summary": "Appelez votre chien entre les pièces pour un jeu amusant",
+      "description": "Le cache-cache encourage votre chien à utiliser ses oreilles et son nez pour vous trouver. Simple, gratuit et efficace par temps froid ou humide.",
+      "steps": [
+        "Demandez à quelqu'un de tenir votre chien ou demandez un « reste » s'il le connaît.",
+        "Cachez-vous dans une autre pièce, derrière une porte ou sous une couverture.",
+        "Appelez son nom une fois d'une voix joyeuse et enthousiaste.",
+        "Célébrez quand il vous trouve avec friandises ou félicitations.",
+        "Augmentez la difficulté progressivement — cachez-vous plus loin ou moins visiblement."
+      ]
+    },
+    "food-puzzles": {
+      "title": "Puzzles alimentaires",
+      "summary": "Balles distributeurs et gamelles puzzles",
+      "description": "Les puzzles alimentaires font travailler votre chien pour sa nourriture, ralentissent la prise et stimulent mentalement sans espace extérieur.",
+      "steps": [
+        "Remplissez une balle, un distributeur ou un moule à muffins (avec balles de tennis sur les alvéoles) de croquettes.",
+        "Montrez comment ça marche — roulez la balle ou soulevez une case pour faire tomber une friandise.",
+        "Laissez-le résoudre le problème. Commencez facile pour qu'il n'abandonne pas.",
+        "Utilisez une partie de sa ration habituelle pour ne pas ajouter de calories.",
+        "Surveillez la première utilisation pour qu'il ne mâche pas le puzzle lui-même."
+      ]
+    },
+    "obstacle-course": {
+      "title": "Parcours d'obstacles intérieur",
+      "summary": "Coussins, boîtes et tunnels pour un exercice doux",
+      "description": "Un parcours fait maison offre exercice physique et mental à l'intérieur quand les chemins verglacés ou le vent froid rendent les promenades risquées.",
+      "steps": [
+        "Alignez des coussins à enjamber, un balai entre deux chaises à passer dessous et un tunnel de boîtes.",
+        "Guidez votre chien avec des friandises — allez lentement au début.",
+        "Récompensez chaque obstacle séparément avant de les enchaîner.",
+        "Gardez les sauts bas ; évitez les surfaces glissantes et les angles vifs.",
+        "5–10 minutes suffisent pour la plupart des chiens."
+      ]
+    },
+    "tug-indoor": {
+      "title": "Traction en intérieur",
+      "summary": "Tire-bouchon avec règles dans un espace sûr",
+      "description": "La traction est un jeu énergique en intérieur avec des règles claires : votre chien lâche sur ordre et le jeu s'arrête si les dents touchent la peau.",
+      "steps": [
+        "Utilisez un jouet de traction dédié — pas de chaussettes ni vêtements.",
+        "Jouez dans une pièce avec de l'espace et un bon grip.",
+        "Apprenez « lâche » avant le jeu intense — échangez contre une friandise si besoin.",
+        "Sessions courtes (2–3 minutes) et arrêtez tant que votre chien en veut encore.",
+        "Évitez la traction si votre chien garde ses jouets ; essayez rapporter ou puzzles."
+      ]
+    }
+  },
+  "dogs": {
+    "title": "Vos chiens",
+    "emptyTitle": "Pas encore de chiens",
+    "emptyText": "Ajoutez un profil pour chaque chien de votre foyer.",
+    "addDog": "+ Ajouter un chien",
+    "edit": "Modifier",
+    "removeTitle": "Retirer le chien ?",
+    "removeMessage": "Retirer {{name}} de votre foyer ?",
+    "removeFailedTitle": "Impossible de retirer le chien",
+    "removeFailedMessage": "Veuillez réessayer.",
+    "newDog": "Nouveau chien",
+    "editDog": "Modifier le chien",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Nom du chien",
+      "breed": "Race",
+      "breedPlaceholder": "Rechercher des races",
+      "size": "Taille",
+      "age": "Âge",
+      "traits": "Traits personnalisés",
+      "brachycephalic": "Face plate (brachycéphale)",
+      "doubleCoat": "Double pelage",
+      "thinCoat": "Pelage fin",
+      "photo": "Photo",
+      "addPhoto": "Ajouter une photo",
+      "removePhoto": "Retirer la photo",
+      "save": "Enregistrer les modifications",
+      "deleteDog": "Retirer le chien",
+      "mixedBreed": "Race mixte"
+    }
+  },
+  "log": {
+    "subtitle": "Suivez promenades, activités et notes pour vos chiens.",
+    "logWalk": "Enregistrer une promenade",
+    "walkLogged": "Promenade enregistrée",
+    "deleteTitle": "Supprimer l'entrée ?",
+    "deleteMessage": "Cette action est irréversible.",
+    "tapNotes": "Appuyez pour ajouter des notes",
+    "emptyDay": "Rien enregistré le {{day}}. Appuyez sur un jour surligné ou enregistrez une promenade ci-dessus.",
+    "emptyAll": "Aucune promenade ou activité enregistrée. Appuyez ci-dessus après une bonne balade.",
+    "walkNotes": "Notes de promenade",
+    "activityNotes": "Notes d'activité",
+    "notesPlaceholder": "Comment s'est passée la sortie ? Itinéraire, comportement, coussinets…",
+    "deleteEntry": "Supprimer l'entrée"
+  },
+  "streak": {
+    "niceOne": "Bravo !",
+    "walkLogged": "Promenade enregistrée !",
+    "activityLogged": "Activité enregistrée !",
+    "dayStreak": "Série de 1 jour",
+    "daysStreak": "Série de {{count}} jours",
+    "welcomeBack": "Bon retour !"
+  },
+  "breeds": {
+    "unknown": "Race inconnue",
+    "ageGroup": {
+      "puppy": "Chiot",
+      "adult": "Adulte",
+      "senior": "Senior"
+    },
+    "size": {
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand"
+    }
+  },
+  "errors": {
+    "loadWeather": "Impossible de charger les données météo",
+    "locationPermission": "Autorisation de localisation refusée",
+    "detectLocation": "Impossible de détecter votre position",
+    "weatherApi": "Erreur API météo ({{status}})"
+  },
+  "location": {
+    "current": "Position actuelle"
+  },
+  "widget": {
+    "loadingWeather": "Chargement météo…",
+    "checkWalkTimes": "Voir les horaires",
+    "openToRefresh": "Ouvrez DogSafe pour actualiser",
+    "walkWindowAvailable": "Fenêtre de promenade disponible"
+  },
+  "calendar": {
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant"
+  },
+  "components": {
+    "expoCompat": "Exécution dans le navigateur (SDK {{sdk}}). Utilisez Expo Go sur votre téléphone pour le GPS et les notifications."
+  }
+}

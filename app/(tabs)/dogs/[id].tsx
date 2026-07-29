@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { DogForm, type DogFormData } from '@/src/components/DogForm';
 import { createDogProfile, deleteDogProfile, getDogProfile, updateDogProfile } from '@/src/storage/dogProfiles';
 import { applyDogPhotoChange, type DogPhotoChange } from '@/src/services/dogPhoto';
@@ -9,6 +10,7 @@ import { confirmDogRemoval } from '@/src/utils/confirmDogRemoval';
 import type { DogProfile } from '@/src/types/dog';
 
 export default function DogEditScreen() {
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { refreshDogs } = useApp();
   const [dog, setDog] = useState<DogProfile | null>(null);
@@ -51,7 +53,7 @@ export default function DogEditScreen() {
 
     const removed = await deleteDogProfile(id);
     if (!removed) {
-      Alert.alert('Could not remove dog', 'Please try again.');
+      Alert.alert(t('dogs.removeFailedTitle'), t('dogs.removeFailedMessage'));
       return;
     }
     await refreshDogs();

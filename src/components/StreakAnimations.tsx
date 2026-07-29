@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
@@ -25,9 +26,12 @@ interface StreakBarProps {
 }
 
 export function StreakBar({ streak, timezone }: StreakBarProps) {
+  const { t } = useTranslation();
   const week = buildWeekStreakDisplay(streak.openDates, timezone);
   const streakLabel =
-    streak.totalStreak === 1 ? '1 day streak' : `${streak.totalStreak} days streak`;
+    streak.totalStreak === 1
+      ? t('streak.dayStreak', { count: streak.totalStreak })
+      : t('streak.daysStreak', { count: streak.totalStreak });
 
   return (
     <View style={styles.container}>
@@ -107,6 +111,7 @@ export function StreakCelebrationAnimation({
   streakDays,
   onFinished,
 }: StreakCelebrationAnimationProps) {
+  const { t } = useTranslation();
   const scale = useSharedValue(0.5);
   const opacity = useSharedValue(0);
   const ringScale = useSharedValue(0.85);
@@ -116,7 +121,10 @@ export function StreakCelebrationAnimation({
     onFinishedRef.current = onFinished;
   }, [onFinished]);
 
-  const label = streakDays === 1 ? '1 day streak' : `${streakDays} day streak`;
+  const label =
+    streakDays === 1
+      ? t('streak.dayStreak', { count: streakDays })
+      : t('streak.daysStreak', { count: streakDays });
 
   useEffect(() => {
     if (!visible) return;

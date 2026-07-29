@@ -21,6 +21,9 @@ export interface WinterHazard {
   severity: 'caution' | 'unsafe';
   message: string;
   tip: string;
+  messageKey?: string;
+  tipKey?: string;
+  messageParams?: Record<string, unknown>;
 }
 
 export interface DogSafetyResult {

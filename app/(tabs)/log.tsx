@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Alert,
   FlatList,
@@ -19,9 +20,12 @@ import { formatDateTime } from '@/src/services/weather';
 import { getLocalDateKey } from '@/src/storage/streak';
 import { deleteWalkLog } from '@/src/storage/walkLogs';
 import { formatTimeOptions } from '@/src/utils/timeFormat';
+import { getIntlLocale } from '@/src/i18n/locale';
+
 import type { WalkLogEntry } from '@/src/types/walkLog';
 
 export default function WalkLogScreen() {
+  const { t } = useTranslation();
   const {
     walkLogs,
     dogs,
@@ -62,14 +66,14 @@ export default function WalkLogScreen() {
   const selectedDayLabel = useMemo(() => {
     const [year, month, day] = activeDateKey.split('-').map(Number);
     const date = new Date(year, month - 1, day);
-    if (activeDateKey === todayKey) return 'Today';
-    return date.toLocaleDateString('en-GB', {
+    if (activeDateKey === todayKey) return t('common.today');
+    return date.toLocaleDateString(getIntlLocale(), {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
       timeZone: timezone,
     });
-  }, [activeDateKey, todayKey, timezone]);
+  }, [activeDateKey, todayKey, timezone, t]);
 
   const openNotes = useCallback((entry: WalkLogEntry) => {
     setNotesModal(entry);
@@ -85,16 +89,16 @@ export default function WalkLogScreen() {
   async function handleLogWalk() {
     await logWalk({
       type: 'walk',
-      title: 'Walk logged',
+      title: t('log.walkLogged'),
       dogIds: dogs.map((dog) => dog.id),
     });
   }
 
   function confirmDeleteEntry(entry: WalkLogEntry) {
-    Alert.alert('Delete entry?', 'This cannot be undone.', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t('log.deleteTitle'), t('log.deleteMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'Delete',
+        text: t('common.delete'),
         style: 'destructive',
         onPress: async () => {
           await deleteWalkLog(entry.id);
@@ -112,7 +116,7 @@ export default function WalkLogScreen() {
       <SwipeableRow
         onEdit={() => openNotes(entry)}
         onDelete={() => confirmDeleteEntry(entry)}
-        deleteLabel="Delete"
+        deleteLabel={t('common.delete')}
       >
         <Pressable style={styles.entry} onPress={() => openNotes(entry)}>
           <View style={styles.entryHeader}>
@@ -128,7 +132,7 @@ export default function WalkLogScreen() {
               {entry.notes}
             </Text>
           ) : (
-            <Text style={styles.entryHint}>Tap to add notes</Text>
+            <Text style={styles.entryHint}>{t('log.tapNotes')}</Text>
           )}
         </Pressable>
       </SwipeableRow>
@@ -143,7 +147,7 @@ export default function WalkLogScreen() {
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
           <>
-            <Text style={styles.subtitle}>Track walks, activities, and notes for your dogs.</Text>
+            <Text style={styles.subtitle}>{t('log.subtitle')}</Text>
 
             <LogCalendar
               logDateKeys={logDateKeys}
@@ -154,14 +158,14 @@ export default function WalkLogScreen() {
             />
 
             <Pressable style={styles.primaryButton} onPress={handleLogWalk}>
-              <Text style={styles.primaryButtonText}>Log a walk</Text>
+              <Text style={styles.primaryButtonText}>{t('log.logWalk')}</Text>
             </Pressable>
 
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>{selectedDayLabel}</Text>
               {selectedDateKey && selectedDateKey !== todayKey ? (
                 <Pressable onPress={() => setSelectedDateKey(null)}>
-                  <Text style={styles.clearDayFilter}>Show today</Text>
+                  <Text style={styles.clearDayFilter}>{t('common.showToday')}</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -171,8 +175,8 @@ export default function WalkLogScreen() {
           <View style={styles.empty}>
             <Text style={styles.emptyText}>
               {entriesForSelectedDay.length === 0 && walkLogs.length > 0
-                ? `Nothing logged on ${selectedDayLabel.toLowerCase()}. Tap a highlighted day on the calendar or log a walk above.`
-                : 'No walks or activities logged yet. Tap above after a good stroll.'}
+                ? t('log.emptyDay', { day: selectedDayLabel.toLowerCase() })
+                : t('log.emptyAll')}
             </Text>
           </View>
         }
@@ -191,22 +195,22 @@ export default function WalkLogScreen() {
               onPress={(event) => event.stopPropagation()}
             >
               <Text style={styles.modalTitle}>
-                {notesModal?.type === 'activity' ? 'Activity notes' : 'Walk notes'}
+                {notesModal?.type === 'activity' ? t('log.activityNotes') : t('log.walkNotes')}
               </Text>
               <TextInput
                 style={styles.notesInput}
                 multiline
-                placeholder="How did it go? Route, behaviour, paw check…"
+                placeholder={t('log.notesPlaceholder')}
                 value={notesDraft}
                 onChangeText={setNotesDraft}
                 autoFocus
               />
               <View style={styles.modalActions}>
                 <Pressable style={styles.secondaryButton} onPress={() => setNotesModal(null)}>
-                  <Text style={styles.secondaryButtonText}>Cancel</Text>
+                  <Text style={styles.secondaryButtonText}>{t('common.cancel')}</Text>
                 </Pressable>
                 <Pressable style={styles.primaryButton} onPress={saveNotes}>
-                  <Text style={styles.primaryButtonText}>Save</Text>
+                  <Text style={styles.primaryButtonText}>{t('common.save')}</Text>
                 </Pressable>
               </View>
               {notesModal ? (
@@ -214,7 +218,7 @@ export default function WalkLogScreen() {
                   style={styles.deleteButton}
                   onPress={() => confirmDeleteEntry(notesModal)}
                 >
-                  <Text style={styles.deleteButtonText}>Delete entry</Text>
+                  <Text style={styles.deleteButtonText}>{t('log.deleteEntry')}</Text>
                 </Pressable>
               ) : null}
             </Pressable>

@@ -1,6 +1,7 @@
 import type { DogTraits } from '@/src/types/dog';
 import type { HeatAssessment, HeatLevel } from '@/src/types/safety';
 import { getHeatThresholdAdjustment } from '@/src/utils/breeds';
+import { tr, trArray } from '@/src/i18n/translate';
 
 interface HeatInput {
   airTemp: number;
@@ -9,10 +10,11 @@ interface HeatInput {
   traits: DogTraits;
 }
 
+/** Aligned with RSPCA/Blue Cross/PDSA: limit exercise above ~20°C; avoid walks in strong heat. */
 const BASE_THRESHOLDS = {
-  watchFeelsLike: 30,
-  warningFeelsLike: 35,
-  dangerFeelsLike: 38,
+  watchFeelsLike: 24,
+  warningFeelsLike: 28,
+  dangerFeelsLike: 32,
 };
 
 const CAR_WARNING_AIR_TEMP = 24;
@@ -25,24 +27,24 @@ export function effectiveHeatTemp(airTemp: number, feelsLike: number): number {
 export function assessHeat(input: HeatInput): HeatAssessment {
   const adjustment = getHeatThresholdAdjustment(input.traits, input.humidity);
   const heatTemp = effectiveHeatTemp(input.airTemp, input.feelsLike);
-  const humidHeatBonus = input.humidity >= 70 && heatTemp >= 28;
+  const humidHeatBonus = input.humidity >= 70 && heatTemp >= 24;
 
   const watchThreshold = BASE_THRESHOLDS.watchFeelsLike - adjustment;
   const warningThreshold = BASE_THRESHOLDS.warningFeelsLike - adjustment;
   const dangerThreshold = BASE_THRESHOLDS.dangerFeelsLike - adjustment;
 
   let level: HeatLevel = 'none';
-  let message = 'Temperatures are comfortable for walking.';
+  let message = tr('heat.message.comfortable');
 
   if (heatTemp >= dangerThreshold || (humidHeatBonus && heatTemp >= warningThreshold)) {
     level = 'danger';
-    message = 'Avoid outdoor exercise; heatstroke risk is high. Walk only if essential, in shade, with water.';
+    message = tr('heat.message.danger');
   } else if (heatTemp >= warningThreshold || humidHeatBonus) {
     level = 'warning';
-    message = 'Limit exercise and keep walks short. Brachycephalic, senior, and puppy dogs are at elevated risk.';
+    message = tr('heat.message.warning');
   } else if (heatTemp >= watchThreshold) {
     level = 'watch';
-    message = 'Short walks only; bring water and avoid midday sun.';
+    message = tr('heat.message.watch');
   }
 
   return {
@@ -58,20 +60,14 @@ export function compareHeatLevels(a: HeatLevel, b: HeatLevel): HeatLevel {
   return order.indexOf(a) >= order.indexOf(b) ? a : b;
 }
 
-export const HEATSTROKE_SIGNS = [
-  'Excessive panting or difficulty breathing',
-  'Drooling more than usual',
-  'Lethargy or weakness',
-  'Vomiting or diarrhea',
-  'Collapse or unresponsiveness',
-];
+export function getHeatstrokeSigns(): string[] {
+  return trArray('heat.heatstroke.signs');
+}
 
-export const HEATSTROKE_ACTIONS = [
-  'Move your dog to shade or air conditioning immediately',
-  'Offer small amounts of cool (not ice-cold) water',
-  'Apply cool (not cold) water to paws, belly, and ears',
-  'Contact your vet if symptoms persist or worsen',
-];
+export function getHeatstrokeActions(): string[] {
+  return trArray('heat.heatstroke.actions');
+}
 
-export const CAR_WARNING =
-  'Never leave dogs in parked cars. Even on mild days, car interiors can become dangerously hot within minutes.';
+export function getCarWarning(): string {
+  return tr('heat.carWarning');
+}

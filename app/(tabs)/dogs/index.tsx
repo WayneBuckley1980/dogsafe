@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useApp } from '@/src/context/AppContext';
@@ -8,6 +9,7 @@ import { confirmDogRemoval } from '@/src/utils/confirmDogRemoval';
 import { formatAgeGroup, formatSize, getDogDisplayBreed } from '@/src/utils/breeds';
 
 export default function DogsScreen() {
+  const { t } = useTranslation();
   const { dogs, refreshDogs } = useApp();
 
   useFocusEffect(
@@ -22,7 +24,7 @@ export default function DogsScreen() {
 
     const removed = await deleteDogProfile(id);
     if (!removed) {
-      Alert.alert('Could not remove dog', 'Please try again.');
+      Alert.alert(t('dogs.removeFailedTitle'), t('dogs.removeFailedMessage'));
       return;
     }
     await refreshDogs();
@@ -30,7 +32,7 @@ export default function DogsScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Your Dogs</Text>
+      <Text style={styles.title}>{t('dogs.title')}</Text>
 
       <FlatList
         style={styles.list}
@@ -39,15 +41,15 @@ export default function DogsScreen() {
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Text style={styles.emptyTitle}>No dogs yet</Text>
-            <Text style={styles.emptyText}>Add profiles for each dog in your household.</Text>
+            <Text style={styles.emptyTitle}>{t('dogs.emptyTitle')}</Text>
+            <Text style={styles.emptyText}>{t('dogs.emptyText')}</Text>
           </View>
         }
         renderItem={({ item }) => (
           <SwipeableRow
             onEdit={() => router.push(`/dogs/${item.id}`)}
             onDelete={() => handleDelete(item.id, item.name)}
-            deleteLabel="Remove"
+            deleteLabel={t('common.remove')}
           >
             <View style={styles.card}>
               <View style={styles.cardTop}>
@@ -67,10 +69,10 @@ export default function DogsScreen() {
               </View>
               <View style={styles.actions}>
                 <Pressable onPress={() => router.push(`/dogs/${item.id}`)}>
-                  <Text style={styles.edit}>Edit</Text>
+                  <Text style={styles.edit}>{t('common.edit')}</Text>
                 </Pressable>
                 <Pressable onPress={() => handleDelete(item.id, item.name)}>
-                  <Text style={styles.delete}>Remove</Text>
+                  <Text style={styles.delete}>{t('common.remove')}</Text>
                 </Pressable>
               </View>
             </View>
@@ -80,7 +82,7 @@ export default function DogsScreen() {
 
       <View style={styles.footer}>
         <Pressable style={styles.addButton} onPress={() => router.push('/dogs/new')}>
-          <Text style={styles.addButtonText}>+ Add dog</Text>
+          <Text style={styles.addButtonText}>+ {t('dogs.addDog')}</Text>
         </Pressable>
       </View>
     </View>

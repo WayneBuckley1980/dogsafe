@@ -155,6 +155,52 @@ function runTests() {
   );
   console.log('✓ grass-only surface does not show safe on hot days');
 
+  const shade34 = evaluateDogSafety(
+    makeDog({ name: 'Max' }),
+    {
+      temperature: 34,
+      apparentTemperature: 34,
+      humidity: 45,
+      windSpeed: 5,
+      cloudCover: 80,
+      uvIndex: 2,
+      precipitation: 0,
+      weatherCode: 0,
+      time: '2026-07-29T14:00:00',
+    },
+    'grass',
+  );
+  assert(
+    shade34.verdict === 'unsafe',
+    `34°C in shade should be not safe for typical dogs, got ${shade34.verdict}`,
+  );
+  assert(
+    shade34.heat.level === 'danger',
+    `34°C should register danger heat level, got ${shade34.heat.level}`,
+  );
+  console.log('✓ 34°C shade air is not safe for typical dogs');
+
+  const shade34Household = evaluateHouseholdSafetyForSurfaces(
+    [makeDog({ name: 'Max' }), makeDog({ name: 'Buddy', breedId: 'labrador' })],
+    {
+      temperature: 34,
+      apparentTemperature: 34,
+      humidity: 45,
+      windSpeed: 5,
+      cloudCover: 80,
+      uvIndex: 2,
+      precipitation: 0,
+      weatherCode: 0,
+      time: '2026-07-29T14:00:00',
+    },
+    ['grass'],
+  );
+  assert(
+    shade34Household.verdict === 'unsafe',
+    `Household at 34°C shade should be not safe, got ${shade34Household.verdict}`,
+  );
+  console.log('✓ household verdict reflects 34°C shade as not safe');
+
   console.log('\nAll DogSafe safety engine tests passed.');
 }
 

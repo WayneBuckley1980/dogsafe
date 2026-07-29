@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { WinterHazard } from '@/src/types/safety';
 import { AdviceModal } from '@/src/components/AdviceModal';
@@ -9,6 +10,7 @@ interface HazardBannerProps {
 }
 
 export function HazardBanner({ hazards }: HazardBannerProps) {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<WinterHazard | null>(null);
 
   if (hazards.length === 0) return null;
@@ -20,7 +22,7 @@ export function HazardBanner({ hazards }: HazardBannerProps) {
   return (
     <>
       <View style={styles.container}>
-        <Text style={styles.title}>Winter Hazards</Text>
+        <Text style={styles.title}>{t('winter.title')}</Text>
         {unique.map((hazard) => (
           <Pressable
             key={`${hazard.type}-${hazard.message}`}
@@ -30,11 +32,11 @@ export function HazardBanner({ hazards }: HazardBannerProps) {
             ]}
             onPress={() => setSelected(hazard)}
             accessibilityRole="button"
-            accessibilityLabel={`${hazard.message}. Tap for advice.`}
+            accessibilityLabel={`${hazard.message}. ${t('winter.tapForAdvice')}`}
           >
             <Text style={styles.message}>{hazard.message}</Text>
             <Text style={styles.tip}>{hazard.tip}</Text>
-            <Text style={styles.tapHint}>Tap for full advice</Text>
+            <Text style={styles.tapHint}>{t('winter.tapForAdvice')}</Text>
           </Pressable>
         ))}
       </View>
@@ -42,7 +44,7 @@ export function HazardBanner({ hazards }: HazardBannerProps) {
       <AdviceModal
         visible={selected !== null}
         onClose={() => setSelected(null)}
-        title="Winter hazard advice"
+        title={t('winter.adviceTitle')}
         subtitle={selected?.message}
         sections={selected ? getHazardAdvice(selected) : []}
       />

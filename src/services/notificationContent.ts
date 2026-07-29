@@ -2,6 +2,7 @@ import type { TemperatureUnit } from '@/src/types/dog';
 import type { HeatLevel, Verdict } from '@/src/types/safety';
 import { formatTemperature } from '@/src/utils/temperature';
 import { verdictColor, verdictLabel } from '@/src/services/safetyEngine';
+import { tr } from '@/src/i18n/translate';
 
 /** Expo Router path — opens the Walk Times tab when a notification is tapped. */
 export const NOTIFICATION_DEEP_LINK = '/(tabs)/windows';
@@ -47,11 +48,11 @@ export function colorForLevel(level: NotificationAlertLevel): string {
 export function bannerTitleForLevel(level: NotificationAlertLevel): string {
   switch (level) {
     case 'safe':
-      return 'Safe to walk';
+      return tr('notifications.banner.safe');
     case 'caution':
-      return 'Use caution';
+      return tr('notifications.banner.caution');
     default:
-      return 'Do not walk — heat warning';
+      return tr('notifications.banner.unsafe');
   }
 }
 
@@ -80,7 +81,10 @@ export function buildRichNotificationContent(input: {
   const level = input.level;
   const weather = input.weather;
   const tempLine = weather
-    ? `${formatTemperature(weather.temperature, weather.temperatureUnit)} · Feels like ${formatTemperature(weather.apparentTemperature, weather.temperatureUnit)}`
+    ? tr('notifications.weatherLine', {
+        temp: formatTemperature(weather.temperature, weather.temperatureUnit),
+        feelsLike: formatTemperature(weather.apparentTemperature, weather.temperatureUnit),
+      })
     : null;
 
   const bodyParts = [tempLine, ...input.detailLines].filter(Boolean) as string[];
@@ -90,7 +94,7 @@ export function buildRichNotificationContent(input: {
     channelId: channelIdForLevel(level),
     color: colorForLevel(level),
     title: input.title ?? bannerTitleForLevel(level),
-    subtitle: weather ? formatTemperature(weather.temperature, weather.temperatureUnit) : 'DogSafe',
+    subtitle: weather ? formatTemperature(weather.temperature, weather.temperatureUnit) : tr('home.title'),
     body: bodyParts.join('\n'),
     data: {
       [NOTIFICATION_DATA_URL_KEY]: NOTIFICATION_DEEP_LINK,

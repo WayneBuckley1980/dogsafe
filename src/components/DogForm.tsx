@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Image,
   KeyboardAvoidingView,
@@ -13,7 +14,7 @@ import {
 } from 'react-native';
 import type { DogAgeGroup, DogProfile, DogSize } from '@/src/types/dog';
 import { pickDogPhoto, type DogPhotoChange } from '@/src/services/dogPhoto';
-import { BREEDS, getBreedById, searchBreeds } from '@/src/utils/breeds';
+import { BREEDS, formatAgeGroup, formatSize, getBreedById, searchBreeds } from '@/src/utils/breeds';
 
 export type DogFormData = Omit<DogProfile, 'id' | 'createdAt' | 'updatedAt' | 'photoUri'>;
 
@@ -27,6 +28,7 @@ const SIZES: DogSize[] = ['small', 'medium', 'large'];
 const AGES: DogAgeGroup[] = ['puppy', 'adult', 'senior'];
 
 export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
+  const { t } = useTranslation();
   const [name, setName] = useState(initial?.name ?? '');
   const [breedQuery, setBreedQuery] = useState('');
   const [breedId, setBreedId] = useState(initial?.breedId ?? 'mixed');
@@ -120,7 +122,7 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
-        <Text style={styles.label}>Photo</Text>
+        <Text style={styles.label}>{t('dogs.form.photo')}</Text>
         <View style={styles.photoSection}>
           {previewUri ? (
             <Image source={{ uri: previewUri }} style={styles.photo} accessibilityLabel="Dog photo" />
@@ -136,26 +138,26 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
               disabled={pickingPhoto || submitting || deleting}
             >
               <Text style={styles.photoButtonText}>
-                {previewUri ? 'Change photo' : 'Add photo'}
+                {previewUri ? t('dogs.form.changePhoto') : t('dogs.form.addPhoto')}
               </Text>
             </Pressable>
             {previewUri && (
               <Pressable onPress={handleRemovePhoto} disabled={submitting || deleting}>
-                <Text style={styles.removePhotoText}>Remove photo</Text>
+                <Text style={styles.removePhotoText}>{t('dogs.form.removePhoto')}</Text>
               </Pressable>
             )}
           </View>
         </View>
 
-        <Text style={styles.label}>Name</Text>
-        <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Dog name" />
+        <Text style={styles.label}>{t('dogs.form.name')}</Text>
+        <TextInput style={styles.input} value={name} onChangeText={setName} placeholder={t('dogs.form.namePlaceholder')} />
 
-        <Text style={styles.label}>Breed</Text>
+        <Text style={styles.label}>{t('dogs.form.breed')}</Text>
         <TextInput
           style={styles.input}
           value={breedQuery}
           onChangeText={setBreedQuery}
-          placeholder="Search breeds"
+          placeholder={t('dogs.form.breedPlaceholder')}
           autoCorrect={false}
           autoCapitalize="words"
         />
@@ -178,38 +180,38 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
 
         {selectedBreed && !isMixed ? (
           <View style={styles.traitPreview}>
-            <Text style={styles.traitTitle}>Breed traits</Text>
+            <Text style={styles.traitTitle}>{t('dogs.form.breedTraits')}</Text>
             <Text style={styles.traitItem}>
-              Flat face: {selectedBreed.traits.brachycephalic ? 'Yes' : 'No'}
+              {t('dogs.form.flatFace')}: {selectedBreed.traits.brachycephalic ? t('common.yes') : t('common.no')}
             </Text>
             <Text style={styles.traitItem}>
-              Double coat: {selectedBreed.traits.doubleCoat ? 'Yes' : 'No'}
+              {t('dogs.form.doubleCoat')}: {selectedBreed.traits.doubleCoat ? t('common.yes') : t('common.no')}
             </Text>
             <Text style={styles.traitItem}>
-              Thin coat: {selectedBreed.traits.thinCoat ? 'Yes' : 'No'}
+              {t('dogs.form.thinCoat')}: {selectedBreed.traits.thinCoat ? t('common.yes') : t('common.no')}
             </Text>
           </View>
         ) : null}
 
         {isMixed ? (
           <View style={styles.traitPreview}>
-            <Text style={styles.traitTitle}>Custom traits</Text>
+            <Text style={styles.traitTitle}>{t('dogs.form.customTraits')}</Text>
             <View style={styles.switchRow}>
-              <Text>Flat-faced (brachycephalic)</Text>
+              <Text>{t('dogs.form.brachycephalic')}</Text>
               <Switch value={brachycephalic} onValueChange={setBrachycephalic} />
             </View>
             <View style={styles.switchRow}>
-              <Text>Double coat</Text>
+              <Text>{t('dogs.form.doubleCoatTrait')}</Text>
               <Switch value={doubleCoat} onValueChange={setDoubleCoat} />
             </View>
             <View style={styles.switchRow}>
-              <Text>Thin coat</Text>
+              <Text>{t('dogs.form.thinCoatTrait')}</Text>
               <Switch value={thinCoat} onValueChange={setThinCoat} />
             </View>
           </View>
         ) : null}
 
-        <Text style={styles.label}>Size</Text>
+        <Text style={styles.label}>{t('dogs.form.size')}</Text>
         <View style={styles.row}>
           {SIZES.map((option) => (
             <Pressable
@@ -218,13 +220,13 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
               onPress={() => setSize(option)}
             >
               <Text style={[styles.optionText, size === option && styles.optionTextSelected]}>
-                {option}
+                {formatSize(option)}
               </Text>
             </Pressable>
           ))}
         </View>
 
-        <Text style={styles.label}>Age</Text>
+        <Text style={styles.label}>{t('dogs.form.age')}</Text>
         <View style={styles.row}>
           {AGES.map((option) => (
             <Pressable
@@ -233,7 +235,7 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
               onPress={() => setAgeGroup(option)}
             >
               <Text style={[styles.optionText, ageGroup === option && styles.optionTextSelected]}>
-                {option}
+                {formatAgeGroup(option)}
               </Text>
             </Pressable>
           ))}
@@ -244,7 +246,9 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
           onPress={handleSubmit}
           disabled={submitting || deleting || !name.trim()}
         >
-          <Text style={styles.submitText}>{initial ? 'Save Changes' : 'Add Dog'}</Text>
+          <Text style={styles.submitText}>
+            {initial ? t('dogs.form.saveChanges') : t('dogs.form.addDogSubmit')}
+          </Text>
         </Pressable>
 
         {initial && onDelete ? (
@@ -260,7 +264,7 @@ export function DogForm({ initial, onSubmit, onDelete }: DogFormProps) {
             }}
             disabled={submitting || deleting}
           >
-            <Text style={styles.deleteButtonText}>Remove Dog</Text>
+            <Text style={styles.deleteButtonText}>{t('dogs.form.deleteDog')}</Text>
           </Pressable>
         ) : null}
       </ScrollView>

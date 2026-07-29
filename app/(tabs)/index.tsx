@@ -29,6 +29,7 @@ import { EmergencyHomePanel } from '@/src/components/EmergencyHomePanel';
 import { VaccinationReminderBanner } from '@/src/components/VaccinationReminderBanner';
 import { getVaccinationsDueSoon } from '@/src/services/vaccinationReminders';
 import { formatTimeOptions } from '@/src/utils/timeFormat';
+import { filterSummaryReasons } from '@/src/i18n/translate';
 import { router } from 'expo-router';
 
 export default function HomeScreen() {
@@ -107,9 +108,7 @@ export default function HomeScreen() {
       : null;
 
   const householdReasons =
-    safety?.results.flatMap((result) =>
-      result.reasons.filter((reason) => !reason.startsWith('Conditions look good')),
-    ) ?? [];
+    safety?.results.flatMap((result) => filterSummaryReasons(result.reasons)) ?? [];
   const uniqueHouseholdReasons = [...new Set(householdReasons)];
 
   const vaccinationsDue = useMemo(
@@ -132,12 +131,12 @@ export default function HomeScreen() {
 
   const dogsSection = weather && safety ? (
     <>
-      <Text style={styles.sectionTitle}>Your dogs</Text>
+      <Text style={styles.sectionTitle}>{t('home.yourDogs')}</Text>
       {dogs.length === 0 ? (
         <View style={styles.emptyDogs}>
-          <Text style={styles.emptyText}>Add a dog profile to get personalized safety advice.</Text>
+          <Text style={styles.emptyText}>{t('home.addDogHint')}</Text>
           <Pressable style={styles.primaryButton} onPress={() => router.push('/dogs/new')}>
-            <Text style={styles.primaryButtonText}>Add your first dog</Text>
+            <Text style={styles.primaryButtonText}>{t('home.addFirstDog')}</Text>
           </Pressable>
         </View>
       ) : (
@@ -237,43 +236,48 @@ export default function HomeScreen() {
 
             <View style={styles.weatherCard}>
               <View style={styles.weatherCardHeader}>
-                <Text style={styles.sectionTitle}>Current conditions</Text>
+                <Text style={styles.sectionTitle}>{t('home.currentConditions')}</Text>
                 {updatedAtLabel ? (
                   <Text style={[styles.updatedAt, weatherIsStale && styles.updatedAtStale]}>
                     {refreshingWeather
-                      ? 'Updating…'
+                      ? t('home.updating')
                       : weatherIsStale
-                        ? `Last updated ${updatedAtLabel} — refreshing`
-                        : `Updated ${updatedAtLabel}`}
+                        ? t('home.lastUpdatedStale', { time: updatedAtLabel })
+                        : t('home.updatedAt', { time: updatedAtLabel })}
                   </Text>
                 ) : null}
               </View>
               <Text style={styles.weatherLine}>
-                Air: {formatTemperature(weather.current.temperature, settings.temperatureUnit)}
+                {t('home.air')}: {formatTemperature(weather.current.temperature, settings.temperatureUnit)}
               </Text>
               <Text style={styles.weatherLine}>
-                Feels like:{' '}
+                {t('home.feelsLike')}:{' '}
                 {formatTemperature(weather.current.apparentTemperature, settings.temperatureUnit)}
               </Text>
-              <Text style={styles.weatherLine}>Humidity: {Math.round(weather.current.humidity)}%</Text>
               <Text style={styles.weatherLine}>
-                Wind: {Math.round(weather.current.windSpeed)} km/h · UV {weather.current.uvIndex.toFixed(1)}
+                {t('home.humidity')}: {Math.round(weather.current.humidity)}%
+              </Text>
+              <Text style={styles.weatherLine}>
+                {t('home.windUv', {
+                  wind: Math.round(weather.current.windSpeed),
+                  uv: weather.current.uvIndex.toFixed(1),
+                })}
               </Text>
               {pavementBySurface.length > 0 && (
                 <>
                   <Pressable
                     onPress={() => setPavementAdviceOpen(true)}
                     accessibilityRole="button"
-                    accessibilityLabel="Estimated surface temperatures. Tap to learn how we calculate this."
+                    accessibilityLabel={t('home.tapSurfaceEstimate')}
                   >
                     {pavementBySurface.map(({ surface, estimate }) => (
                       <Text key={surface} style={styles.weatherLine}>
-                        Est. sunny {surface}:{' '}
+                        {t('home.estSunnySurface', { surface: t(`surfaces.${surface}`) })}{' '}
                         {formatTemperaturePrecise(estimate.sunnySurface, settings.temperatureUnit)}
                       </Text>
                     ))}
                     <Text style={styles.weatherLine}>
-                      Est. shade/grass:{' '}
+                      {t('home.estShadeGrass')}{' '}
                       {formatTemperaturePrecise(
                         pavementBySurface[0].estimate.shadeSurface,
                         settings.temperatureUnit,
@@ -284,15 +288,13 @@ export default function HomeScreen() {
                         settings.temperatureUnit,
                       )}
                     </Text>
-                    <Text style={styles.estimateHint}>
-                      Tap to see how surface temperatures are estimated
-                    </Text>
+                    <Text style={styles.estimateHint}>{t('home.tapSurfaceEstimate')}</Text>
                   </Pressable>
                   <AdviceModal
                     visible={pavementAdviceOpen}
                     onClose={() => setPavementAdviceOpen(false)}
-                    title="Surface temperature estimates"
-                    subtitle="Screening tool — not a direct measurement"
+                    title={t('home.surfaceEstimateTitle')}
+                    subtitle={t('home.surfaceEstimateSubtitle')}
                     sections={getPavementAdvice(primarySurface)}
                   />
                 </>
@@ -308,11 +310,8 @@ export default function HomeScreen() {
             ) : null}
 
             <View style={styles.handTest}>
-              <Text style={styles.handTestTitle}>7-second hand test</Text>
-              <Text style={styles.handTestBody}>
-                Press the back of your hand on the pavement for 7 seconds. If it is too hot for you,
-                it is too hot for paw pads. Estimates are screening tools — not veterinary advice.
-              </Text>
+              <Text style={styles.handTestTitle}>{t('home.handTestTitle7')}</Text>
+              <Text style={styles.handTestBody}>{t('home.handTestBodyExtended')}</Text>
             </View>
 
             <HazardBanner hazards={safety.allWinterHazards} />

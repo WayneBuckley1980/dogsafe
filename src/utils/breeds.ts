@@ -1,5 +1,6 @@
 import breedsData from '@/assets/data/breeds.json';
 import type { Breed, BreedTraits, DogAgeGroup, DogProfile, DogSize, DogTraits } from '@/src/types/dog';
+import { tr } from '@/src/i18n/translate';
 
 export const BREEDS: Breed[] = breedsData as Breed[];
 
@@ -60,20 +61,13 @@ export function getDogDisplayBreed(dog: DogProfile): string {
   if (dog.breedId === 'mixed' && dog.customBreedName) {
     return dog.customBreedName;
   }
-  return getBreedById(dog.breedId)?.name ?? 'Unknown breed';
+  return getBreedById(dog.breedId)?.name ?? tr('breeds.unknown');
 }
 
 export function formatAgeGroup(ageGroup: DogAgeGroup): string {
-  switch (ageGroup) {
-    case 'puppy':
-      return 'Puppy (<1 yr)';
-    case 'senior':
-      return 'Senior (7+ yrs)';
-    default:
-      return 'Adult';
-  }
+  return tr(`breeds.ageGroup.${ageGroup}`);
 }
 
 export function formatSize(size: DogSize): string {
-  return size.charAt(0).toUpperCase() + size.slice(1);
+  return tr(`breeds.size.${size}`);
 }

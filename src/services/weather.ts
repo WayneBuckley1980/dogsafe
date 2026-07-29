@@ -6,6 +6,8 @@ import type {
   HourlyForecast,
   WeatherSnapshot,
 } from '@/src/types/weather';
+import { getIntlLocale } from '@/src/i18n/locale';
+import { tr } from '@/src/i18n/translate';
 
 const FORECAST_API = 'https://api.open-meteo.com/v1/forecast';
 const GEOCODING_API = 'https://geocoding-api.open-meteo.com/v1/search';
@@ -13,7 +15,7 @@ const GEOCODING_API = 'https://geocoding-api.open-meteo.com/v1/search';
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`Weather API error: ${response.status}`);
+    throw new Error(tr('errors.weatherApi', { status: response.status }));
   }
   return response.json() as Promise<T>;
 }
@@ -291,7 +293,7 @@ export function formatTime(
   const date = parseWeatherTime(isoTime, timezone);
   return formatWithTimezone(
     date,
-    (tzOptions) => date.toLocaleTimeString('en-GB', { ...TIME_FORMAT_OPTIONS, ...tzOptions }),
+    (tzOptions) => date.toLocaleTimeString(getIntlLocale(), { ...TIME_FORMAT_OPTIONS, ...tzOptions }),
     timezone,
     formatOptions,
   );
@@ -305,7 +307,7 @@ export function formatDateTime(
   const date = parseWeatherTime(isoTime, timezone);
   return formatWithTimezone(
     date,
-    (tzOptions) => date.toLocaleString('en-GB', { weekday: 'short', ...TIME_FORMAT_OPTIONS, ...tzOptions }),
+    (tzOptions) => date.toLocaleString(getIntlLocale(), { weekday: 'short', ...TIME_FORMAT_OPTIONS, ...tzOptions }),
     timezone,
     formatOptions,
   );
@@ -322,17 +324,17 @@ export function formatForecastDay(isoDate: string, timezone?: string): string {
 
   const today = getLocalDateKey(new Date(), timezone);
   if (isoDate === today) {
-    return 'Today';
+    return tr('common.today');
   }
 
   const tomorrowDate = new Date();
   tomorrowDate.setDate(tomorrowDate.getDate() + 1);
   if (isoDate === getLocalDateKey(tomorrowDate, timezone)) {
-    return 'Tomorrow';
+    return tr('weather.tomorrow');
   }
 
   const date = parseWeatherTime(`${isoDate}T12:00`, timezone);
   return formatWithTimezone(date, (tzOptions) =>
-    date.toLocaleDateString('en-GB', { weekday: 'short', ...tzOptions }),
+    date.toLocaleDateString(getIntlLocale(), { weekday: 'short', ...tzOptions }),
   timezone);
 }

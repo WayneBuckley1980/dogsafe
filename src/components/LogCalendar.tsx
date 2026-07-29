@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { getLocalDateKey } from '@/src/storage/streak';
 import { APP_BLUE, STREAK_GOLD } from '@/src/components/StreakAnimations';
 import type { StreakState } from '@/src/types/walkLog';
+import { getIntlLocale } from '@/src/i18n/locale';
 
 interface LogCalendarProps {
   logDateKeys: Set<string>;
@@ -23,8 +25,12 @@ function addMonths(date: Date, delta: number): Date {
   return new Date(date.getFullYear(), date.getMonth() + delta, 1);
 }
 
-function getMonthLabel(date: Date): string {
-  return date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+function getMonthLabel(date: Date, timezone?: string): string {
+  return date.toLocaleDateString(getIntlLocale(), {
+    month: 'long',
+    year: 'numeric',
+    ...(timezone ? { timeZone: timezone } : {}),
+  });
 }
 
 /** Monday-based offset for the first day of a month (0 = Monday). */
@@ -40,6 +46,7 @@ export function LogCalendar({
   selectedDateKey,
   onSelectDate,
 }: LogCalendarProps) {
+  const { t } = useTranslation();
   const todayKey = getLocalDateKey(new Date(), timezone);
   const [visibleMonth, setVisibleMonth] = useState(() => startOfMonth(new Date()));
   const activeDateKey = selectedDateKey ?? todayKey;
@@ -68,7 +75,9 @@ export function LogCalendar({
   }, [visibleMonth, timezone]);
 
   const streakLabel =
-    streak.totalStreak === 1 ? '1 day streak' : `${streak.totalStreak} day streak`;
+    streak.totalStreak === 1
+      ? t('streak.dayStreak', { count: streak.totalStreak })
+      : t('streak.daysStreak', { count: streak.totalStreak });
 
   return (
     <View style={styles.container}>
@@ -76,18 +85,18 @@ export function LogCalendar({
         <Pressable
           style={styles.navButton}
           onPress={() => setVisibleMonth((month) => addMonths(month, -1))}
-          accessibilityLabel="Previous month"
+          accessibilityLabel={t('calendar.prevMonth')}
         >
           <Text style={styles.navText}>‹</Text>
         </Pressable>
         <View style={styles.headerCenter}>
-          <Text style={styles.monthLabel}>{getMonthLabel(visibleMonth)}</Text>
+          <Text style={styles.monthLabel}>{getMonthLabel(visibleMonth, timezone)}</Text>
           <Text style={styles.streakLabel}>{streakLabel}</Text>
         </View>
         <Pressable
           style={styles.navButton}
           onPress={() => setVisibleMonth((month) => addMonths(month, 1))}
-          accessibilityLabel="Next month"
+          accessibilityLabel={t('calendar.nextMonth')}
         >
           <Text style={styles.navText}>›</Text>
         </Pressable>

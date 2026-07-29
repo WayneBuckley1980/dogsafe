@@ -15,7 +15,14 @@
     "copy": "Kopieren",
     "today": "Heute",
     "remove": "Entfernen",
-    "add": "Hinzufügen"
+    "add": "Hinzufügen",
+    "edit": "Bearbeiten",
+    "copied": "Kopiert!",
+    "showToday": "Heute anzeigen",
+    "yes": "Ja",
+    "no": "Nein",
+    "expand": "Erweitern",
+    "collapse": "Einklappen"
   },
   "language": {
     "title": "Sprache",
@@ -47,7 +54,21 @@
     "updating": "Aktualisierung…",
     "lastUpdatedRefreshing": "Zuletzt aktualisiert: {{time}} · Erfrischend…",
     "handTestTitle": "Handtest auf dem Bürgersteig",
-    "handTestBody": "Legen Sie Ihren Handrücken 7 Sekunden lang auf den Bürgersteig. Wenn es zu heiß zum Halten ist, ist es zu heiß für die Pfoten."
+    "handTestBody": "Legen Sie Ihren Handrücken 7 Sekunden lang auf den Bürgersteig. Wenn es zu heiß zum Halten ist, ist es zu heiß für die Pfoten.",
+    "addDogHint": "Fügen Sie Ihren ersten Hund hinzu",
+    "emptyDogsText": "Fügen Sie ein Hundeprofil hinzu, um personalisierte Sicherheitsempfehlungen zu erhalten.",
+    "refreshing": "Aktualisierung…",
+    "updatedAt": "Aktualisiert {{time}}",
+    "lastUpdatedStale": "Zuletzt aktualisiert {{time}} · Aktualisierung…",
+    "estSunnySurface": "Gesch. sonnige {{surface}}:",
+    "estShadeGrass": "Gesch. Schatten/Rasen:",
+    "tapSurfaceEstimate": "Tippen, um zu erfahren, wie Oberflächentemperaturen geschätzt werden",
+    "surfaceEstimateTitle": "Geschätzte Oberflächentemperaturen",
+    "surfaceEstimateSubtitle": "Screening-Tool — keine direkte Messung",
+    "handTestTitle7": "7-Sekunden-Handtest",
+    "handTestBodyExtended": "Drücken Sie den Handrücken 7 Sekunden lang auf den Bürgersteig. Wenn es für Sie zu heiß ist, ist es zu heiß für Pfotenballen. Schätzungen sind Screening-Tools — kein tierärztlicher Rat.",
+    "windUv": "Wind: {{wind}} km/h · UV {{uv}}",
+    "forecastTitle": "5-Tage-Vorhersage"
   },
   "settings": {
     "title": "Einstellungen",
@@ -613,5 +634,497 @@
     "useCaution": "Seien Sie vorsichtig",
     "notSafe": "Nicht sicher zu Fuß",
     "householdSummary": "{{safe}} sicher · {{caution}} Vorsicht · {{unsafe}} nicht sicher"
+  },
+  "surfaces": {
+    "asphalt": "Asphalt",
+    "concrete": "Beton",
+    "grass": "Rasen"
+  },
+  "safety": {
+    "reasons": {
+      "hardSurfaceCaution": "Harte Oberflächen können zu heiß sein — nur Rasen und Schatten nutzen",
+      "hardSurfaceUnsafe": "Harte Oberflächen sind derzeit unsicher — Asphalt und Beton meiden",
+      "conditionsGood": "Die Bedingungen sehen gerade gut aus für {{dogName}}.",
+      "conditionsGoodGrass": "Die Bedingungen sehen gut aus für {{dogName}} — nur beschatteter Rasen.",
+      "hardSurfacesPrefix": "Harte Oberflächen: {{reason}}",
+      "pavementTooHot": "Geschätzte {{surface}}: {{temp}} — zu heiß für {{dogName}} ({{breed}})",
+      "heatstrokeRisk": "Fühlt sich an wie {{temp}} — Hitzschlagrisiko; Spaziergänge unter 10 Minuten halten",
+      "grassWarmSun": "Rasen kann in direkter Sonne warm sein ({{temp}}) — nur beschatteten Rasen nutzen",
+      "pavementWarm": "Geschätzte {{surface}}: {{temp}} — Rasen/Schatten nutzen und Spaziergänge kurz halten"
+    }
+  },
+  "heat": {
+    "level": {
+      "none": "Keine Hitze-Warnung",
+      "watch": "Hitze-Beobachtung",
+      "warning": "Hitze-Warnung",
+      "danger": "Hitze-Gefahr"
+    },
+    "message": {
+      "comfortable": "Die Temperaturen sind angenehm zum Spazierengehen.",
+      "watch": "Nur kurze Spaziergänge; Wasser mitbringen und Mittagssonne meiden.",
+      "warning": "Bewegung einschränken und Spaziergänge kurz halten. Brachyzephale, ältere und Welpen sind stärker gefährdet.",
+      "danger": "Outdoor-Bewegung vermeiden; hohes Hitzschlagrisiko. Nur bei Notwendigkeit gehen, im Schatten, mit Wasser."
+    },
+    "carWarning": "Lassen Sie Hunde niemals in geparkten Autos. Selbst an milden Tagen kann es im Inneren innerhalb von Minuten lebensgefährlich heiß werden.",
+    "carSafetyReminder": "Autosicherheits-Erinnerung",
+    "heatstroke": {
+      "signs": [
+        "Übermäßiges Hecheln oder Atemnot",
+        "Stärkerer Speichelfluss als üblich",
+        "Lethargie oder Schwäche",
+        "Erbrechen oder Durchfall",
+        "Kollaps oder Bewusstlosigkeit"
+      ],
+      "actions": [
+        "Bringen Sie Ihren Hund sofort in den Schatten oder in klimatisierte Räume",
+        "Bieten Sie kleine Mengen kühles (nicht eiskaltes) Wasser an",
+        "Tränken Sie Pfoten, Bauch und Ohren mit kühlem (nicht kaltem) Wasser",
+        "Kontaktieren Sie Ihren Tierarzt, wenn Symptome anhalten oder sich verschlimmern"
+      ]
+    },
+    "tapForDetails": "Tippen für Hitze-Sicherheitsdetails",
+    "heatstrokeSignsTitle": "Anzeichen eines Hitzschlags",
+    "whatToDoTitle": "Was zu tun ist",
+    "indoorSkipWalkTitle": "Indoor-Aktivitäten, wenn Sie den Spaziergang auslassen",
+    "indoorSkipWalkIntro": "Tippen Sie auf eine Aktivität für eine Schritt-für-Schritt-Anleitung für zu Hause.",
+    "indoorInsteadTitle": "Indoor-Aktivitäten statt Spaziergang",
+    "indoorInsteadIntro": "Wenn es zu heiß für sicheres Gehen ist, tippen Sie unten auf eine Aktivität für Ideen und Anleitungen.",
+    "parkedCarTitle": "Warnung vor geparktem Auto",
+    "statsLine": "Luft {{air}} · Fühlt sich an wie {{feelsLike}}"
+  },
+  "winter": {
+    "title": "Wintergefahren",
+    "adviceTitle": "Rat bei Wintergefahren",
+    "tapForAdvice": "Tippen für vollständigen Rat",
+    "ice": {
+      "possible": "Eisige Oberflächen möglich — Rutsch- und Pfotenverletzungsrisiko.",
+      "tip": "Überlegen Sie Stiefelchen und bleiben Sie auf geräumten Wegen."
+    },
+    "salt": {
+      "message": "Streusalz und Enteiser können auf Gehwegen liegen.",
+      "tip": "Pfoten nach Spaziergängen abspülen und behandelte Flächen nicht lecken lassen."
+    },
+    "frostbite": {
+      "message": "Windkälte fühlt sich an wie {{temp}} — Erfrierungsrisiko für freiliegende Pfoten und Ohren.",
+      "tip": "Zeit draußen begrenzen; Stiefelchen und Mantel für dünn behaarte oder kleine Hunde."
+    },
+    "freezingPrecip": {
+      "message": "Gefrierender Niederschlag — harte Oberflächen meiden.",
+      "tip": "Warten Sie auf bessere Bedingungen oder nutzen Sie Indoor-Alternativen."
+    }
+  },
+  "walkWeather": {
+    "storm": {
+      "message": "Gewitter im Wetterbericht",
+      "tip": "Spaziergang vermeiden — Schutz suchen, bis das Gewitter vorbei ist."
+    },
+    "heavyRain": {
+      "message": "Starker Regen erwartet",
+      "tip": "Nur kurze Toilettenpausen; Hund danach gründlich abtrocknen."
+    },
+    "highWind": {
+      "message": "Starke Winde ({{speed}} km/h)",
+      "tip": "Hunde an der Leine halten; auf umherfliegende Gegenstände und Windkälte achten."
+    },
+    "snow": {
+      "message": "{{condition}} im Wetterbericht",
+      "tip": "Salz und Eis möglich — Pfoten nach Spaziergängen abspülen."
+    }
+  },
+  "pavement": {
+    "severity": {
+      "dangerouslyHot": "lebensgefährlich heiß",
+      "tooHot": "zu heiß"
+    },
+    "sunWarning": "Lufttemperatur ist {{airTemp}}, aber direkte Sonne bedeutet, dass {{surface}} für Pfoten {{severity}} sein kann (~{{surfaceTemp}}).",
+    "bannerTitle": "Direkte Sonne — heißer Bürgersteig",
+    "bannerHint": "Bleiben Sie auf Rasen oder schattigen Wegen, oder gehen Sie bei niedrigerem UV. Nutzen Sie den 7-Sekunden-Handtest vor harten Oberflächen."
+  },
+  "walkWindows": {
+    "title": "Beste Gehzeiten",
+    "subtitle": "Empfohlene Zeiten für die nächsten 12–24 Stunden",
+    "noDogsNotice": "Fügen Sie Hundeprofile hinzu, um personalisierte Gehzeiten zu erhalten.",
+    "peakHeatTitle": "Erwartete Hitze-Spitze",
+    "noWindows": "Keine geeigneten Gehzeiten in den nächsten 24 Stunden gefunden.",
+    "hourlyTitle": "Nächste 24 Stunden",
+    "hourlySubtitle": "Grün = sicher · Gelb = Vorsicht · Rot = nicht sicher",
+    "period": {
+      "morning": "Morgen",
+      "afternoon": "Nachmittag",
+      "evening": "Abend",
+      "night": "Nacht"
+    },
+    "reason": {
+      "safeCold": "{{period}} — sicher zum Gehen (~{{temp}})",
+      "safeCool": "{{period}} kühle Phase (~{{temp}}) — beste Bedingungen für Ihre Hunde",
+      "caution": "{{period}} kühlere Periode (~{{temp}}) — kürzere Spaziergänge, Schatten und Wasser",
+      "risky": "{{period}} Fenster (~{{temp}}) — Restrisiko bleibt, extra Vorsicht",
+      "allDaySafe": "Heute jederzeit sicher zum Gehen (~{{temp}})"
+    }
+  },
+  "notifications": {
+    "banner": {
+      "safe": "Gute Bedingungen zum Spazierengehen",
+      "caution": "Vorsicht beim Spazierengehen mit Ihrem Hund",
+      "unsafe": "Nicht gehen — Hitze-Warnung"
+    },
+    "weatherLine": "{{temp}} · Fühlt sich an wie {{feelsLike}}",
+    "morningSummary": {
+      "title": "DogSafe Morgenübersicht",
+      "verdictNow": "{{verdict}} gerade jetzt",
+      "bestWindow": "Bestes Gehzeitfenster: {{window}}",
+      "peakHeat": "Hitze-Spitze gegen {{time}}"
+    },
+    "afternoonCheck": {
+      "title": "DogSafe Nachmittags-Check",
+      "bestWindow": "Bestes Gehzeitfenster heute: {{window}}",
+      "tapHourly": "Tippen für stündliche Gehzeiten"
+    },
+    "saferWindow": {
+      "title": "Sichereres Gehzeitfenster steht bevor",
+      "expected": "Gute Bedingungen erwartet {{window}}",
+      "tapWalkTimes": "Tippen, um Gehzeiten anzuzeigen"
+    },
+    "heatRising": {
+      "title": "Hitze steigt bald",
+      "expected": "Hohe Hitze erwartet gegen {{time}}",
+      "planEarlier": "Planen Sie einen früheren Spaziergang, wenn möglich"
+    },
+    "conditionChanged": {
+      "title": "Gehbedingungen haben sich geändert",
+      "now": "Jetzt {{verdict}}",
+      "tapWalkTimes": "Tippen für Gehzeiten heute"
+    },
+    "heatAlert": {
+      "unsafeBody": "Hohe Hitze — Outdoor-Zeit begrenzen und Hund kühl halten.",
+      "tapSaferWindows": "Tippen für sicherere Gehzeitfenster"
+    }
+  },
+  "weather": {
+    "tomorrow": "Morgen",
+    "codes": {
+      "clear": "Klar",
+      "cloudy": "Bewölkt",
+      "fog": "Nebel",
+      "drizzle": "Nieselregen",
+      "rain": "Regen",
+      "snow": "Schnee",
+      "showers": "Schauer",
+      "snowShowers": "Schneeschauer",
+      "thunderstorm": "Gewitter",
+      "unknown": "Unbekannt"
+    }
+  },
+  "advice": {
+    "whyThisRating": "Warum diese Bewertung",
+    "whatYouShouldDo": "Was Sie tun sollten",
+    "indoorInsteadTitle": "Indoor-Aktivitäten statt Spaziergang",
+    "indoorInsteadColdBody": "Wenn es draußen zu kalt oder eisig ist, tippen Sie unten auf eine Aktivität für eine Schritt-für-Schritt-Anleitung.",
+    "indoorInsteadHotBody": "Wenn es zu heiß für pfotensicheres Gehen ist, tippen Sie unten auf eine Aktivität für eine Schritt-für-Schritt-Anleitung.",
+    "indoorTitle": "Indoor-Aktivitäten",
+    "indoorDefaultBody": "Tippen Sie unten auf eine Aktivität für Schritt-für-Schritt-Anreicherungsideen für zu Hause.",
+    "indoorRiskyBody": "Wenn die Bedingungen draußen riskant sind, tippen Sie unten auf eine Aktivität für eine Schritt-für-Schritt-Anleitung.",
+    "unsafeHotBody": "Die Bedingungen sind nicht sicher für normale Spaziergänge. Schützen Sie Ihren Hund vor Hitze und heißen Oberflächen.",
+    "unsafeColdBody": "Die Bedingungen sind nicht sicher für normale Spaziergänge. Schützen Sie Ihren Hund vor Kälte, Eis und behandelten Flächen.",
+    "unsafeGenericBody": "Die Bedingungen sind derzeit nicht sicher für einen normalen Spaziergang.",
+    "surfaceEstimateTitle": "Wie wir Oberflächentemperaturen schätzen",
+    "pavementExplanation": "DogSafe misst den Bürgersteig nicht direkt. Wir schätzen die Oberflächentemperatur aus Live-Wetterdaten — Lufttemperatur, UV-Index, Bewölkung, Windgeschwindigkeit, Tageszeit und gewählter Oberflächentyp (Asphalt, Beton oder Rasen). Sonniger Asphalt speichert am meisten Wärme; Rasen und Schatten bleiben kühler. Diese Werte sind nur Screening-Tools. Nutzen Sie immer den 7-Sekunden-Handtest auf der tatsächlichen Oberfläche vor dem Gehen.",
+    "estimatedSurfaceTitle": "Geschätzte Oberflächentemperaturen",
+    "beforeYouWalk": "Bevor Sie gehen",
+    "beforeYouWalkItems": [
+      "Drücken Sie den Handrücken 7 Sekunden lang auf den Bürgersteig",
+      "Wenn es unangenehm für Sie ist, ist es zu heiß für Pfotenballen",
+      "Bevorzugen Sie Rasen, Schatten und Spaziergänge am frühen Morgen oder Abend bei warmem Wetter",
+      "Diese Schätzungen ersetzen nicht die Prüfung der tatsächlichen Oberfläche, auf der Ihr Hund gehen wird"
+    ],
+    "aboutSurfaceTitle": "Über {{surface}}-Oberflächen",
+    "aboutSurface": {
+      "grass": "Rasen bleibt kühler als harte Oberflächen, kann aber in direkter Sonne warm werden. Beschatteter Rasen ist bei Hitze meist die sicherste Option.",
+      "concrete": "Beton heizt sich weniger auf als Asphalt, kann aber an heißen Sonnentagen Pfoten verbrennen.",
+      "asphalt": "Asphalt speichert am meisten Wärme und kann in direkter Sonne weit über der Lufttemperatur liegen."
+    },
+    "cautionWalkTips": [
+      "Gehen Sie früh morgens oder spät abends, wenn Oberflächen kühler sind",
+      "Bleiben Sie auf Rasen, Erdwegen oder schattigen Routen — heißen Asphalt meiden",
+      "Wasser mitbringen und häufige Pausen im Schatten einlegen",
+      "Spaziergänge kurz halten (5–15 Minuten je nach Hund)",
+      "Pfotenballen während und nach dem Spaziergang prüfen",
+      "Auf starkes Hecheln, Verlangsamung oder Suche nach Schatten achten"
+    ],
+    "unsafeWalkTips": [
+      "Spaziergang auslassen, außer wenn unbedingt nötig (z. B. nur Toilettenpause)",
+      "Wenn Sie raus müssen, maximal 2–3 Minuten auf Rasen bleiben",
+      "Niemals auf heißem Asphalt, Beton oder Sand in diesen Bedingungen gehen",
+      "Hund drinnen in Klimaanlage oder kühlem, schattigem Raum halten",
+      "Frisches Wasser anbieten und auf Anzeichen von Hitze- oder Kältestress achten",
+      "Tab „Gehzeiten“ für sicherere Fenster später heute prüfen"
+    ],
+    "coldWalkTips": [
+      "Gut sitzenden Mantel für dünn behaarte, kleine oder ältere Hunde nutzen",
+      "Stiefelchen gegen Eis, Salz und Splitt in Betracht ziehen",
+      "Spaziergänge kürzer halten und auf hochgehobene Pfoten oder Zittern achten",
+      "Pfoten nach Spaziergängen abspülen und abtrocknen, wenn Salz oder Enteiser möglich sind",
+      "Eisige Wege meiden — geräumte, bestreute Routen bevorzugen",
+      "Hund beim Hereinkommen gründlich abtrocknen"
+    ],
+    "tapForAdvice": "Tippen für Rat, was zu tun ist",
+    "tapForAdviceAndActivities": "Tippen für Rat und alternative Aktivitäten",
+    "householdAdviceSubtitle": "Rat für Ihren Haushalt",
+    "householdCautionSubtitle": "Details prüfen — bei Hitze nur beschatteter Rasen; Teer, Beton und direkte Sonne meiden",
+    "householdSummarySubtitle": "Haushaltsübersicht für alle gespeicherten Hunde"
+  },
+  "verdictCard": {
+    "accessibilityAdvice": "{{name}}: {{verdict}}. Tippen für Rat."
+  },
+  "indoorActivities": {
+    "sectionTitle": "Indoor-Aktivitäten",
+    "sectionHotTitle": "Indoor-Aktivitäten statt Spaziergang",
+    "sectionColdTitle": "Indoor-Aktivitäten statt Spaziergang",
+    "sectionDefaultTitle": "Indoor-Aktivitäten",
+    "tapIntro": "Tippen Sie auf eine Aktivität für eine Schritt-für-Schritt-Anleitung für zu Hause.",
+    "cardAccessibility": "{{title}}. {{summary}}. Tippen für Anleitung.",
+    "scent-games": {
+      "title": "Schnüffelspiele",
+      "summary": "Leckerlis im Raum verstecken für Nasenarbeit",
+      "description": "Schnüffelspiele nutzen den natürlichen Witterungsinstinkt Ihres Hundes und ermüden ihn mental. Wenige Minuten Nasenarbeit können so anstrengend sein wie ein kurzer Spaziergang.",
+      "steps": [
+        "Beginnen Sie in einem Raum, während Ihr Hund woanders ist oder auf „Bleib“ wartet.",
+        "Verstecken Sie 5–10 kleine Leckerlis an leichten Stellen — an einem Stuhlbein, hinter einer Tür, unter einer Tasse.",
+        "Sagen Sie „Such“ und lassen Sie Ihren Hund suchen. Loben Sie jeden Fund.",
+        "Machen Sie Verstecke mit der Zeit schwieriger: unter Kissen, in Boxen oder auf verschiedenen Ebenen.",
+        "Halten Sie Sitzungen auf 5–10 Minuten, damit Ihr Hund engagiert bleibt und nicht frustriert wird."
+      ]
+    },
+    "training": {
+      "title": "Trainingseinheit",
+      "summary": "Kurzes Trick- oder Gehorsamstraining in einem kühlen Raum",
+      "description": "Training verbrennt mentale Energie und stärkt Ihre Bindung. Kurze, positive Sitzungen funktionieren am besten — besonders wenn Outdoor-Bewegung begrenzt ist.",
+      "steps": [
+        "Wählen Sie ein oder zwei Signale: Sitz, Platz, Bleib, Aus oder einen Trick wie Drehung oder Pfote.",
+        "Nutzen Sie kleine Leckerlis und halten Sie Sitzungen auf 3–5 Minuten.",
+        "Belohnen Sie sofort, wenn Ihr Hund es richtig macht — Timing zählt mehr als die Menge der Leckerlis.",
+        "Beenden Sie mit einem Erfolg, damit Ihr Hund beim nächsten Mal wieder mitspielen möchte.",
+        "Bei Hitze trainieren Sie im kühlsten Raum mit Wasser in der Nähe."
+      ]
+    },
+    "frozen-kong": {
+      "title": "Gefrorener Kong",
+      "summary": "Gefülltes, eingefrorenes Futterspielzeug für lange Beschäftigung",
+      "description": "Ein Kong oder ähnliches Spielzeug mit Nassfutter gefüllt und eingefroren gibt Ihrem Hund eine beruhigende, kühlende Beschäftigung drinnen.",
+      "steps": [
+        "Füllen Sie einen Kong mit Nassfutter, plainem Joghurt oder zerdrückter Banane (prüfen Sie, ob die Lebensmittel sicher sind).",
+        "Verschließen Sie das kleine Ende mit Erdnussbutter (xylitfrei) oder Weichkäse bei Bedarf.",
+        "Frieren Sie 2–4 Stunden oder über Nacht ein.",
+        "Geben Sie ihn auf einer Matte oder einem Handtuch an einem kühlen Ort — es kann beim Auftauen unordentlich werden.",
+        "Beaufsichtigen Sie die ersten Male, um sicheres Kauen sicherzustellen."
+      ]
+    },
+    "snuffle-mat": {
+      "title": "Schnüffelmatte",
+      "summary": "Stoffmatte mit versteckten Leckerlis zum Suchen",
+      "description": "Eine Schnüffelmatte ist eine Gummi- oder Stoffbasis mit Fleece-Streifen, in die Sie Futter oder Leckerlis verstecken. Hunde schnüffeln und suchen — ideal für sanfte Anreicherung.",
+      "steps": [
+        "Streuen Sie Trockenleckerlis oder Futter in die Fleece-Falten der Matte.",
+        "Legen Sie die Matte auf den Boden und lassen Sie Ihren Hund jedes Stück finden.",
+        "Keine Matte? Nutzen Sie ein Handtuch in Lagen mit versteckten Leckerlis.",
+        "Beginnen Sie mit leichten Verstecken, dann vergraben Sie Leckerlis tiefer, wenn Ihr Hund das Spiel lernt.",
+        "Waschen Sie die Matte regelmäßig und passen Sie die Portion an, um Überfütterung zu vermeiden."
+      ]
+    },
+    "indoor-fetch": {
+      "title": "Indoor-Apportieren",
+      "summary": "Weiches Apportierspiel auf rutschfestem Boden",
+      "description": "Ein sanftes Apportierspiel im Flur oder großen Raum lässt aktive Hunde Energie abbauen, ohne nach draußen zu gehen. Nutzen Sie weiche Spielzeuge zum Schutz von Böden und Möbeln.",
+      "steps": [
+        "Räumen Sie Zerbrechliches weg und wählen Sie einen Flur oder Raum mit Halt (rutschige Fliesen meiden).",
+        "Nutzen Sie einen weichen Ball oder Plüschspielzeug — nichts Hartes oder Springendes von Wänden.",
+        "Werfen Sie niedrig und kurz; 5–10 Würfe reichen oft.",
+        "Stoppen Sie, wenn Ihr Hund zu aufgeregt wird oder stark hechelt — besonders bei warmem Wetter.",
+        "Mischen Sie Sitz oder Aus vor jedem Wurf für extra mentale Arbeit."
+      ]
+    },
+    "chew-time": {
+      "title": "Kauzeit",
+      "summary": "Sicherer, passend großer Kauspielzeug für ruhige Beschäftigung",
+      "description": "Kauen ist ein natürlicher Stressabbau für Hunde. Ein passendes Kauspielzeug hält sie ruhig, wenn Spaziergänge keine Option sind.",
+      "steps": [
+        "Wählen Sie einen Kauartikel in der richtigen Größe — groß genug, dass er nicht ganz verschluckt werden kann.",
+        "Optionen: Gummikauspielzeug, verdauliche Dental-Kausnacks oder gefüllte Knochen (fragen Sie Ihren Tierarzt).",
+        "Geben Sie ihn an einem ruhigen Ort auf Bett oder Matte.",
+        "Beaufsichtigen Sie und entfernen Sie den Kauartikel, wenn Stücke abbrechen oder er klein genug zum Verschlucken wird.",
+        "Begrenzen Sie die Zeit bei aggressivem Kauen zum Schutz der Zähne."
+      ]
+    },
+    "grooming-bonding": {
+      "title": "Pflege & Bindung",
+      "summary": "Bürsten, massieren oder ruhige Zeit zu zweit",
+      "description": "Ruhige Pflege und sanfte Massage senken Stress und stärken Vertrauen. Ideal, wenn Ihr Hund drinnen kühl oder warm bleiben muss.",
+      "steps": [
+        "Setzen Sie sich mit Ihrem Hund an einen bequemen, ruhigen Ort.",
+        "Bürsten Sie in Fellrichtung mit einer zum Felltyp passenden Bürste.",
+        "Prüfen Sie Ohren, Pfoten und Fell auf Ungewöhnliches während der Pflege.",
+        "Versuchen Sie langsame Striche über Schultern und Brust — viele Hunde finden das entspannend.",
+        "Halten Sie Sitzungen kurz und loben Sie sanft; stoppen Sie, wenn Ihr Hund weggeht."
+      ]
+    },
+    "dig-box": {
+      "title": "Buddelbox",
+      "summary": "Kartonbox mit versteckten Leckerlis",
+      "description": "Eine DIY-Buddelbox lässt Hunde sicher drinnen buddeln und suchen — nützlich für grabende Rassen, ohne den Garten zu ruinieren.",
+      "steps": [
+        "Nutzen Sie eine flache Kartonbox oder Kunststoffwanne.",
+        "Füllen Sie mit zerknittertem Papier, alten Handtüchern oder trockenen Blättern (wenn sicher und sauber).",
+        "Verstecken Sie Leckerlis in den Schichten.",
+        "Lassen Sie Ihren Hund buddeln und schnüffeln — beaufsichtigen Sie, damit kein Papier gefressen wird.",
+        "Entsorgen Sie nasses oder zerrissenes Material und machen Sie beim nächsten Mal eine frische Box."
+      ]
+    },
+    "hide-and-seek": {
+      "title": "Verstecken spielen",
+      "summary": "Rufen Sie Ihren Hund zwischen Räumen für ein lustiges Spiel",
+      "description": "Verstecken spielen regt Ohren und Nase an, um Sie zu finden. Einfach, kostenlos und gut bei kaltem oder nassem Wetter.",
+      "steps": [
+        "Lassen Sie jemanden Ihren Hund halten oder bitten Sie um „Bleib“, wenn er es kennt.",
+        "Verstecken Sie sich in einem anderen Raum, hinter einer Tür oder unter einer Decke.",
+        "Rufen Sie einmal fröhlich und aufgeregt seinen Namen.",
+        "Feiern Sie groß, wenn er Sie findet, mit Leckerlis oder Lob.",
+        "Steigern Sie die Schwierigkeit allmählich — verstecken Sie sich weiter weg oder an weniger offensichtlichen Stellen."
+      ]
+    },
+    "food-puzzles": {
+      "title": "Futterpuzzle",
+      "summary": "Leckerli-Bälle und Puzzle-Futterspender",
+      "description": "Puzzle-Futterspender lassen Ihren Hund für sein Futter arbeiten, verlangsamen das Fressen und bieten mentale Stimulation ohne Outdoor-Platz.",
+      "steps": [
+        "Füllen Sie einen Leckerliball, Puzzle-Feeder oder Muffinblech (mit Tennisbällen auf den Bechern) mit Futter.",
+        "Zeigen Sie, wie es funktioniert — rollen Sie den Ball oder heben Sie einen Becher, damit ein Leckerli fällt.",
+        "Lassen Sie sie problemlösen. Beginnen Sie einfach, damit sie nicht aufgeben.",
+        "Nutzen Sie einen Teil der normalen Mahlzeit, um keine Extra-Kalorien hinzuzufügen.",
+        "Beaufsichtigen Sie die erste Nutzung, damit das Puzzle nicht zerkaust wird."
+      ]
+    },
+    "obstacle-course": {
+      "title": "Indoor-Hindernisparcours",
+      "summary": "Kissen, Boxen und Tunnel für sanfte Bewegung",
+      "description": "Ein selbstgebauter Hindernisparcours bietet körperliche und mentale Bewegung drinnen, wenn eisige Wege oder kalte Winde Spaziergänge riskant machen.",
+      "steps": [
+        "Stellen Sie Kissen zum Überschreiten, einen Besen über zwei Stühle zum Durchkriechen und einen Box-Tunnel auf.",
+        "Locken Sie Ihren Hund mit Leckerlis — gehen Sie zuerst langsam.",
+        "Belohnen Sie jedes Hindernis einzeln, bevor Sie sie verketten.",
+        "Halten Sie Sprünge niedrig; rutschige Flächen und scharfe Ecken meiden.",
+        "5–10 Minuten reichen für die meisten Hunde."
+      ]
+    },
+    "tug-indoor": {
+      "title": "Indoor-Ziehen",
+      "summary": "Tauziehen mit Regeln in einem sicheren Raum",
+      "description": "Ziehen ist ein energiegeladenes Indoor-Spiel mit klaren Regeln: Ihr Hund lässt auf Signal los und das Spiel stoppt, wenn Zähne die Haut berühren.",
+      "steps": [
+        "Nutzen Sie ein dediziertes Zugspielzeug — keine Socken oder Kleidung.",
+        "Spielen Sie in einem Raum mit Platz und gutem Halt.",
+        "Bringen Sie „Aus“ vor intensivem Spiel bei — tauschen Sie bei Bedarf gegen ein Leckerli.",
+        "Halten Sie Sitzungen kurz (2–3 Minuten) und beenden Sie, während Ihr Hund noch mehr will.",
+        "Lassen Sie Ziehen aus, wenn Ihr Hund Spielzeug bewacht; versuchen Sie Apportieren oder Puzzle."
+      ]
+    },
+    "collapsedHint": "{{count}} Ideen — tippen, um Indoor-Aktivitäten zu durchsuchen"
+  },
+  "dogs": {
+    "title": "Ihre Hunde",
+    "emptyTitle": "Noch keine Hunde",
+    "emptyText": "Fügen Sie Profile für jeden Hund in Ihrem Haushalt hinzu.",
+    "addDog": "+ Hund hinzufügen",
+    "edit": "Bearbeiten",
+    "removeTitle": "Hund entfernen?",
+    "removeMessage": "{{name}} aus Ihrem Haushalt entfernen?",
+    "removeFailedTitle": "Hund konnte nicht entfernt werden",
+    "removeFailedMessage": "Bitte versuchen Sie es erneut.",
+    "newDog": "Neuer Hund",
+    "editDog": "Hund bearbeiten",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Hundename",
+      "breed": "Rasse",
+      "breedPlaceholder": "Rassen suchen",
+      "size": "Größe",
+      "age": "Alter",
+      "traits": "Eigene Merkmale",
+      "brachycephalic": "Plattes Gesicht (brachyzephal)",
+      "doubleCoat": "Doppelfell",
+      "thinCoat": "Dünnes Fell",
+      "photo": "Foto",
+      "addPhoto": "Foto hinzufügen",
+      "removePhoto": "Foto entfernen",
+      "save": "Änderungen speichern",
+      "deleteDog": "Hund entfernen",
+      "mixedBreed": "Mischling",
+      "changePhoto": "Foto ändern",
+      "breedTraits": "Rassemerkmale",
+      "flatFace": "Plattes Gesicht",
+      "customTraits": "Eigene Merkmale",
+      "doubleCoatTrait": "Doppelfell",
+      "thinCoatTrait": "Dünnes Fell",
+      "saveChanges": "Änderungen speichern",
+      "addDogSubmit": "Hund hinzufügen"
+    }
+  },
+  "log": {
+    "subtitle": "Spaziergänge, Aktivitäten und Notizen für Ihre Hunde verfolgen.",
+    "logWalk": "Spaziergang protokollieren",
+    "walkLogged": "Spaziergang protokolliert",
+    "deleteTitle": "Eintrag löschen?",
+    "deleteMessage": "Dies kann nicht rückgängig gemacht werden.",
+    "tapNotes": "Tippen, um Notizen hinzuzufügen",
+    "emptyDay": "Nichts protokolliert am {{day}}. Tippen Sie auf einen markierten Tag im Kalender oder protokollieren Sie oben einen Spaziergang.",
+    "emptyAll": "Noch keine Spaziergänge oder Aktivitäten protokolliert. Tippen Sie oben nach einem guten Spaziergang.",
+    "walkNotes": "Spaziergang-Notizen",
+    "activityNotes": "Aktivitäts-Notizen",
+    "notesPlaceholder": "Wie lief es? Route, Verhalten, Pfoten-Check…",
+    "deleteEntry": "Eintrag löschen"
+  },
+  "streak": {
+    "niceOne": "Gut gemacht!",
+    "walkLogged": "Spaziergang protokolliert!",
+    "activityLogged": "Aktivität protokolliert!",
+    "dayStreak": "1-Tage-Serie",
+    "daysStreak": "{{count}}-Tage-Serie",
+    "welcomeBack": "Willkommen zurück!"
+  },
+  "breeds": {
+    "unknown": "Unbekannte Rasse",
+    "ageGroup": {
+      "puppy": "Welpe",
+      "adult": "Erwachsen",
+      "senior": "Senior"
+    },
+    "size": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß"
+    }
+  },
+  "errors": {
+    "loadWeather": "Wetterdaten konnten nicht geladen werden",
+    "locationPermission": "Standortberechtigung verweigert",
+    "detectLocation": "Standort konnte nicht ermittelt werden",
+    "weatherApi": "Wetter-API-Fehler ({{status}})"
+  },
+  "location": {
+    "current": "Aktueller Standort"
+  },
+  "widget": {
+    "loadingWeather": "Wetter wird geladen…",
+    "checkWalkTimes": "Gehzeiten prüfen",
+    "openToRefresh": "DogSafe öffnen zum Aktualisieren",
+    "walkWindowAvailable": "Gehzeitfenster verfügbar",
+    "yourArea": "Ihre Gegend"
+  },
+  "calendar": {
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat"
+  },
+  "components": {
+    "expoCompat": "Läuft im Browser (SDK {{sdk}}). Nutzen Sie Expo Go auf dem Handy für GPS und Benachrichtigungen."
   }
 }

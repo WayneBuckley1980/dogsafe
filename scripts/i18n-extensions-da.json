@@ -1,0 +1,504 @@
+{
+  "common": {
+    "edit": "Rediger",
+    "copied": "Kopieret!",
+    "showToday": "Vis i dag"
+  },
+  "home": {
+    "addDogHint": "Tilføj din første hund",
+    "emptyDogsText": "Tilføj en hundeprofil for personlig sikkerhedsrådgivning.",
+    "refreshing": "Opdaterer…",
+    "updatedAt": "Opdateret {{time}}",
+    "lastUpdatedStale": "Sidst opdateret {{time}} · Opdaterer…",
+    "estSunnySurface": "Est. solrig {{surface}}:",
+    "estShadeGrass": "Est. skygge/græs:",
+    "tapSurfaceEstimate": "Tryk for at se hvordan overfladetemperaturer estimeres",
+    "surfaceEstimateTitle": "Estimerede overfladetemperaturer",
+    "surfaceEstimateSubtitle": "Screeningsværktøj — ikke direkte måling",
+    "handTestTitle7": "7-sekunders håndtest",
+    "handTestBodyExtended": "Tryk håndryggen mod fortovet i 7 sekunder. Hvis det er for varmt for dig, er det for varmt for poter. Estimater er screeningsværktøjer — ikke dyrlægeråd.",
+    "windUv": "Vind: {{wind}} km/t · UV {{uv}}"
+  },
+  "surfaces": {
+    "asphalt": "asfalt",
+    "concrete": "beton",
+    "grass": "græs"
+  },
+  "safety": {
+    "reasons": {
+      "hardSurfaceCaution": "Hårde overflader kan være for varme — brug kun græs og skygge",
+      "hardSurfaceUnsafe": "Hårde overflader er usikre — undgå asfalt og beton",
+      "conditionsGood": "Forholdene ser gode ud for {{dogName}} lige nu.",
+      "conditionsGoodGrass": "Forholdene ser gode ud for {{dogName}} — kun skyggefuldt græs.",
+      "hardSurfacesPrefix": "Hårde overflader: {{reason}}",
+      "pavementTooHot": "Estimeret {{surface}}: {{temp}} — for varmt for {{dogName}} ({{breed}})",
+      "heatstrokeRisk": "Føles som {{temp}} — heatstroke-risiko; hold gåture under 10 minutter",
+      "grassWarmSun": "Græs kan være varmt i direkte sol ({{temp}}) — brug kun skyggefuldt græs",
+      "pavementWarm": "Estimeret {{surface}}: {{temp}} — græs/skygge og korte gåture"
+    }
+  },
+  "heat": {
+    "level": {
+      "none": "Ingen varmealarm",
+      "watch": "Varmeovervågning",
+      "warning": "Varmeadvarsel",
+      "danger": "Varmefare"
+    },
+    "message": {
+      "comfortable": "Temperaturerne er behagelige til gåture.",
+      "watch": "Kun korte gåture; medbring vand og undgå middagssol.",
+      "warning": "Begræns motion og hold gåture korte. Brachycephale, ældre og hvalpe har øget risiko.",
+      "danger": "Undgå udendørs motion; høj heatstroke-risiko. Gå kun hvis nødvendigt, i skygge, med vand."
+    },
+    "carWarning": "Efterlad aldrig hunde i parkerede biler. Selv på milde dage kan bilens indre blive farligt varmt på få minutter.",
+    "carSafetyReminder": "Bilsikkerhedspåmindelse",
+    "heatstroke": {
+      "signs": [
+        "Overdreven panten eller vejrtrækningsbesvær",
+        "Savlere end normalt",
+        "Sløvhed eller svaghed",
+        "Opkast eller diarré",
+        "Kollaps eller bevidstløshed"
+      ],
+      "actions": [
+        "Flyt hunden til skygge eller aircondition med det samme",
+        "Tilbyd små mængder køligt (ikke iskoldt) vand",
+        "Påfør køligt (ikke koldt) vand på poter, mave og ører",
+        "Kontakt dyrlægen hvis symptomerne fortsætter eller forværres"
+      ]
+    },
+    "tapForDetails": "Tryk for varmesikkerhedsdetaljer",
+    "heatstrokeSignsTitle": "Tegn på heatstroke",
+    "whatToDoTitle": "Hvad du skal gøre",
+    "indoorSkipWalkTitle": "Indendørs aktiviteter hvis du springer gåturen over",
+    "indoorSkipWalkIntro": "Tryk på en aktivitet for en trin-for-trin guide derhjemme.",
+    "indoorInsteadTitle": "Indendørs aktiviteter i stedet for gåtur",
+    "indoorInsteadIntro": "Når det er for varmt til sikker gåtur, tryk nedenfor for idéer og instruktioner.",
+    "parkedCarTitle": "Advarsel om parkeret bil",
+    "statsLine": "Luft {{air}} · Føles som {{feelsLike}}"
+  },
+  "winter": {
+    "title": "Vinterfarer",
+    "adviceTitle": "Råd om vinterfarer",
+    "tapForAdvice": "Tryk for fuldt råd",
+    "ice": {
+      "possible": "Glatte overflader mulige — risiko for at glide og poteskader.",
+      "tip": "Overvej potesko og hold dig til ryddede stier."
+    },
+    "salt": {
+      "message": "Vejsalt og affaldsmidler kan være på fortove.",
+      "tip": "Skyl poter efter gåture og undgå at slikke behandlede overflader."
+    },
+    "frostbite": {
+      "message": "Vindafkøling føles som {{temp}} — frostbite-risiko for udsatte poter og ører.",
+      "tip": "Begræns tid udendørs; potesko og frakke til tyndpelsede eller små hunde."
+    },
+    "freezingPrecip": {
+      "message": "Isprecipitation — undgå hårde overflader.",
+      "tip": "Vent på bedre forhold eller brug indendørs alternativer."
+    }
+  },
+  "walkWeather": {
+    "storm": {
+      "message": "Tordenvejr forventet",
+      "tip": "Undgå at gå ud — søg ly indtil stormen er over."
+    },
+    "heavyRain": {
+      "message": "Kraftig regn forventet",
+      "tip": "Kun korte toiletpauser; tør hunden grundigt bagefter."
+    },
+    "highWind": {
+      "message": "Kraftig vind ({{speed}} km/t)",
+      "tip": "Hold hunde i snor; pas på flyvende affald og vindafkøling."
+    },
+    "snow": {
+      "message": "{{condition}} forventet",
+      "tip": "Salt og is kan forekomme — skyl poter efter gåture."
+    }
+  },
+  "pavement": {
+    "severity": {
+      "dangerouslyHot": "livsfarligt varmt",
+      "tooHot": "for varmt"
+    },
+    "sunWarning": "Lufttemperaturen er {{airTemp}}, men direkte sol betyder at {{surface}} kan være {{severity}} for poter (~{{surfaceTemp}}).",
+    "bannerTitle": "Direkte sol — varmt fortov",
+    "bannerHint": "Hold dig til græs eller skyggefulde stier, eller gå når UV er lavere. Brug 7-sekunders håndtest før hårde overflader."
+  },
+  "walkWindows": {
+    "title": "Bedste gåturevinduer",
+    "subtitle": "Anbefalede tider de næste 12–24 timer",
+    "noDogsNotice": "Tilføj hundeprofiler for personlige gåturevinduer.",
+    "peakHeatTitle": "Forventet varmetop",
+    "noWindows": "Ingen passende gåturevinduer fundet de næste 24 timer.",
+    "hourlyTitle": "Næste 24 timer",
+    "hourlySubtitle": "Grøn = sikker · Gul = forsigtig · Rød = ikke sikker",
+    "period": {
+      "morning": "Morgen",
+      "afternoon": "Eftermiddag",
+      "evening": "Aften",
+      "night": "Nat"
+    },
+    "reason": {
+      "safeCold": "{{period}} — sikkert at gå (~{{temp}})",
+      "safeCool": "{{period}} kølig periode (~{{temp}}) — bedste forhold for dine hunde",
+      "caution": "{{period}} køligere periode (~{{temp}}) — kortere gåture, skygge og vand",
+      "risky": "{{period}} vindue (~{{temp}}) — noget risiko tilbage, vær ekstra forsigtig",
+      "allDaySafe": "Sikkert at gå når som helst i dag (~{{temp}})"
+    }
+  },
+  "notifications": {
+    "banner": {
+      "safe": "Gode forhold til gåtur",
+      "caution": "Vær forsigtig når du går med din hund",
+      "unsafe": "Gå ikke — varmeadvarsel"
+    },
+    "weatherLine": "{{temp}} · Føles som {{feelsLike}}",
+    "morningSummary": {
+      "title": "DogSafe morgenresume",
+      "verdictNow": "{{verdict}} lige nu",
+      "bestWindow": "Bedste gåturevindue: {{window}}",
+      "peakHeat": "Varmetop omkring {{time}}"
+    },
+    "afternoonCheck": {
+      "title": "DogSafe eftermiddagstjek",
+      "bestWindow": "Bedste gåturevindue i dag: {{window}}",
+      "tapHourly": "Tryk for timeplan"
+    },
+    "saferWindow": {
+      "title": "Sikrere gåturevindue på vej",
+      "expected": "Gode forhold forventet {{window}}",
+      "tapWalkTimes": "Tryk for at se tider"
+    },
+    "heatRising": {
+      "title": "Varme stiger snart",
+      "expected": "Høj varme forventet omkring {{time}}",
+      "planEarlier": "Planlæg en tidligere gåtur hvis du kan"
+    },
+    "conditionChanged": {
+      "title": "Gåturforhold ændret",
+      "now": "Nu {{verdict}}",
+      "tapWalkTimes": "Tryk for dagens tider"
+    },
+    "heatAlert": {
+      "unsafeBody": "Høj varme — begræns tid udendørs og hold hunden kølig.",
+      "tapSaferWindows": "Tryk for sikrere vinduer"
+    }
+  },
+  "weather": {
+    "tomorrow": "I morgen",
+    "codes": {
+      "clear": "Klart",
+      "cloudy": "Skyet",
+      "fog": "Tåge",
+      "drizzle": "Støvregn",
+      "rain": "Regn",
+      "snow": "Sne",
+      "showers": "Byger",
+      "snowShowers": "Snebyger",
+      "thunderstorm": "Torden",
+      "unknown": "Ukendt"
+    }
+  },
+  "advice": {
+    "whyThisRating": "Hvorfor denne vurdering",
+    "whatYouShouldDo": "Hvad du bør gøre",
+    "indoorInsteadTitle": "Indendørs aktiviteter i stedet for gåtur",
+    "indoorInsteadColdBody": "Når det er for koldt eller isglat udenfor, tryk nedenfor for en trin-for-trin guide.",
+    "indoorInsteadHotBody": "Når det er for varmt til sikre poter-gåture, tryk nedenfor for en guide.",
+    "indoorTitle": "Indendørs aktiviteter",
+    "indoorDefaultBody": "Tryk nedenfor for trin-for-trin berigelsesidéer derhjemme.",
+    "indoorRiskyBody": "Når udendørs forhold er risikable, tryk nedenfor for en trin-for-trin guide.",
+    "unsafeHotBody": "Forholdene er ikke sikre til normale gåture. Beskyt hunden mod varme og varme overflader.",
+    "unsafeColdBody": "Forholdene er ikke sikre til normale gåture. Beskyt hunden mod kulde, is og behandlede overflader.",
+    "unsafeGenericBody": "Forholdene er ikke sikre til en normal gåtur lige nu.",
+    "surfaceEstimateTitle": "Sådan estimerer vi overfladetemperatur",
+    "pavementExplanation": "DogSafe måler ikke fortov direkte. Vi estimerer overfladetemperatur fra live vejrdata — lufttemperatur, UV-indeks, skydække, vind, tid på dagen og valgt overfladetype (asfalt, beton eller græs). Solrig asfalt absorberer mest varme; græs og skygge forbliver køligere. Disse tal er kun screeningsværktøjer. Brug altid 7-sekunders håndtest på den faktiske overflade før gåtur.",
+    "estimatedSurfaceTitle": "Estimerede overfladetemperaturer",
+    "beforeYouWalk": "Før du går",
+    "beforeYouWalkItems": [
+      "Tryk håndryggen mod fortovet i 7 sekunder",
+      "Hvis det er ubehageligt for dig, er det for varmt for poter",
+      "Foretræk græs, skygge og gåture tidligt om morgenen eller om aftenen i varmt vejr",
+      "Disse estimater kan ikke erstatte tjek af den faktiske overflade"
+    ],
+    "aboutSurfaceTitle": "Om {{surface}}-overflader",
+    "aboutSurface": {
+      "grass": "Græs forbliver køligere end hårde overflader men kan varme op i direkte sol. Skyggefuldt græs er normalt det sikreste valg i varme.",
+      "concrete": "Beton opvarmes mindre end asfalt men kan stadig brænde poter på varme solrige dage.",
+      "asphalt": "Asfalt absorberer mest varme og kan nå langt over lufttemperaturen i direkte sol."
+    },
+    "cautionWalkTips": [
+      "Gå tidligt om morgenen eller sent om aftenen når overflader er køligere",
+      "Hold dig til græs, jordstier eller skyggefulde ruter — undgå varm asfalt",
+      "Medbring vand og tag hyppige pauser i skyggen",
+      "Hold gåture korte (5–15 minutter afhængigt af hunden)",
+      "Tjek poter under og efter gåturen",
+      "Se efter kraftig panten, langsommere tempo eller søgen efter skygge"
+    ],
+    "unsafeWalkTips": [
+      "Spring gåturen over medmindre det er nødvendigt (fx kun toiletpause)",
+      "Hvis du skal ud, bliv på græs maksimalt 2–3 minutter",
+      "Gå aldrig på varm asfalt, beton eller sand i disse forhold",
+      "Hold hunden indendørs med aircondition eller køligt, skyggefuldt rum",
+      "Tilbyd frisk vand og overvåg tegn på varme- eller kuldestress",
+      "Tjek fanen Gåture for sikrere vinduer senere i dag"
+    ],
+    "coldWalkTips": [
+      "Veltilpasset frakke til tyndpelsede, små eller ældre hunde",
+      "Overvej potesko mod is, salt og grus",
+      "Hold gåture kortere; se efter løftede poter eller rysten",
+      "Skyl og tør poter efter gåture hvis salt eller affaldsmiddel kan være til stede",
+      "Undgå isglatte stier — hold dig til ryddede, saltede ruter",
+      "Tør hunden grundigt når I kommer ind"
+    ],
+    "tapForAdvice": "Tryk for råd om hvad du skal gøre",
+    "tapForAdviceAndActivities": "Tryk for råd og alternative aktiviteter",
+    "householdAdviceSubtitle": "Råd til din husstand",
+    "householdCautionSubtitle": "Tjek detaljer — kun skyggefuldt græs hvis varmt; undgå asfalt, beton og direkte sol",
+    "householdSummarySubtitle": "Husstandsoversigt for alle gemte hunde"
+  },
+  "verdictCard": {
+    "accessibilityAdvice": "{{name}}: {{verdict}}. Tryk for råd."
+  },
+  "indoorActivities": {
+    "sectionTitle": "Indendørs aktiviteter",
+    "sectionHotTitle": "Indendørs aktiviteter i stedet for gåtur",
+    "sectionColdTitle": "Indendørs aktiviteter i stedet for gåtur",
+    "sectionDefaultTitle": "Indendørs aktiviteter",
+    "tapIntro": "Tryk på en aktivitet for en trin-for-trin guide derhjemme.",
+    "cardAccessibility": "{{title}}. {{summary}}. Tryk for guide.",
+    "scent-games": {
+      "title": "Duftlege",
+      "summary": "Gem godbidder i et rum til næsearbejde",
+      "description": "Duftlege bruger din hunds naturlige snuseinstinkt til at trætte den mentalt. Et par minutters næsearbejde kan være lige så hårdt som en kort gåtur.",
+      "steps": [
+        "Start i ét rum med hunden et andet sted eller i bliv.",
+        "Gem 5–10 små godbidder på lette steder — stolben, bag en dør, under et krus.",
+        "Sig «find den» og lad hunden søge. Ros hvert fund.",
+        "Gør gemmestederne sværere: under puder, i kasser eller på forskellige niveauer.",
+        "Hold sessioner til 5–10 minutter så hunden forbliver engageret uden frustration."
+      ]
+    },
+    "training": {
+      "title": "Træningssession",
+      "summary": "Kort trick- eller lydighedstræning i et køligt rum",
+      "description": "Træning brænder mental energi og styrker jeres bånd. Korte, positive sessioner fungerer bedst — især når udendørs motion er begrænset.",
+      "steps": [
+        "Vælg et eller to signaler: sid, ned, bliv, slip eller et sjovt trick som drej eller pote.",
+        "Brug små godbidder og hold sessioner til 3–5 minutter.",
+        "Beløn med det samme når hunden får det rigtigt — timing betyder mere end mængden.",
+        "Slut med en succes så hunden vil lege igen næste gang.",
+        "I varmt vejr, træn i det køligste rum med vand i nærheden."
+      ]
+    },
+    "frozen-kong": {
+      "title": "Frossen Kong",
+      "summary": "Fyldt, frossen madlegetøj til langvarig berigelse",
+      "description": "En Kong eller lignende fyldt med vådfoder og frosset giver din hund en beroligende, afkølende aktivitet indendørs.",
+      "steps": [
+        "Fyld en Kong med vådfoder, naturel yoghurt eller mos banan (tjek at det er sikkert).",
+        "Prop den lille ende med jordnøddesmør (xylitfrit) eller blød ost om nødvendigt.",
+        "Frys i 2–4 timer eller natten over.",
+        "Giv den på en måtte eller håndklæde et køligt sted — det kan blive rodet når den tør.",
+        "Supervisér de første gange for at sikre sikker tygning."
+      ]
+    },
+    "snuffle-mat": {
+      "title": "Snusemåtte",
+      "summary": "Stofmåtte med skjulte godbidder til foraging",
+      "description": "En snusemåtte har fleece-striber hvor du gemmer foder eller godbidder. Hunde snuser og forager — god berigelse med lav belastning.",
+      "steps": [
+        "Dryss tørre godbidder eller foder i fleece-foldene.",
+        "Læg måtten på gulvet og lad hunden finde hver enkelt.",
+        "Ingen måtte? Brug et håndklæde foldet i lag med godbidder indeni.",
+        "Start let og grav godbidder dybere efterhånden som hunden lærer spillet.",
+        "Vask måtten regelmæssigt og juster portionen så du ikke overfodrer."
+      ]
+    },
+    "indoor-fetch": {
+      "title": "Indendørs apport",
+      "summary": "Blød apport på skridsikker gulv",
+      "description": "Et blidt apportspil i en gang eller stort rum lader aktive hunde brænde energi uden at gå ud. Brug bløde legetøj for at beskytte gulve og møbler.",
+      "steps": [
+        "Ryd skrøbelige ting og vælg gang eller rum med greb (undgå glatte fliser).",
+        "Brug blød bold eller bamse — intet hårdt eller der springer på vægge.",
+        "Hold kast lave og korte; 5–10 kast er ofte nok.",
+        "Stop hvis hunden bliver for ophidset eller tungt flåser — især i varmt vejr.",
+        "Kombinér med sid eller slip før hvert kast for ekstra mental arbejde."
+      ]
+    },
+    "chew-time": {
+      "title": "Tygetid",
+      "summary": "Sikkert tyggelegetøj i passende størrelse",
+      "description": "Tygning er en naturlig stresslindring. Et passende tyggelegetøj holder hunden rolig når gåture ikke er en mulighed.",
+      "steps": [
+        "Vælg et tyggelegetøj i hundens størrelse — stort nok til ikke at sluges helt.",
+        "Muligheder: gummilegetøj, fordøjelige dentaltyg eller fyldte knogler (spørg din dyrlæge).",
+        "Giv det et roligt sted på seng eller måtte.",
+        "Supervisér og fjern hvis stykker knækker af eller det bliver lille nok til at sluges.",
+        "Begræns tiden hvis hunden tygger aggressivt for at beskytte tænderne."
+      ]
+    },
+    "grooming-bonding": {
+      "title": "Pleje og binding",
+      "summary": "Børstning, massage eller rolig tid sammen",
+      "description": "Stille pleje og blid massage sænker stress og opbygger tillid. Ideelt når hunden skal holde sig kølig eller varm indendørs.",
+      "steps": [
+        "Sid med hunden i et behageligt, roligt rum.",
+        "Børst i pelsretningen med en børste der passer til pelsen.",
+        "Tjek ører, poter og pels for noget usædvanligt mens du plejer.",
+        "Prøv langsomme strøg over skuldre og bryst — mange hunde finder det afslappende.",
+        "Hold sessioner korte med blid ros; stop hvis hunden går væk."
+      ]
+    },
+    "dig-box": {
+      "title": "Gravekasse",
+      "summary": "Papkasse fyldt med skjulte godbidder",
+      "description": "En DIY-gravekasse lader hunde grave og forage sikkert indendørs — nyttigt for racer der elsker at grave uden at ødelægge haven.",
+      "steps": [
+        "Brug en lav papkasse eller plastbakke.",
+        "Fyld med krøllet papir, gamle håndklæder eller tørre blade (hvis sikkert og rent).",
+        "Gem godbidder i lagene.",
+        "Lad hunden grave og snuse — supervisér så den ikke spiser papir.",
+        "Smid vådt eller revet materiale væk og lav en ny kasse næste gang."
+      ]
+    },
+    "hide-and-seek": {
+      "title": "Gemmeleg",
+      "summary": "Kald hunden mellem rum for sjov leg",
+      "description": "Gemmeleg opfordrer hunden til at bruge ører og næse til at finde dig. Simpelt, gratis og godt i koldt eller vådt vejr.",
+      "steps": [
+        "Lad nogen holde hunden eller bed om bliv hvis den kan det.",
+        "Gem dig i et andet rum, bag en dør eller under et tæppe.",
+        "Kald navnet én gang med glad, entusiastisk stemme.",
+        "Fejr stort når den finder dig med godbidder eller ros.",
+        "Øg sværhedsgraden gradvist — gem dig længere væk eller mindre åbenlyst."
+      ]
+    },
+    "food-puzzles": {
+      "title": "Mad-puslespil",
+      "summary": "Godbid-kugler og puzzle-foderautomater",
+      "description": "Puzzle-foderautomater får hunden til at arbejde for mad, sænker spisetempoet og giver mental stimulation uden udendørs plads.",
+      "steps": [
+        "Fyld en godbidkugle, puzzle eller muffin-form (med tennisbolde over bægerne) med foder.",
+        "Vis hvordan det virker — rul kuglen eller løft et bæger så en godbid falder ud.",
+        "Lad hunden løse det. Start let så den ikke giver op.",
+        "Brug en del af den normale måltidsration så du ikke tilføjer ekstra kalorier.",
+        "Supervisér første gang så den ikke tygger i selve puslespillet."
+      ]
+    },
+    "obstacle-course": {
+      "title": "Indendørs forhindringsbane",
+      "summary": "Puder, kasser og tunneler til blid motion",
+      "description": "En hjemmelavet forhindringsbane giver fysisk og mental motion indendørs når isglatte stier eller kold vind gør gåture risikable.",
+      "steps": [
+        "Stil puder til at træde over, en kost over to stole til at krybe under og en kasse-tunnel.",
+        "Lok hunden igennem med godbidder — gå langsomt først.",
+        "Beløn hver forhindring separat før du kæder dem sammen.",
+        "Hold spring lave; undgå glatte overflader og skarpe hjørner.",
+        "5–10 minutter er rigeligt for de fleste hunde."
+      ]
+    },
+    "tug-indoor": {
+      "title": "Indendørs træk",
+      "summary": "Trækkeleg med regler i et sikkert rum",
+      "description": "Træk er et energirigt indendørsspil med klare regler: hunden slipper på signal og legen stopper hvis tænder rører hud.",
+      "steps": [
+        "Brug et dedikeret træklegetøj — ikke sokker eller tøj.",
+        "Leg i et rum med plads og godt fodfæste.",
+        "Lær «slip» før intens leg — byt til godbid om nødvendigt.",
+        "Hold sessioner korte (2–3 min) og slut mens hunden stadig vil have mere.",
+        "Spring træk over hvis hunden vogter legetøj; prøv apport eller puslespil."
+      ]
+    }
+  },
+  "dogs": {
+    "title": "Dine hunde",
+    "emptyTitle": "Ingen hunde endnu",
+    "emptyText": "Tilføj profiler for hver hund i husstanden.",
+    "addDog": "+ Tilføj hund",
+    "edit": "Rediger",
+    "removeTitle": "Fjern hund?",
+    "removeMessage": "Fjern {{name}} fra husstanden?",
+    "removeFailedTitle": "Kunne ikke fjerne hund",
+    "removeFailedMessage": "Prøv igen.",
+    "newDog": "Ny hund",
+    "editDog": "Rediger hund",
+    "form": {
+      "name": "Navn",
+      "namePlaceholder": "Hundens navn",
+      "breed": "Race",
+      "breedPlaceholder": "Søg racer",
+      "size": "Størrelse",
+      "age": "Alder",
+      "traits": "Tilpassede træk",
+      "brachycephalic": "Fladt ansigt (brachycephal)",
+      "doubleCoat": "Dobbelt pels",
+      "thinCoat": "Tynd pels",
+      "photo": "Foto",
+      "addPhoto": "Tilføj foto",
+      "removePhoto": "Fjern foto",
+      "save": "Gem ændringer",
+      "deleteDog": "Fjern hund",
+      "mixedBreed": "Blanding"
+    }
+  },
+  "log": {
+    "subtitle": "Spor gåture, aktiviteter og noter for dine hunde.",
+    "logWalk": "Log en gåtur",
+    "walkLogged": "Gåtur logget",
+    "deleteTitle": "Slet post?",
+    "deleteMessage": "Dette kan ikke fortrydes.",
+    "tapNotes": "Tryk for at tilføje noter",
+    "emptyDay": "Intet logget {{day}}. Tryk på en fremhævet dag i kalenderen eller log en gåtur ovenfor.",
+    "emptyAll": "Ingen gåture eller aktiviteter logget endnu. Tryk ovenfor efter en god tur.",
+    "walkNotes": "Gåtur-noter",
+    "activityNotes": "Aktivitets-noter",
+    "notesPlaceholder": "Hvordan gik det? Rute, adfærd, potetjek…",
+    "deleteEntry": "Slet post"
+  },
+  "streak": {
+    "niceOne": "Flot!",
+    "walkLogged": "Gåtur logget!",
+    "activityLogged": "Aktivitet logget!",
+    "dayStreak": "1-dags stime",
+    "daysStreak": "{{count}}-dages stime",
+    "welcomeBack": "Velkommen tilbage!"
+  },
+  "breeds": {
+    "unknown": "Ukendt race",
+    "ageGroup": {
+      "puppy": "Hvalp",
+      "adult": "Voksen",
+      "senior": "Senior"
+    },
+    "size": {
+      "small": "Lille",
+      "medium": "Mellem",
+      "large": "Stor"
+    }
+  },
+  "errors": {
+    "loadWeather": "Kunne ikke indlæse vejrdata",
+    "locationPermission": "Placeringstilladelse nægtet",
+    "detectLocation": "Kunne ikke finde din placering",
+    "weatherApi": "Vejr-API-fejl ({{status}})"
+  },
+  "location": {
+    "current": "Nuværende placering"
+  },
+  "widget": {
+    "loadingWeather": "Indlæser vejr…",
+    "checkWalkTimes": "Tjek gåture",
+    "openToRefresh": "Åbn DogSafe for at opdatere",
+    "walkWindowAvailable": "Gåturevindue tilgængeligt"
+  },
+  "calendar": {
+    "prevMonth": "Forrige måned",
+    "nextMonth": "Næste måned"
+  },
+  "components": {
+    "expoCompat": "Kører i browser (SDK {{sdk}}). Brug Expo Go på telefonen til GPS og notifikationer."
+  }
+}

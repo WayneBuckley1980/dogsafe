@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import type { HourlyVerdictSlot } from '@/src/services/walkWindows';
 import { formatTime } from '@/src/services/weather';
@@ -10,13 +11,15 @@ interface HourlyVerdictTimelineProps {
 }
 
 export function HourlyVerdictTimeline({ slots, timezone, hour12 = false }: HourlyVerdictTimelineProps) {
+  const { t } = useTranslation();
+
   if (slots.length === 0) return null;
   const timeOptions = { hour12 };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Next 24 hours</Text>
-      <Text style={styles.subtitle}>Green = safe · Amber = caution · Red = not safe</Text>
+      <Text style={styles.title}>{t('walkWindows.hourlyTitle')}</Text>
+      <Text style={styles.subtitle}>{t('walkWindows.hourlySubtitle')}</Text>
       <View style={styles.grid}>
         {slots.map((slot) => (
           <View

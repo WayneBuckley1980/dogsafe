@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { DogSafetyResult, HeatLevel, Verdict, WinterHazard } from '@/src/types/safety';
 import type { SurfaceType } from '@/src/types/dog';
@@ -6,6 +7,7 @@ import { verdictColor, verdictLabel } from '@/src/services/safetyEngine';
 import { getDogDisplayBreed } from '@/src/utils/breeds';
 import { getDogVerdictAdvice, getVerdictAdvice } from '@/src/services/safetyAdvice';
 import { AdviceModal } from '@/src/components/AdviceModal';
+import { displayReason } from '@/src/i18n/translate';
 
 interface VerdictCardProps {
   result: DogSafetyResult;
@@ -16,9 +18,11 @@ interface VerdictCardProps {
 }
 
 export function VerdictCard({ result, surfaceType, airTemp, feelsLike }: VerdictCardProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const color = verdictColor(result.verdict);
   const tappable = result.verdict !== 'safe';
+  const displayReasons = result.reasons.map(displayReason);
 
   const content = (
     <>
@@ -29,12 +33,12 @@ export function VerdictCard({ result, surfaceType, airTemp, feelsLike }: Verdict
         </View>
       </View>
       <Text style={styles.breed}>{getDogDisplayBreed(result.dog)}</Text>
-      {result.reasons.slice(0, 2).map((reason) => (
+      {displayReasons.slice(0, 2).map((reason) => (
         <Text key={reason} style={styles.reason}>
           • {reason}
         </Text>
       ))}
-      {tappable ? <Text style={styles.tapHint}>Tap for advice on what to do</Text> : null}
+      {tappable ? <Text style={styles.tapHint}>{t('advice.tapForAdvice')}</Text> : null}
     </>
   );
 
@@ -45,7 +49,10 @@ export function VerdictCard({ result, surfaceType, airTemp, feelsLike }: Verdict
           style={[styles.card, { borderLeftColor: color }]}
           onPress={() => setOpen(true)}
           accessibilityRole="button"
-          accessibilityLabel={`${result.dog.name}: ${verdictLabel(result.verdict)}. Tap for advice.`}
+          accessibilityLabel={t('verdictCard.accessibilityAdvice', {
+            name: result.dog.name,
+            verdict: verdictLabel(result.verdict),
+          })}
         >
           {content}
         </Pressable>
@@ -83,6 +90,7 @@ export function HouseholdVerdictBanner({
   surfaceType,
   reasons,
 }: HouseholdVerdictBannerProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const color = verdictColor(verdict);
   const tappable = verdict !== 'safe';
@@ -92,10 +100,12 @@ export function HouseholdVerdictBanner({
       <Text style={styles.bannerTitle}>{verdictLabel(verdict)}</Text>
       <Text style={styles.bannerSubtitle}>
         {verdict === 'caution'
-          ? 'Check details — shaded grass only if hot; avoid tarmac, concrete, and direct sun'
-          : 'Household summary for all saved dogs'}
+          ? t('advice.householdCautionSubtitle')
+          : t('advice.householdSummarySubtitle')}
       </Text>
-      {tappable ? <Text style={styles.bannerTapHint}>Tap for advice and alternative activities</Text> : null}
+      {tappable ? (
+        <Text style={styles.bannerTapHint}>{t('advice.tapForAdviceAndActivities')}</Text>
+      ) : null}
     </>
   );
 
@@ -106,7 +116,10 @@ export function HouseholdVerdictBanner({
           style={[styles.banner, { backgroundColor: color }]}
           onPress={() => setOpen(true)}
           accessibilityRole="button"
-          accessibilityLabel={`${verdictLabel(verdict)}. Tap for advice.`}
+          accessibilityLabel={t('verdictCard.accessibilityAdvice', {
+            name: t('advice.householdAdviceSubtitle'),
+            verdict: verdictLabel(verdict),
+          })}
         >
           {banner}
         </Pressable>
@@ -118,7 +131,7 @@ export function HouseholdVerdictBanner({
         visible={open}
         onClose={() => setOpen(false)}
         title={verdictLabel(verdict)}
-        subtitle="Advice for your household"
+        subtitle={t('advice.householdAdviceSubtitle')}
         sections={getVerdictAdvice({
           verdict,
           worstHeatLevel,

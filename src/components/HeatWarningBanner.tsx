@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { HeatLevel } from '@/src/types/safety';
 import {
-  CAR_WARNING,
-  HEATSTROKE_ACTIONS,
-  HEATSTROKE_SIGNS,
+  getCarWarning,
+  getHeatstrokeActions,
+  getHeatstrokeSigns,
 } from '@/src/services/heatWarnings';
-import { CAUTION_WALK_TIPS, PAVEMENT_ESTIMATE_EXPLANATION } from '@/src/services/safetyAdvice';
+import { getCautionWalkTips, getPavementExplanation } from '@/src/services/safetyAdvice';
 import { getIndoorActivitiesForConditions } from '@/src/services/indoorActivities';
 import { IndoorActivitiesSection } from '@/src/components/IndoorActivitiesSection';
 import { heatLevelColor, heatLevelLabel } from '@/src/services/safetyEngine';
@@ -32,12 +33,17 @@ export function HeatWarningBanner({
   showHeatstrokePanel,
   temperatureUnit,
 }: HeatWarningBannerProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   if (level === 'none' && !showCarWarning) return null;
 
   const color = level === 'none' ? '#FB8C00' : heatLevelColor(level);
-  const label = level === 'none' ? 'Car Safety Reminder' : heatLevelLabel(level);
+  const label = level === 'none' ? t('heat.carSafetyReminder') : heatLevelLabel(level);
+  const carWarning = getCarWarning();
+  const heatstrokeSigns = getHeatstrokeSigns();
+  const heatstrokeActions = getHeatstrokeActions();
+  const cautionTips = getCautionWalkTips();
 
   return (
     <>
@@ -45,16 +51,18 @@ export function HeatWarningBanner({
         style={[styles.banner, { backgroundColor: color }]}
         onPress={() => setOpen(true)}
         accessibilityRole="button"
-        accessibilityLabel={`${label}. Tap for details.`}
+        accessibilityLabel={`${label}. ${t('heat.tapForDetails')}`}
       >
         <Text style={styles.title}>{label}</Text>
         <Text style={styles.message}>{message}</Text>
         <Text style={styles.stats}>
-          Air {formatTemperature(airTemp, temperatureUnit)} · Feels like{' '}
-          {formatTemperature(feelsLike, temperatureUnit)}
+          {t('heat.statsLine', {
+            air: formatTemperature(airTemp, temperatureUnit),
+            feelsLike: formatTemperature(feelsLike, temperatureUnit),
+          })}
         </Text>
-        {showCarWarning && <Text style={styles.carWarning}>⚠ {CAR_WARNING}</Text>}
-        <Text style={styles.tapHint}>Tap for heat safety details</Text>
+        {showCarWarning && <Text style={styles.carWarning}>⚠ {carWarning}</Text>}
+        <Text style={styles.tapHint}>{t('heat.tapForDetails')}</Text>
       </Pressable>
 
       <Modal visible={open} animationType="slide" transparent onRequestClose={() => setOpen(false)}>
@@ -66,15 +74,15 @@ export function HeatWarningBanner({
 
               {showHeatstrokePanel && (
                 <>
-                  <Text style={styles.sectionTitle}>Heatstroke signs</Text>
-                  {HEATSTROKE_SIGNS.map((sign) => (
+                  <Text style={styles.sectionTitle}>{t('heat.heatstrokeSignsTitle')}</Text>
+                  {heatstrokeSigns.map((sign) => (
                     <Text key={sign} style={styles.listItem}>
                       • {sign}
                     </Text>
                   ))}
 
-                  <Text style={styles.sectionTitle}>What to do</Text>
-                  {HEATSTROKE_ACTIONS.map((action) => (
+                  <Text style={styles.sectionTitle}>{t('heat.whatToDoTitle')}</Text>
+                  {heatstrokeActions.map((action) => (
                     <Text key={action} style={styles.listItem}>
                       • {action}
                     </Text>
@@ -84,8 +92,8 @@ export function HeatWarningBanner({
 
               {(level === 'watch' || level === 'warning') && (
                 <>
-                  <Text style={styles.sectionTitle}>What you should do</Text>
-                  {CAUTION_WALK_TIPS.map((tip) => (
+                  <Text style={styles.sectionTitle}>{t('advice.whatYouShouldDo')}</Text>
+                  {cautionTips.map((tip) => (
                     <Text key={tip} style={styles.listItem}>
                       • {tip}
                     </Text>
@@ -95,36 +103,36 @@ export function HeatWarningBanner({
 
               {level === 'watch' && (
                 <>
-                  <Text style={styles.sectionTitle}>Indoor activities if you skip the walk</Text>
+                  <Text style={styles.sectionTitle}>{t('heat.indoorSkipWalkTitle')}</Text>
                   <IndoorActivitiesSection
                     activities={getIndoorActivitiesForConditions(true, false).slice(0, 6)}
-                    intro="Tap an activity for a step-by-step guide you can do at home."
+                    intro={t('heat.indoorSkipWalkIntro')}
                   />
                 </>
               )}
 
               {showCarWarning && (
                 <>
-                  <Text style={styles.sectionTitle}>Parked car warning</Text>
-                  <Text style={styles.modalBody}>{CAR_WARNING}</Text>
+                  <Text style={styles.sectionTitle}>{t('heat.parkedCarTitle')}</Text>
+                  <Text style={styles.modalBody}>{carWarning}</Text>
                 </>
               )}
 
               {(level === 'warning' || level === 'danger') && (
                 <>
-                  <Text style={styles.sectionTitle}>Indoor activities instead of a walk</Text>
+                  <Text style={styles.sectionTitle}>{t('heat.indoorInsteadTitle')}</Text>
                   <IndoorActivitiesSection
                     activities={getIndoorActivitiesForConditions(true, false)}
-                    intro="When it is too hot for safe walking, tap an activity below for ideas and instructions."
+                    intro={t('heat.indoorInsteadIntro')}
                   />
 
-                  <Text style={styles.sectionTitle}>How we estimate surface temperature</Text>
-                  <Text style={styles.modalBody}>{PAVEMENT_ESTIMATE_EXPLANATION}</Text>
+                  <Text style={styles.sectionTitle}>{t('advice.surfaceEstimateTitle')}</Text>
+                  <Text style={styles.modalBody}>{getPavementExplanation()}</Text>
                 </>
               )}
             </ScrollView>
             <Pressable style={styles.closeButton} onPress={() => setOpen(false)}>
-              <Text style={styles.closeButtonText}>Close</Text>
+              <Text style={styles.closeButtonText}>{t('common.close')}</Text>
             </Pressable>
           </View>
         </View>

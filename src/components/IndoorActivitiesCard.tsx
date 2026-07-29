@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useApp } from '@/src/context/AppContext';
 import type { HeatLevel, WinterHazard } from '@/src/types/safety';
@@ -20,6 +21,7 @@ export function IndoorActivitiesCard({
   winterHazards,
   onExpand,
 }: IndoorActivitiesCardProps) {
+  const { t } = useTranslation();
   const { logActivity } = useApp();
   const [expanded, setExpanded] = useState(false);
   const { title, body, activities } = getAlternativeActivities(
@@ -44,7 +46,10 @@ export function IndoorActivitiesCard({
         }}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
-        accessibilityLabel={`${title}. ${expanded ? 'Collapse' : 'Expand'} indoor activities.`}
+        accessibilityLabel={t('indoorActivities.cardAccessibility', {
+          title,
+          summary: expanded ? t('common.collapse') : t('common.expand'),
+        })}
       >
         <Text style={styles.cardTitle}>🏠 {title}</Text>
         <Text style={styles.chevron}>{expanded ? '▾' : '▸'}</Text>
@@ -58,7 +63,7 @@ export function IndoorActivitiesCard({
         />
       ) : (
         <Text style={styles.collapsedHint}>
-          {activities.length} ideas — tap to browse indoor activities
+          {t('indoorActivities.collapsedHint', { count: activities.length })}
         </Text>
       )}
     </View>

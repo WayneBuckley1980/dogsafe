@@ -9,7 +9,7 @@ Now in 9 languages: English, German, French, Spanish, Italian, Portuguese, Danis
 ## Promotional text (170 chars max)
 
 ```
-9 languages: EN, DE, FR, ES, IT, PT, DA, FI, SV. RVC-aligned CPR, bleeding & dehydration triage, vet dialer, walk safety. Auto-detect or pick in Settings. Pay once.
+Know when to walk—and what to do in an emergency. Breed-aware safety, pavement heat, RVC first aid, one-tap vet dialer & walk windows. Pay once—no subscription.
 ```
 
 ## Keywords (100 chars max)

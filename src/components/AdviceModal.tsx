@@ -1,4 +1,5 @@
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import type { AdviceSection } from '@/src/services/safetyAdvice';
 import { IndoorActivitiesSection } from '@/src/components/IndoorActivitiesSection';
 
@@ -11,6 +12,7 @@ interface AdviceModalProps {
 }
 
 export function AdviceModal({ visible, onClose, title, subtitle, sections }: AdviceModalProps) {
+  const { t } = useTranslation();
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
@@ -38,7 +40,7 @@ export function AdviceModal({ visible, onClose, title, subtitle, sections }: Adv
           </ScrollView>
 
           <Pressable style={styles.closeButton} onPress={onClose}>
-            <Text style={styles.closeButtonText}>Close</Text>
+            <Text style={styles.closeButtonText}>{t('common.close')}</Text>
           </Pressable>
         </View>
       </View>

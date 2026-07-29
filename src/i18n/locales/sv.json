@@ -15,7 +15,14 @@
     "copy": "Kopiera",
     "today": "Idag",
     "remove": "Ta bort",
-    "add": "Lägg till"
+    "add": "Lägg till",
+    "edit": "Redigera",
+    "copied": "Kopierat!",
+    "showToday": "Visa idag",
+    "yes": "Ja",
+    "no": "Nej",
+    "expand": "Expandera",
+    "collapse": "Dölj"
   },
   "language": {
     "title": "Språk",
@@ -47,7 +54,21 @@
     "updating": "Uppdaterar...",
     "lastUpdatedRefreshing": "Senast uppdaterad {{time}} · Uppdaterar...",
     "handTestTitle": "Handtest på trottoaren",
-    "handTestBody": "Placera handryggen på trottoaren i 7 sekunder. Om det är för varmt för att hålla, är det för varmt för tassar."
+    "handTestBody": "Placera handryggen på trottoaren i 7 sekunder. Om det är för varmt för att hålla, är det för varmt för tassar.",
+    "addDogHint": "Lägg till din första hund",
+    "emptyDogsText": "Lägg till en hundprofil för personliga säkerhetsråd.",
+    "refreshing": "Uppdaterar…",
+    "updatedAt": "Uppdaterad {{time}}",
+    "lastUpdatedStale": "Senast uppdaterad {{time}} · Uppdaterar…",
+    "estSunnySurface": "Ber. solig {{surface}}:",
+    "estShadeGrass": "Ber. skugga/gräs:",
+    "tapSurfaceEstimate": "Tryck för att se hur yttemperaturer uppskattas",
+    "surfaceEstimateTitle": "Uppskattade yttemperaturer",
+    "surfaceEstimateSubtitle": "Screeningsverktyg — inte direkt mätning",
+    "handTestTitle7": "7-sekunders handtest",
+    "handTestBodyExtended": "Tryck handryggen mot trottoaren i 7 sekunder. Om det är för varmt för dig är det för varmt för tassar. Uppskattningar är screeningsverktyg — inte veterinärråd.",
+    "windUv": "Vind: {{wind}} km/h · UV {{uv}}",
+    "forecastTitle": "5-dagarsprognos"
   },
   "settings": {
     "title": "Inställningar",
@@ -613,5 +634,497 @@
     "useCaution": "Var försiktig",
     "notSafe": "Inte säkert att gå",
     "householdSummary": "{{safe}} säker · {{caution}} försiktighet · {{unsafe}} inte säker"
+  },
+  "surfaces": {
+    "asphalt": "asfalt",
+    "concrete": "betong",
+    "grass": "gräs"
+  },
+  "safety": {
+    "reasons": {
+      "hardSurfaceCaution": "Hårda ytor kan vara för varma — använd bara gräs och skugga",
+      "hardSurfaceUnsafe": "Hårda ytor är osäkra — undvik asfalt och betong",
+      "conditionsGood": "Förhållandena ser bra ut för {{dogName}} just nu.",
+      "conditionsGoodGrass": "Förhållandena ser bra ut för {{dogName}} — endast skuggigt gräs.",
+      "hardSurfacesPrefix": "Hårda ytor: {{reason}}",
+      "pavementTooHot": "Uppskattad {{surface}}: {{temp}} — för varmt för {{dogName}} ({{breed}})",
+      "heatstrokeRisk": "Känns som {{temp}} — värmeslagrisk; håll promenader under 10 minuter",
+      "grassWarmSun": "Gräs kan vara varmt i direkt sol ({{temp}}) — använd bara skuggigt gräs",
+      "pavementWarm": "Uppskattad {{surface}}: {{temp}} — gräs/skugga och korta promenader"
+    }
+  },
+  "heat": {
+    "level": {
+      "none": "Ingen värmevarning",
+      "watch": "Värmebevakning",
+      "warning": "Värmewarning",
+      "danger": "Värme fara"
+    },
+    "message": {
+      "comfortable": "Temperaturerna är behagliga för promenader.",
+      "watch": "Bara korta promenader; ta med vatten och undvik middagssol.",
+      "warning": "Begränsa motion och håll promenader korta. Brachycefala, äldre och valpar har ökad risk.",
+      "danger": "Undvik utomhusmotion; hög värmeslagrisk. Gå bara om nödvändigt, i skugga, med vatten."
+    },
+    "carWarning": "Lämna aldrig hundar i parkerade bilar. Även på milda dagar kan bilens interiör bli farligt varm på minuter.",
+    "carSafetyReminder": "Bilsäkerhetspåminnelse",
+    "heatstroke": {
+      "signs": [
+        "Överdriven flåsning eller andningssvårigheter",
+        "Mer dreglande än vanligt",
+        "Slöhet eller svaghet",
+        "Kräkning eller diarré",
+        "Kollaps eller medvetslöshet"
+      ],
+      "actions": [
+        "Flytta hunden till skugga eller aircondition direkt",
+        "Erbjud små mängder svalt (inte iskallt) vatten",
+        "Applicera svalt (inte kallt) vatten på tassar, mage och öron",
+        "Kontakta veterinären om symptomen kvarstår eller förvärras"
+      ]
+    },
+    "tapForDetails": "Tryck för värmesäkerhetsdetaljer",
+    "heatstrokeSignsTitle": "Tecken på värmeslag",
+    "whatToDoTitle": "Vad du ska göra",
+    "indoorSkipWalkTitle": "Inomhusaktiviteter om du skippar promenaden",
+    "indoorSkipWalkIntro": "Tryck på en aktivitet för en steg-för-steg-guide hemma.",
+    "indoorInsteadTitle": "Inomhusaktiviteter istället för promenad",
+    "indoorInsteadIntro": "När det är för varmt för säker promenad, tryck nedan för idéer och instruktioner.",
+    "parkedCarTitle": "Varning för parkerad bil",
+    "statsLine": "Luft {{air}} · Känns som {{feelsLike}}"
+  },
+  "winter": {
+    "title": "Vinterfaror",
+    "adviceTitle": "Råd om vinterfaror",
+    "tapForAdvice": "Tryck för fullständigt råd",
+    "ice": {
+      "possible": "Hala ytor möjliga — risk för halka och tassskador.",
+      "tip": "Överväg tasskydd och håll dig till röjda stigar."
+    },
+    "salt": {
+      "message": "Vägsalt och avsmältningsmedel kan finnas på trottoarer.",
+      "tip": "Skölj tassar efter promenader och undvik att slicka behandlade ytor."
+    },
+    "frostbite": {
+      "message": "Vindkyla känns som {{temp}} — köldskaderisk för exponerade tassar och öron.",
+      "tip": "Begränsa tid utomhus; tasskydd och jacka för tunn päls eller små hundar."
+    },
+    "freezingPrecip": {
+      "message": "Underkylt nederbörd — undvik hårda ytor.",
+      "tip": "Vänta på bättre förhållanden eller använd inomhusalternativ."
+    }
+  },
+  "walkWeather": {
+    "storm": {
+      "message": "Åska väntas",
+      "tip": "Undvik promenader — sök skydd tills stormen passerat."
+    },
+    "heavyRain": {
+      "message": "Kraftigt regn väntas",
+      "tip": "Bara korta toalettpauser; torka hunden noggrant efteråt."
+    },
+    "highWind": {
+      "message": "Kraftig vind ({{speed}} km/h)",
+      "tip": "Håll hundar i koppel; se upp för skräp och vindkyla."
+    },
+    "snow": {
+      "message": "{{condition}} väntas",
+      "tip": "Salt och is kan finnas — skölj tassar efter promenader."
+    }
+  },
+  "pavement": {
+    "severity": {
+      "dangerouslyHot": "farligt varmt",
+      "tooHot": "för varmt"
+    },
+    "sunWarning": "Lufttemperaturen är {{airTemp}}, men direkt sol innebär att {{surface}} kan vara {{severity}} för tassar (~{{surfaceTemp}}).",
+    "bannerTitle": "Direkt sol — varm trottoar",
+    "bannerHint": "Håll dig till gräs eller skuggiga stigar, eller gå när UV är lägre. Använd 7-sekunders handtest före hårda ytor."
+  },
+  "walkWindows": {
+    "title": "Bästa promenadfönster",
+    "subtitle": "Rekommenderade tider nästa 12–24 timmar",
+    "noDogsNotice": "Lägg till hundprofiler för personliga promenadfönster.",
+    "peakHeatTitle": "Förväntad värmetopp",
+    "noWindows": "Inga lämpliga promenadfönster hittades nästa 24 timmar.",
+    "hourlyTitle": "Nästa 24 timmar",
+    "hourlySubtitle": "Grön = säker · Gul = försiktig · Röd = inte säker",
+    "period": {
+      "morning": "Morgon",
+      "afternoon": "Eftermiddag",
+      "evening": "Kväll",
+      "night": "Natt"
+    },
+    "reason": {
+      "safeCold": "{{period}} — säkert att gå (~{{temp}})",
+      "safeCool": "{{period}} sval period (~{{temp}}) — bästa förhållanden för dina hundar",
+      "caution": "{{period}} svalare period (~{{temp}}) — kortare promenader, skugga och vatten",
+      "risky": "{{period}} fönster (~{{temp}}) — viss risk kvar, var extra försiktig",
+      "allDaySafe": "Säkert att gå när som helst idag (~{{temp}})"
+    }
+  },
+  "notifications": {
+    "banner": {
+      "safe": "Bra förhållanden för promenad",
+      "caution": "Var försiktig när du går med din hund",
+      "unsafe": "Gå inte — värmevarning"
+    },
+    "weatherLine": "{{temp}} · Känns som {{feelsLike}}",
+    "morningSummary": {
+      "title": "DogSafe morgonsammanfattning",
+      "verdictNow": "{{verdict}} just nu",
+      "bestWindow": "Bästa promenadfönster: {{window}}",
+      "peakHeat": "Värmetopp runt {{time}}"
+    },
+    "afternoonCheck": {
+      "title": "DogSafe eftermiddagskoll",
+      "bestWindow": "Bästa promenadfönster idag: {{window}}",
+      "tapHourly": "Tryck för timschema"
+    },
+    "saferWindow": {
+      "title": "Säkrare promenadfönster på väg",
+      "expected": "Bra förhållanden förväntas {{window}}",
+      "tapWalkTimes": "Tryck för att se tider"
+    },
+    "heatRising": {
+      "title": "Värme stiger snart",
+      "expected": "Hög värme förväntas runt {{time}}",
+      "planEarlier": "Planera en tidigare promenad om du kan"
+    },
+    "conditionChanged": {
+      "title": "Promenadförhållanden ändrade",
+      "now": "Nu {{verdict}}",
+      "tapWalkTimes": "Tryck för dagens tider"
+    },
+    "heatAlert": {
+      "unsafeBody": "Hög värme — begränsa tid utomhus och håll hunden sval.",
+      "tapSaferWindows": "Tryck för säkrare fönster"
+    }
+  },
+  "weather": {
+    "tomorrow": "Imorgon",
+    "codes": {
+      "clear": "Klart",
+      "cloudy": "Molnigt",
+      "fog": "Dimma",
+      "drizzle": "Duggregn",
+      "rain": "Regn",
+      "snow": "Snö",
+      "showers": "Skurar",
+      "snowShowers": "Snöbyar",
+      "thunderstorm": "Åska",
+      "unknown": "Okänt"
+    }
+  },
+  "advice": {
+    "whyThisRating": "Varför detta betyg",
+    "whatYouShouldDo": "Vad du bör göra",
+    "indoorInsteadTitle": "Inomhusaktiviteter istället för promenad",
+    "indoorInsteadColdBody": "När det är för kallt eller isigt ute, tryck nedan för en steg-för-steg-guide.",
+    "indoorInsteadHotBody": "När det är för varmt för säkra tasspromenader, tryck nedan för en guide.",
+    "indoorTitle": "Inomhusaktiviteter",
+    "indoorDefaultBody": "Tryck nedan för steg-för-steg berikningsidéer hemma.",
+    "indoorRiskyBody": "När utomhusförhållanden är riskabla, tryck nedan för en steg-för-steg-guide.",
+    "unsafeHotBody": "Förhållandena är inte säkra för normala promenader. Skydda hunden från värme och varma ytor.",
+    "unsafeColdBody": "Förhållandena är inte säkra för normala promenader. Skydda hunden från kyla, is och behandlade ytor.",
+    "unsafeGenericBody": "Förhållandena är inte säkra för en normal promenad just nu.",
+    "surfaceEstimateTitle": "Hur vi uppskattar yttemperatur",
+    "pavementExplanation": "DogSafe mäter inte trottoaren direkt. Vi uppskattar yttemperatur från live väderdata — lufttemperatur, UV-index, molnighet, vind, tid på dygnet och vald yttyp (asfalt, betong eller gräs). Solig asfalt absorberar mest värme; gräs och skugga förblir svalare. Dessa siffror är bara screeningsverktyg. Använd alltid 7-sekunders handtest på den faktiska ytan före promenad.",
+    "estimatedSurfaceTitle": "Uppskattade yttemperaturer",
+    "beforeYouWalk": "Innan du går",
+    "beforeYouWalkItems": [
+      "Tryck handryggen mot trottoaren i 7 sekunder",
+      "Om det är obekvämt för dig är det för varmt för tassar",
+      "Föredra gräs, skugga och promenader tidigt på morgonen eller kvällen i värme",
+      "Dessa uppskattningar ersätter inte kontroll av den faktiska ytan"
+    ],
+    "aboutSurfaceTitle": "Om {{surface}}-ytor",
+    "aboutSurface": {
+      "grass": "Gräs förblir svalare än hårda ytor men kan värmas i direkt sol. Skuggigt gräs är oftast det säkraste valet i värme.",
+      "concrete": "Betong värms mindre än asfalt men kan fortfarande bränna tassar på varma soliga dagar.",
+      "asphalt": "Asfalt absorberar mest värme och kan ligga långt över lufttemperaturen i direkt sol."
+    },
+    "cautionWalkTips": [
+      "Gå tidigt på morgonen eller sent på kvällen när ytor är svalare",
+      "Håll dig till gräs, jordstigar eller skuggiga rutter — undvik varm asfalt",
+      "Ta med vatten och ta pauser i skuggan",
+      "Håll promenader korta (5–15 minuter beroende på hund)",
+      "Kontrollera tassar under och efter promenaden",
+      "Se efter kraftig flåsning, saktare tempo eller sökande efter skugga"
+    ],
+    "unsafeWalkTips": [
+      "Skippa promenaden om inte nödvändigt (t.ex. bara toalettpaus)",
+      "Om du måste ut, stanna på gräs max 2–3 minuter",
+      "Gå aldrig på varm asfalt, betong eller sand i dessa förhållanden",
+      "Håll hunden inomhus med aircondition eller svalt, skuggigt rum",
+      "Erbjud friskt vatten och övervaka tecken på värme- eller kylstress",
+      "Kolla fliken Promenadtider för säkrare fönster senare idag"
+    ],
+    "coldWalkTips": [
+      "Väl passande jacka för tunn päls, små eller äldre hundar",
+      "Överväg tasskydd mot is, salt och grus",
+      "Kortare promenader; se efter lyfta tassar eller skakning",
+      "Skölj och torka tassar om salt eller avsmältning kan finnas",
+      "Undvik isiga stigar — håll dig till röjda, saltade rutter",
+      "Torka hunden noggrant när ni kommer in"
+    ],
+    "tapForAdvice": "Tryck för råd om vad du ska göra",
+    "tapForAdviceAndActivities": "Tryck för råd och alternativa aktiviteter",
+    "householdAdviceSubtitle": "Råd för ditt hushåll",
+    "householdCautionSubtitle": "Kontrollera detaljer — bara skuggigt gräs om varmt; undvik asfalt, betong och direkt sol",
+    "householdSummarySubtitle": "Hushållssammanfattning för alla sparade hundar"
+  },
+  "verdictCard": {
+    "accessibilityAdvice": "{{name}}: {{verdict}}. Tryck för råd."
+  },
+  "indoorActivities": {
+    "sectionTitle": "Inomhusaktiviteter",
+    "sectionHotTitle": "Inomhusaktiviteter istället för promenad",
+    "sectionColdTitle": "Inomhusaktiviteter istället för promenad",
+    "sectionDefaultTitle": "Inomhusaktiviteter",
+    "tapIntro": "Tryck på en aktivitet för en steg-för-steg-guide hemma.",
+    "cardAccessibility": "{{title}}. {{summary}}. Tryck för guide.",
+    "scent-games": {
+      "title": "Doftlekar",
+      "summary": "Göm godis i ett rum för nosarbete",
+      "description": "Doftlekar använder hundens naturliga nosinstinkt för att trötta ut den mentalt. Några minuters nosarbete kan vara lika ansträngande som en kort promenad.",
+      "steps": [
+        "Börja i ett rum med hunden på annan plats eller i stå.",
+        "Göm 5–10 små godisbitar på enkla ställen — stolsben, bakom dörr, under mugg.",
+        "Säg «sök» och låt hunden leta. Beröm varje fynd.",
+        "Gör gömställen svårare: under kuddar, i lådor eller på olika nivåer.",
+        "Håll passen till 5–10 minuter så hunden förblir engagerad utan frustration."
+      ]
+    },
+    "training": {
+      "title": "Träningspass",
+      "summary": "Kort trick- eller lydnadsträning i svalt rum",
+      "description": "Träning förbränner mental energi och stärker ert band. Korta, positiva pass fungerar bäst — särskilt när utomhusmotion är begränsad.",
+      "steps": [
+        "Välj ett eller två kommando: sitt, ligg, stanna, släpp eller ett roligt trick som snurr eller tass.",
+        "Använd små godisbitar och håll passen till 3–5 minuter.",
+        "Belöna direkt när hunden gör rätt — timing är viktigare än mängden godis.",
+        "Avsluta med en framgång så hunden vill leka igen nästa gång.",
+        "I varmt väder, träna i det kallaste rummet med vatten nära."
+      ]
+    },
+    "frozen-kong": {
+      "title": "Fryst Kong",
+      "summary": "Fylld, fryst matleksak för långvarig berikning",
+      "description": "En Kong eller liknande fylld med våtfoder och fryst ger hunden en lugnande, svalkande aktivitet inomhus.",
+      "steps": [
+        "Fyll en Kong med våtfoder, naturell yoghurt eller mosad banan (kontrollera att det är säkert).",
+        "Proppa den lilla änden med jordnötssmör (xylitfritt) eller mjuk ost vid behov.",
+        "Frys i 2–4 timmar eller över natten.",
+        "Ge den på matta eller handduk på sval plats — kan bli kladdigt när den tinat.",
+        "Övervaka de första gångerna för säker tuggning."
+      ]
+    },
+    "snuffle-mat": {
+      "title": "Snuffelmatta",
+      "summary": "Tygmatta med gömda godisbitar",
+      "description": "En snuffelmatta har fleecestrips där du gömmer foder eller godis. Hundar nosar och foragerar — utmärkt berikning med låg belastning.",
+      "steps": [
+        "Strö torra godisbitar eller foder i mattans veck.",
+        "Lägg mattan på golvet och låt hunden hitta varje bit.",
+        "Ingen matta? Använd handduk vikt i lager med godis inuti.",
+        "Börja enkelt och gräv ner godis djupare allt eftersom den lär sig.",
+        "Tvätta mattan regelbundet och justera portionen så du inte övermatar."
+      ]
+    },
+    "indoor-fetch": {
+      "title": "Inomhus-apport",
+      "summary": "Mjuk apport på halksäkert golv",
+      "description": "Ett mjukt apportspel i hall eller stort rum låter aktiva hundar bränna energi utan att gå ut. Använd mjuka leksaker för att skydda golv och möbler.",
+      "steps": [
+        "Rensa bort ömtåligt och välj hall eller rum med grepp (undvik hala klinker).",
+        "Använd mjuk boll eller gosedjur — inget hårt eller som studsar på väggar.",
+        "Håll kast låga och korta; 5–10 kast räcker ofta.",
+        "Stoppa om hunden blir för upphetsad eller flåsar tungt — särskilt i värme.",
+        "Blanda med sitt eller släpp före varje kast för extra mental träning."
+      ]
+    },
+    "chew-time": {
+      "title": "Tuggtid",
+      "summary": "Säker, lagom stor tuggleksak",
+      "description": "Tuggning är naturlig stresslindring. En lämplig tuggleksak håller hunden lugn när promenader inte är möjliga.",
+      "steps": [
+        "Välj tuggleksak i hundens storlek — tillräckligt stor för att inte sväljas helt.",
+        "Alternativ: gummileksak, tuggbara dentalgodis eller fyllda ben (fråga veterinären).",
+        "Ge den på lugn plats på säng eller matta.",
+        "Övervaka och ta bort om bitar lossnar eller den blir liten nog att svälja.",
+        "Begränsa tiden om hunden tuggar aggressivt för att skydda tänderna."
+      ]
+    },
+    "grooming-bonding": {
+      "title": "Pälsvård och närhet",
+      "summary": "Borstning, massage eller lugn tid tillsammans",
+      "description": "Lugn pälsvård och mjuk massage minskar stress och bygger förtroende. Idealiskt när hunden behöver hålla sig sval eller varm inomhus.",
+      "steps": [
+        "Sitt med hunden i ett bekvämt, lugnt utrymme.",
+        "Borsta i pälsriktningen med borste som passar pälsen.",
+        "Kontrollera öron, tassar och päls under vården.",
+        "Prova långsamma strykningar över axlar och bröst — många hundar tycker det är avslappnande.",
+        "Håll passen korta med mjuka beröm; sluta om hunden går iväg."
+      ]
+    },
+    "dig-box": {
+      "title": "Grävlåda",
+      "summary": "Kartonglåda fylld med gömda godisbitar",
+      "description": "En DIY-grävlåda låter hundar gräva och söka säkert inomhus — användbart för grävande raser utan att förstöra trädgården.",
+      "steps": [
+        "Använd en grund kartonglåda eller plastbricka.",
+        "Fyll med kramigt papper, gamla handdukar eller torra löv (om säkert och rent).",
+        "Göm godis i lagren.",
+        "Låt hunden gräva och nosar — övervaka så den inte äter papper.",
+        "Kasta blött eller rivet material och gör en ny låda nästa gång."
+      ]
+    },
+    "hide-and-seek": {
+      "title": "Kurragömma",
+      "summary": "Kalla på hunden mellan rum",
+      "description": "Kurragömma uppmuntrar hunden att använda öron och nos för att hitta dig. Enkelt, gratis och fungerar bra i kallt eller blött väder.",
+      "steps": [
+        "Låt någon hålla hunden eller be om stanna om den kan det.",
+        "Göm dig i annat rum, bakom dörr eller under filt.",
+        "Ropa namnet en gång med glad, entusiastisk röst.",
+        "Fira stort när den hittar dig med godis eller beröm.",
+        "Öka svårigheten gradvis — göm dig längre bort eller mindre uppenbart."
+      ]
+    },
+    "food-puzzles": {
+      "title": "Matpussel",
+      "summary": "Godisbollar och pusselmatare",
+      "description": "Pussel får hunden arbeta för mat, saktar ner ätandet och ger mental stimulering utan utomhusutrymme.",
+      "steps": [
+        "Fyll godisboll, pussel eller muffinsform (med tennisbollar över koppar) med foder.",
+        "Visa hur det fungerar — rulla bollen eller lyft en kopp.",
+        "Låt den lösa problemet. Börja enkelt så den inte ger upp.",
+        "Använd del av normala måltiden så du inte lägger till extra kalorier.",
+        "Övervaka första gången så den inte tuggar själva pusslet."
+      ]
+    },
+    "obstacle-course": {
+      "title": "Inomhus hinderbana",
+      "summary": "Kuddar, lådor och tunnlar för lätt motion",
+      "description": "En hemmagjord hinderbana ger fysisk och mental motion inomhus när isiga stigar eller kall vind gör promenader riskabla.",
+      "steps": [
+        "Ställ kuddar att kliva över, kvast över två stolar att krypa under och lådtunnel.",
+        "Locka igenom med godis — gå långsamt först.",
+        "Belöna varje hinder separat innan du kedjar ihop dem.",
+        "Håll hopp låga; undvik hala ytor och vassa hörn.",
+        "5–10 minuter räcker för de flesta hundar."
+      ]
+    },
+    "tug-indoor": {
+      "title": "Inomhus-tug",
+      "summary": "Dragkamp med regler i säkert utrymme",
+      "description": "Tug är ett energirikt inomhusspel med tydliga regler: hunden släpper på kommando och spelet stoppar om tänder rör hud.",
+      "steps": [
+        "Använd dedikerad tugleksak — inte strumpor eller kläder.",
+        "Lek i rum med utrymme och bra fotfäste.",
+        "Lär «släpp» före intensiv lek — byt mot godis vid behov.",
+        "Håll passen korta (2–3 min) och avsluta medan hunden fortfarande vill mer.",
+        "Hoppa över tug om hunden vaktar leksaker; prova apport eller pussel."
+      ]
+    },
+    "collapsedHint": "{{count}} idéer — tryck för att bläddra bland inomhusaktiviteter"
+  },
+  "dogs": {
+    "title": "Dina hundar",
+    "emptyTitle": "Inga hundar än",
+    "emptyText": "Lägg till profiler för varje hund i hushållet.",
+    "addDog": "+ Lägg till hund",
+    "edit": "Redigera",
+    "removeTitle": "Ta bort hund?",
+    "removeMessage": "Ta bort {{name}} från hushållet?",
+    "removeFailedTitle": "Kunde inte ta bort hund",
+    "removeFailedMessage": "Försök igen.",
+    "newDog": "Ny hund",
+    "editDog": "Redigera hund",
+    "form": {
+      "name": "Namn",
+      "namePlaceholder": "Hundens namn",
+      "breed": "Ras",
+      "breedPlaceholder": "Sök raser",
+      "size": "Storlek",
+      "age": "Ålder",
+      "traits": "Anpassade egenskaper",
+      "brachycephalic": "Platt ansikte (brachycefal)",
+      "doubleCoat": "Dubbel päls",
+      "thinCoat": "Tunn päls",
+      "photo": "Foto",
+      "addPhoto": "Lägg till foto",
+      "removePhoto": "Ta bort foto",
+      "save": "Spara ändringar",
+      "deleteDog": "Ta bort hund",
+      "mixedBreed": "Blandras",
+      "changePhoto": "Byt foto",
+      "breedTraits": "Rasdrag",
+      "flatFace": "Platt nos",
+      "customTraits": "Egna drag",
+      "doubleCoatTrait": "Dubbel päls",
+      "thinCoatTrait": "Tunn päls",
+      "saveChanges": "Spara ändringar",
+      "addDogSubmit": "Lägg till hund"
+    }
+  },
+  "log": {
+    "subtitle": "Spåra promenader, aktiviteter och anteckningar för dina hundar.",
+    "logWalk": "Logga promenad",
+    "walkLogged": "Promenad loggad",
+    "deleteTitle": "Ta bort post?",
+    "deleteMessage": "Detta kan inte ångras.",
+    "tapNotes": "Tryck för att lägga till anteckningar",
+    "emptyDay": "Inget loggat {{day}}. Tryck på en markerad dag i kalendern eller logga en promenad ovan.",
+    "emptyAll": "Inga promenader eller aktiviteter loggade än. Tryck ovan efter en bra promenad.",
+    "walkNotes": "Promenadanteckningar",
+    "activityNotes": "Aktivitetsanteckningar",
+    "notesPlaceholder": "Hur gick det? Rutt, beteende, tasskontroll…",
+    "deleteEntry": "Ta bort post"
+  },
+  "streak": {
+    "niceOne": "Bra jobbat!",
+    "walkLogged": "Promenad loggad!",
+    "activityLogged": "Aktivitet loggad!",
+    "dayStreak": "1-dagars svit",
+    "daysStreak": "{{count}}-dagars svit",
+    "welcomeBack": "Välkommen tillbaka!"
+  },
+  "breeds": {
+    "unknown": "Okänd ras",
+    "ageGroup": {
+      "puppy": "Valp",
+      "adult": "Vuxen",
+      "senior": "Senior"
+    },
+    "size": {
+      "small": "Liten",
+      "medium": "Medel",
+      "large": "Stor"
+    }
+  },
+  "errors": {
+    "loadWeather": "Kunde inte ladda väderdata",
+    "locationPermission": "Platstillstånd nekat",
+    "detectLocation": "Kunde inte hitta din plats",
+    "weatherApi": "Väder-API-fel ({{status}})"
+  },
+  "location": {
+    "current": "Nuvarande plats"
+  },
+  "widget": {
+    "loadingWeather": "Laddar väder…",
+    "checkWalkTimes": "Kolla promenadtider",
+    "openToRefresh": "Öppna DogSafe för att uppdatera",
+    "walkWindowAvailable": "Promenadfönster tillgängligt",
+    "yourArea": "Ditt område"
+  },
+  "calendar": {
+    "prevMonth": "Föregående månad",
+    "nextMonth": "Nästa månad"
+  },
+  "components": {
+    "expoCompat": "Körs i webbläsaren (SDK {{sdk}}). Använd Expo Go på telefonen för GPS och notiser."
   }
 }

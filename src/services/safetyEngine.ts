@@ -18,6 +18,11 @@ import {
 } from '@/src/services/pavement';
 import { assessWinterHazards } from '@/src/services/winterHazards';
 import { formatTemperature } from '@/src/utils/temperature';
+import {
+  filterSummaryReasons,
+  markPositiveReason,
+  tr,
+} from '@/src/i18n/translate';
 
 export interface SafetyEvaluationOptions {
   useLiveHour?: boolean;
@@ -30,10 +35,9 @@ const VERDICT_ORDER: Verdict[] = ['safe', 'caution', 'unsafe'];
 const GRASS_ONLY_AMBIENT_CAUTION = 22;
 const GRASS_ONLY_AMBIENT_STRONG = 26;
 
-const HARD_SURFACE_CAUTION_MESSAGE =
-  'Walk only on shaded grass — avoid tarmac, concrete, and direct sun on paws';
-const HARD_SURFACE_UNSAFE_MESSAGE =
-  'Hard surfaces (tarmac/concrete) are not safe — shaded grass only, keep walks very short';
+function surfaceLabel(surfaceType: SurfaceType): string {
+  return tr(`surfaces.${surfaceType}`);
+}
 
 function worstVerdict(a: Verdict, b: Verdict): Verdict {
   return VERDICT_ORDER.indexOf(a) >= VERDICT_ORDER.indexOf(b) ? a : b;
@@ -44,7 +48,7 @@ function isGrassOnlySurfaces(surfaceTypes: SurfaceType[]): boolean {
 }
 
 function filterPositiveReasons(reasons: string[]): string[] {
-  return reasons.filter((reason) => !reason.startsWith('Conditions look good'));
+  return filterSummaryReasons(reasons);
 }
 
 function applyGrassOnlyAmbientCap(
@@ -59,14 +63,18 @@ function applyGrassOnlyAmbientCap(
 
   if (heatTemp >= GRASS_ONLY_AMBIENT_STRONG && verdict !== 'unsafe') {
     verdict = worstVerdict(verdict, 'caution');
-    reasons.unshift(HARD_SURFACE_CAUTION_MESSAGE);
+    reasons.unshift(tr('safety.reasons.hardSurfaceCaution'));
   } else if (verdict === 'safe') {
     verdict = 'caution';
-    reasons.unshift(HARD_SURFACE_CAUTION_MESSAGE);
+    reasons.unshift(tr('safety.reasons.hardSurfaceCaution'));
   }
 
   if (reasons.length === 0) {
-    reasons.push(`Conditions look good for ${result.dog.name} on shaded grass only.`);
+    reasons.push(
+      markPositiveReason(
+        tr('safety.reasons.conditionsGoodGrass', { dogName: result.dog.name }),
+      ),
+    );
   }
 
   return { ...result, verdict, reasons };
@@ -81,22 +89,26 @@ function mergeGrassWithHardSurfaceReference(
 
   if (hardResult.verdict === 'unsafe' && grassResult.verdict === 'safe') {
     verdict = 'caution';
-    reasons.unshift(HARD_SURFACE_UNSAFE_MESSAGE);
+    reasons.unshift(tr('safety.reasons.hardSurfaceUnsafe'));
   } else if (hardResult.verdict === 'caution' && grassResult.verdict === 'safe') {
     verdict = 'caution';
-    reasons.unshift(HARD_SURFACE_CAUTION_MESSAGE);
+    reasons.unshift(tr('safety.reasons.hardSurfaceCaution'));
   } else {
     verdict = worstVerdict(grassResult.verdict, hardResult.verdict);
     if (hardResult.verdict !== 'safe' && grassResult.verdict === 'safe') {
       const hardReasons = filterPositiveReasons(hardResult.reasons);
       if (hardReasons.length > 0) {
-        reasons.unshift(`Hard surfaces: ${hardReasons[0]}`);
+        reasons.unshift(tr('safety.reasons.hardSurfacesPrefix', { reason: hardReasons[0] }));
       }
     }
   }
 
   if (reasons.length === 0) {
-    reasons.push(`Conditions look good for ${grassResult.dog.name} right now.`);
+    reasons.push(
+      markPositiveReason(
+        tr('safety.reasons.conditionsGood', { dogName: grassResult.dog.name }),
+      ),
+    );
   }
 
   return {
@@ -151,14 +163,21 @@ export function evaluateDogSafety(
   if (pavementRisk === 'unsafe') {
     verdict = 'unsafe';
     reasons.push(
-      `Estimated ${surfaceType}: ${fmt(surfaceTemp)} — too hot for ${dog.name} (${getDogDisplayBreed(dog)})`,
+      tr('safety.reasons.pavementTooHot', {
+        surface: surfaceLabel(surfaceType),
+        temp: fmt(surfaceTemp),
+        dogName: dog.name,
+        breed: getDogDisplayBreed(dog),
+      }),
     );
   }
 
   if (heat.level === 'danger') {
     verdict = 'unsafe';
     reasons.push(
-      `Feels like ${fmt(conditions.apparentTemperature)} — heatstroke risk; keep walks under 10 minutes`,
+      tr('safety.reasons.heatstrokeRisk', {
+        temp: fmt(conditions.apparentTemperature),
+      }),
     );
   }
 
@@ -166,8 +185,11 @@ export function evaluateDogSafety(
     verdict = 'caution';
     reasons.push(
       surfaceType === 'grass'
-        ? `Grass may be warm in direct sun (${fmt(surfaceTemp)}) — use shaded grass only`
-        : `Estimated ${surfaceType}: ${fmt(surfaceTemp)} — use grass/shade and keep walks short`,
+        ? tr('safety.reasons.grassWarmSun', { temp: fmt(surfaceTemp) })
+        : tr('safety.reasons.pavementWarm', {
+            surface: surfaceLabel(surfaceType),
+            temp: fmt(surfaceTemp),
+          }),
     );
   }
 
@@ -192,7 +214,9 @@ export function evaluateDogSafety(
   }
 
   if (reasons.length === 0) {
-    reasons.push(`Conditions look good for ${dog.name} right now.`);
+    reasons.push(
+      markPositiveReason(tr('safety.reasons.conditionsGood', { dogName: dog.name })),
+    );
   }
 
   let result: DogSafetyResult = {
@@ -300,11 +324,11 @@ export function evaluateHouseholdSafetyForSurfaces(
 export function verdictLabel(verdict: Verdict): string {
   switch (verdict) {
     case 'safe':
-      return 'Safe to Walk';
+      return tr('verdict.safeToWalk');
     case 'caution':
-      return 'Use Caution';
+      return tr('verdict.useCaution');
     default:
-      return 'Not Safe to Walk';
+      return tr('verdict.notSafe');
   }
 }
 
@@ -335,13 +359,13 @@ export function heatLevelColor(level: HeatLevel): string {
 export function heatLevelLabel(level: HeatLevel): string {
   switch (level) {
     case 'watch':
-      return 'Heat Watch';
+      return tr('heat.level.watch');
     case 'warning':
-      return 'Heat Warning';
+      return tr('heat.level.warning');
     case 'danger':
-      return 'Heat Danger';
+      return tr('heat.level.danger');
     default:
-      return 'No Heat Alert';
+      return tr('heat.level.none');
   }
 }
 

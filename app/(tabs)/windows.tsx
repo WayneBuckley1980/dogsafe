@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useApp } from '@/src/context/AppContext';
 import { WalkWindowTimeline } from '@/src/components/WalkWindowTimeline';
@@ -8,6 +9,7 @@ import { formatTimeOptions } from '@/src/utils/timeFormat';
 import { findPeakHeatHour, getHourlyVerdictSlots } from '@/src/services/walkWindows';
 
 export default function WalkWindowsScreen() {
+  const { t } = useTranslation();
   const { walkWindows, weather, dogs, settings, walkWeatherAlerts } = useApp();
   const timeOptions = formatTimeOptions(settings.timeFormat);
   const peakHeat = weather ? findPeakHeatHour(weather.hourly) : null;
@@ -25,12 +27,12 @@ export default function WalkWindowsScreen() {
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Best Walk Windows</Text>
-      <Text style={styles.subtitle}>Recommended times for the next 12–24 hours</Text>
+      <Text style={styles.title}>{t('walkWindows.title')}</Text>
+      <Text style={styles.subtitle}>{t('walkWindows.subtitle')}</Text>
 
       {dogs.length === 0 && (
         <View style={styles.notice}>
-          <Text style={styles.noticeText}>Add dog profiles to get personalized walk windows.</Text>
+          <Text style={styles.noticeText}>{t('walkWindows.noDogsNotice')}</Text>
         </View>
       )}
 
@@ -38,7 +40,7 @@ export default function WalkWindowsScreen() {
 
       {peakHeat && (
         <View style={styles.peakHeat}>
-          <Text style={styles.peakHeatTitle}>Expected peak heat</Text>
+          <Text style={styles.peakHeatTitle}>{t('walkWindows.peakHeatTitle')}</Text>
           <Text style={styles.peakHeatTime}>
             {formatTime(peakHeat, weather?.location.timezone, timeOptions)}
           </Text>

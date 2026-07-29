@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
+import { getIntlLocale } from '@/src/i18n/locale';
+import { tr } from '@/src/i18n/translate';
 import { verdictLabel } from '@/src/services/safetyEngine';
 import { formatTemperature } from '@/src/utils/temperature';
 import type { DogProfile, TemperatureUnit } from '@/src/types/dog';
@@ -36,9 +38,9 @@ function getWidget() {
   };
 }
 
-function formatWalkWindowLabel(window: WalkWindow | null | undefined, timezone?: string, hour12?: boolean): string {
-  if (!window) return 'Check Walk Times';
-  return window.label || 'Walk window available';
+function formatWalkWindowLabel(window: WalkWindow | null | undefined): string {
+  if (!window) return tr('widget.checkWalkTimes');
+  return window.label || tr('widget.walkWindowAvailable');
 }
 
 function joinWidgetPath(directory: string, filename: string): string {
@@ -76,25 +78,25 @@ function toSnapshot(input: SafetyWidgetInput, dogPhotoPath: string): SafetyWidge
     verdict: input.verdict,
     verdictLabel: verdictLabel(input.verdict),
     temperature: formatTemperature(input.temperature, input.temperatureUnit),
-    locationName: input.locationName ?? 'Your area',
-    walkTimeLabel: formatWalkWindowLabel(input.walkWindow, input.timezone, input.hour12),
+    locationName: input.locationName ?? tr('widget.yourArea'),
+    walkTimeLabel: formatWalkWindowLabel(input.walkWindow),
     dogPhotoPath,
     dogName: input.primaryDog?.name ?? '',
   };
 }
 
 /** Placeholder shown until weather/safety data is available. */
-export function syncSafetyWidgetPlaceholder(message = 'Open DogSafe to refresh'): void {
+export function syncSafetyWidgetPlaceholder(message?: string): void {
   if (Platform.OS !== 'ios') return;
 
   try {
     const widget = getWidget();
     widget.updateSnapshot({
       verdict: 'caution',
-      verdictLabel: 'DogSafe',
+      verdictLabel: tr('home.title'),
       temperature: '—',
-      locationName: message,
-      walkTimeLabel: 'Loading…',
+      locationName: message ?? tr('widget.openToRefresh'),
+      walkTimeLabel: tr('widget.loadingWeather'),
       dogPhotoPath: '',
       dogName: '',
     });

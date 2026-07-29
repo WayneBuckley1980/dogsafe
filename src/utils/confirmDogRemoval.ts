@@ -1,13 +1,14 @@
 import { Alert } from 'react-native';
+import i18n from '@/src/i18n/instance';
 
 export function confirmDogRemoval(dogName: string): Promise<boolean> {
   return new Promise((resolve) => {
     Alert.alert(
-      'Remove dog?',
-      `Remove ${dogName} from your household? This cannot be undone.`,
+      i18n.t('dogs.removeTitle'),
+      i18n.t('dogs.removeMessage', { name: dogName }),
       [
-        { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
-        { text: 'Remove', style: 'destructive', onPress: () => resolve(true) },
+        { text: i18n.t('common.cancel'), style: 'cancel', onPress: () => resolve(false) },
+        { text: i18n.t('common.remove'), style: 'destructive', onPress: () => resolve(true) },
       ],
       { cancelable: true, onDismiss: () => resolve(false) },
     );

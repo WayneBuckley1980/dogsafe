@@ -13,6 +13,8 @@ import type { AppSettings, DogProfile, SurfaceType } from '@/src/types/dog';
 import { DEFAULT_SETTINGS } from '@/src/types/dog';
 import { syncVaccinationReminders } from '@/src/services/vaccinationReminders';
 import { changeAppLanguage, initI18n } from '@/src/i18n';
+import i18n from '@/src/i18n';
+import { tr } from '@/src/i18n/translate';
 import { trackAppOpen, maybeRequestAppReview } from '@/src/services/appReview';
 import type { GeoLocation, WeatherSnapshot } from '@/src/types/weather';
 import type { HouseholdSafetyResult, WalkWindow } from '@/src/types/safety';
@@ -116,12 +118,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [showStreakCelebration, setShowStreakCelebration] = useState(false);
   const [welcomeStreakDays, setWelcomeStreakDays] = useState(0);
   const [showHappyDog, setShowHappyDog] = useState(false);
-  const [happyDogMessage, setHappyDogMessage] = useState('Nice one!');
+  const [happyDogMessage, setHappyDogMessage] = useState(() => tr('streak.niceOne'));
+  const [language, setLanguage] = useState(i18n.language);
   const welcomeStreakDaysRef = useRef(0);
 
   useEffect(() => {
     welcomeStreakDaysRef.current = welcomeStreakDays;
   }, [welcomeStreakDays]);
+
+  useEffect(() => {
+    const onLanguageChanged = (lng: string) => setLanguage(lng);
+    i18n.on('languageChanged', onLanguageChanged);
+    return () => {
+      i18n.off('languageChanged', onLanguageChanged);
+    };
+  }, []);
 
   const dismissPawBurst = useCallback(() => {
     setShowPawBurst(false);
@@ -176,7 +187,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const logWalk = useCallback(async (entry: Omit<WalkLogEntry, 'id' | 'loggedAt'>) => {
     await addWalkLog({ ...entry, loggedAt: new Date().toISOString() });
     await refreshWalkLogs();
-    setHappyDogMessage('Walk logged!');
+    setHappyDogMessage(tr('streak.walkLogged'));
     setShowHappyDog(true);
     void maybeRequestAppReview('walk_logged');
   }, [refreshWalkLogs]);
@@ -188,7 +199,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       loggedAt: new Date().toISOString(),
     });
     await refreshWalkLogs();
-    setHappyDogMessage('Activity logged!');
+    setHappyDogMessage(tr('streak.activityLogged'));
     setShowHappyDog(true);
   }, [refreshWalkLogs]);
 
@@ -241,7 +252,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
     } catch (err) {
       if (!silent || isInitialLoad) {
-        setError(err instanceof Error ? err.message : 'Failed to load weather');
+        setError(err instanceof Error ? err.message : tr('errors.loadWeather'));
       }
     } finally {
       if (isInitialLoad) {
@@ -262,7 +273,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
-        throw new Error('Location permission denied. Search for your city instead.');
+        throw new Error(tr('errors.locationPermission'));
       }
 
       const position = await Location.getCurrentPositionAsync({});
@@ -271,7 +282,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         longitude: position.coords.longitude,
       });
 
-      const name = [place?.city, place?.region].filter(Boolean).join(', ') || 'Current location';
+      const name = [place?.city, place?.region].filter(Boolean).join(', ') || tr('location.current');
       const nextLocation: GeoLocation = {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
@@ -281,7 +292,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       };
       await setLocation(nextLocation);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not detect location');
+      setError(err instanceof Error ? err.message : tr('errors.detectLocation'));
       setLoading(false);
     }
   }, [setLocation]);
@@ -333,7 +344,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await refreshWalkLogs();
       await applyDailyOpen(storedLocation?.timezone);
       await registerBackgroundWeatherFetch();
-      syncSafetyWidgetPlaceholder('Loading weather…');
+      syncSafetyWidgetPlaceholder(tr('widget.loadingWeather'));
       await syncVaccinationReminders(
         storedSettings.vaccinations,
         storedSettings.notificationsEnabled,
@@ -410,7 +421,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       weather.location.timezone,
       { useLiveHour: true, temperatureUnit: settings.temperatureUnit },
     );
-  }, [dogs, weather, settings.enabledSurfaces, settings.temperatureUnit, liveHourTick]);
+  }, [dogs, weather, settings.enabledSurfaces, settings.temperatureUnit, liveHourTick, language]);
 
   const sunPavementWarning = useMemo(() => {
     if (!weather || dogs.length === 0) return null;
@@ -421,7 +432,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       weather.location.timezone,
       { useLiveHour: true, temperatureUnit: settings.temperatureUnit },
     );
-  }, [dogs, weather, settings.enabledSurfaces, settings.temperatureUnit, liveHourTick]);
+  }, [dogs, weather, settings.enabledSurfaces, settings.temperatureUnit, liveHourTick, language]);
 
   const walkWindows = useMemo(() => {
     if (!weather) return [];
@@ -434,12 +445,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       settings.timeFormat === '12h',
       settings.temperatureUnit,
     );
-  }, [dogs, weather, settings.enabledSurfaces, settings.timeFormat, settings.temperatureUnit]);
+  }, [dogs, weather, settings.enabledSurfaces, settings.timeFormat, settings.temperatureUnit, language]);
 
   const walkWeatherAlerts = useMemo(() => {
     if (!weather) return [];
     return getCurrentWalkWeatherAlerts(weather.current);
-  }, [weather]);
+  }, [weather, language]);
 
   useEffect(() => {
     async function syncNotifications() {

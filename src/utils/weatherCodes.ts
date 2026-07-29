@@ -1,14 +1,16 @@
+import { tr } from '@/src/i18n/translate';
+
 export function weatherCodeLabel(code: number): string {
-  if (code === 0) return 'Clear';
-  if (code <= 3) return 'Cloudy';
-  if (code <= 48) return 'Fog';
-  if (code <= 57) return 'Drizzle';
-  if (code <= 67) return 'Rain';
-  if (code <= 77) return 'Snow';
-  if (code <= 82) return 'Showers';
-  if (code <= 86) return 'Snow showers';
-  if (code <= 99) return 'Thunderstorm';
-  return 'Unknown';
+  if (code === 0) return tr('weather.codes.clear');
+  if (code <= 3) return tr('weather.codes.cloudy');
+  if (code <= 48) return tr('weather.codes.fog');
+  if (code <= 57) return tr('weather.codes.drizzle');
+  if (code <= 67) return tr('weather.codes.rain');
+  if (code <= 77) return tr('weather.codes.snow');
+  if (code <= 82) return tr('weather.codes.showers');
+  if (code <= 86) return tr('weather.codes.snowShowers');
+  if (code <= 99) return tr('weather.codes.thunderstorm');
+  return tr('weather.codes.unknown');
 }
 
 export function weatherCodeEmoji(code: number): string {

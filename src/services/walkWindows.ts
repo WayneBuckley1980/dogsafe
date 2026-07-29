@@ -9,6 +9,7 @@ import {
 import { formatTime, parseWeatherTime, resolveTimezone } from '@/src/services/weather';
 import { formatTemperature } from '@/src/utils/temperature';
 import type { TemperatureUnit } from '@/src/types/dog';
+import { tr } from '@/src/i18n/translate';
 
 const VERDICT_SCORE: Record<Verdict, number> = {
   safe: 0,
@@ -25,9 +26,9 @@ let walkWindowHour12 = false;
 let walkWindowTempUnit: TemperatureUnit = 'celsius';
 
 const DAYTIME_PERIODS = [
-  { name: 'Morning', startHour: 5, endHour: 12 },
-  { name: 'Afternoon', startHour: 12, endHour: 17 },
-  { name: 'Evening', startHour: 17, endHour: 22 },
+  { nameKey: 'walkWindows.period.morning', startHour: 5, endHour: 12 },
+  { nameKey: 'walkWindows.period.afternoon', startHour: 12, endHour: 17 },
+  { nameKey: 'walkWindows.period.evening', startHour: 17, endHour: 22 },
 ] as const;
 
 export interface HourlyVerdictSlot {
@@ -63,10 +64,10 @@ function getLocalHour(isoTime: string, timezone?: string): number {
 
 function periodLabel(startTime: string, timezone?: string): string {
   const hour = getLocalHour(startTime, timezone);
-  if (hour >= 5 && hour < 12) return 'Morning';
-  if (hour >= 12 && hour < 17) return 'Afternoon';
-  if (hour >= 17 && hour < 22) return 'Evening';
-  return 'Night';
+  if (hour >= 5 && hour < 12) return tr('walkWindows.period.morning');
+  if (hour >= 12 && hour < 17) return tr('walkWindows.period.afternoon');
+  if (hour >= 17 && hour < 22) return tr('walkWindows.period.evening');
+  return tr('walkWindows.period.night');
 }
 
 function hourInPeriod(hour: number, startHour: number, endHour: number): boolean {
@@ -240,16 +241,16 @@ function buildWindowFromSlots(
 
   let reason: string;
   if (verdict === 'safe' && isColdClimate(slots)) {
-    reason = `${period} — safe to walk (~${tempLabel})`;
+    reason = tr('walkWindows.reason.safeCold', { period, temp: tempLabel });
   } else if (verdict === 'safe') {
-    reason = `${period} cool spell (~${tempLabel}) — best conditions for your dogs`;
+    reason = tr('walkWindows.reason.safeCool', { period, temp: tempLabel });
   } else if (verdict === 'caution') {
-    reason = `${period} cooler period (~${tempLabel}) — shorter walks, shade and water`;
+    reason = tr('walkWindows.reason.caution', { period, temp: tempLabel });
   } else {
-    reason = `${period} window (~${tempLabel}) — some risk remains, use extra care`;
+    reason = tr('walkWindows.reason.risky', { period, temp: tempLabel });
   }
 
-  const periodOrder = DAYTIME_PERIODS.findIndex((p) => p.name === period);
+  const periodOrder = DAYTIME_PERIODS.findIndex((p) => tr(p.nameKey) === period);
   const timePriority = periodOrder >= 0 ? periodOrder * 0.001 : 0.5;
 
   return {
@@ -304,7 +305,7 @@ function extractPeriodWindowsFromSlots(slots: HourSlot[], timezone?: string): Wa
       walkable.length <= MAX_WINDOW_HOURS
         ? walkable
         : pickBestWalkableSlice(walkable, size, preferWarmest);
-    windows.push(buildWindowFromSlots(slice, timezone, { periodName: period.name }));
+    windows.push(buildWindowFromSlots(slice, timezone, { periodName: tr(period.nameKey) }));
   }
 
   return windows;
@@ -322,7 +323,9 @@ function buildAllDaySafeBanner(slots: HourSlot[], timezone?: string): WalkWindow
     score: -1,
     verdict: 'safe',
     label: `${formatTime(startTime, timezone, { hour12: walkWindowHour12 })} – ${formatTime(endTime, timezone, { hour12: walkWindowHour12 })}`,
-    reason: `Safe to walk anytime today (~${formatTemperature(roundedTemp, walkWindowTempUnit)})`,
+    reason: tr('walkWindows.reason.allDaySafe', {
+      temp: formatTemperature(roundedTemp, walkWindowTempUnit),
+    }),
   };
 }
 

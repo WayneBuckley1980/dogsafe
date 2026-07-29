@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import type { DailyForecast } from '@/src/types/weather';
 import type { TemperatureUnit } from '@/src/types/dog';
 import { formatForecastDay } from '@/src/services/weather';
@@ -12,13 +13,14 @@ interface DailyForecastCardProps {
 }
 
 export function DailyForecastCard({ daily, timezone, temperatureUnit }: DailyForecastCardProps) {
+  const { t } = useTranslation();
   if (daily.days.length === 0) {
     return null;
   }
 
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>5-day forecast</Text>
+      <Text style={styles.title}>{t('home.forecastTitle')}</Text>
       <View style={styles.row}>
         {daily.days.map((day) => (
           <View key={day.date} style={styles.day}>

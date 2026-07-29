@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { StreakState } from '@/src/types/walkLog';
+import { getIntlLocale } from '@/src/i18n/locale';
 
 const STREAK_KEY = '@dogsafe/streak';
 
@@ -64,7 +65,12 @@ export async function recordDailyOpen(timezone?: string): Promise<{
 }
 
 export function getWeekDayLabels(): string[] {
-  return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const base = new Date('2024-01-01'); // Monday
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(base);
+    d.setDate(base.getDate() + i);
+    return d.toLocaleDateString(getIntlLocale(), { weekday: 'short' }).slice(0, 3);
+  });
 }
 
 /** Last 7 calendar days ending today, with open status for streak UI. */
@@ -80,7 +86,7 @@ export function buildWeekStreakDisplay(
     const date = new Date(today);
     date.setDate(today.getDate() - offset);
     const dateKey = getLocalDateKey(date, timezone);
-    const weekday = date.toLocaleDateString('en-GB', {
+    const weekday = date.toLocaleDateString(getIntlLocale(), {
       weekday: 'short',
       ...(timezone ? { timeZone: timezone } : {}),
     });

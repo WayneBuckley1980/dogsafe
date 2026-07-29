@@ -2,6 +2,7 @@ import type { DogTraits, TemperatureUnit } from '@/src/types/dog';
 import type { WinterHazard } from '@/src/types/safety';
 import { getColdThresholdAdjustment } from '@/src/utils/breeds';
 import { formatTemperature } from '@/src/utils/temperature';
+import { tr } from '@/src/i18n/translate';
 
 interface WinterInput {
   airTemp: number;
@@ -44,8 +45,8 @@ export function assessWinterHazards(input: WinterInput): WinterHazard[] {
     hazards.push({
       type: 'ice',
       severity: input.airTemp <= -2 ? 'unsafe' : 'caution',
-      message: 'Icy surfaces possible — slip and paw injury risk.',
-      tip: 'Consider booties and keep walks on cleared paths.',
+      message: tr('winter.ice.possible'),
+      tip: tr('winter.ice.tip'),
     });
   }
 
@@ -53,8 +54,8 @@ export function assessWinterHazards(input: WinterInput): WinterHazard[] {
     hazards.push({
       type: 'salt',
       severity: 'caution',
-      message: 'Road salt and de-icers may be on pavements.',
-      tip: 'Rinse paws after walks and avoid licking treated surfaces.',
+      message: tr('winter.salt.message'),
+      tip: tr('winter.salt.tip'),
     });
   }
 
@@ -63,8 +64,10 @@ export function assessWinterHazards(input: WinterInput): WinterHazard[] {
     hazards.push({
       type: 'frostbite',
       severity: input.feelsLike <= frostbiteThreshold - 5 ? 'unsafe' : 'caution',
-      message: `Wind chill feels like ${formatTemperature(input.feelsLike, unit)} — frostbite risk for exposed paws and ears.`,
-      tip: 'Limit time outside; use booties and a coat for thin-coated or small dogs.',
+      message: tr('winter.frostbite.message', {
+        temp: formatTemperature(input.feelsLike, unit),
+      }),
+      tip: tr('winter.frostbite.tip'),
     });
   }
 
@@ -72,8 +75,8 @@ export function assessWinterHazards(input: WinterInput): WinterHazard[] {
     hazards.push({
       type: 'ice',
       severity: 'unsafe',
-      message: 'Freezing precipitation — avoid hard surfaces.',
-      tip: 'Wait for conditions to improve or walk on indoor alternatives.',
+      message: tr('winter.freezingPrecip.message'),
+      tip: tr('winter.freezingPrecip.tip'),
     });
   }
 

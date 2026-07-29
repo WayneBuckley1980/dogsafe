@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import type { WalkWindow } from '@/src/types/safety';
 import { verdictColor, verdictLabel } from '@/src/services/safetyEngine';
@@ -7,10 +8,12 @@ interface WalkWindowTimelineProps {
 }
 
 export function WalkWindowTimeline({ windows }: WalkWindowTimelineProps) {
+  const { t } = useTranslation();
+
   if (windows.length === 0) {
     return (
       <View style={styles.empty}>
-        <Text style={styles.emptyText}>No suitable walk windows found in the next 24 hours.</Text>
+        <Text style={styles.emptyText}>{t('walkWindows.noWindows')}</Text>
       </View>
     );
   }
